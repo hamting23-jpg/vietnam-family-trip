@@ -664,6 +664,9 @@
     section{padding:2.2rem .85rem}
     .hero{padding:2.3rem .85rem 3rem}
     .sec-head h2{font-size:1.3rem}
+    .map-hint{display:none}
+    .day-tabs{gap:.35rem}
+    .ctab{font-size:.76rem;padding:.4rem .6rem}
     .stay dl div{grid-template-columns:4.3rem 1fr}
     .budg-row__top label{font-size:.8rem}
     .bar{grid-template-columns:3.9rem 1fr 2rem}
@@ -740,7 +743,7 @@
         <div id="tripMap" role="application" aria-label="하노이·하롱베이 가족여행 지도"></div>
         <div class="map-toolbar">
           <button class="mapbtn" type="button" id="mapFit">전체 맞춤</button>
-          <span class="mapbtn" style="pointer-events:none;background:#fff;border-style:dashed;color:var(--ink-faint)">핀 숫자 = 그날 방문 순서</span>
+          <span class="mapbtn map-hint" style="pointer-events:none;background:#fff;border-style:dashed;color:var(--ink-faint)">핀 숫자 = 그날 방문 순서</span>
         </div>
         <p class="map-note">지도 타일 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · 핀 위치는 OpenStreetMap 좌표 기준입니다.</p>
       </div>
