@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>2027 베트남 가족여행 · 부산 김해 출발</title>
-<meta name="description" content="2027년 베트남 가족여행 준비 페이지. 도시별 동선 지도, 베트남 동↔원화 환율 계산기, 예약 타임라인, 후보 도시 비교, 3박 4일 일정 초안, 준비물 체크리스트.">
-<meta name="theme-color" content="#0f6f6a">
+<title>2027 하노이 가족여행 · 7.24–7.31 · 부산 출발</title>
+<meta name="description" content="2027년 7월 24일~31일, 7박 8일 하노이·하롱베이 가족여행(3명·초등 아이 동반). 일자별 동선 지도, 베트남 동↔원화 환율 계산기, 예약 타임라인, 8일 일정, 준비물 체크리스트.">
+<meta name="theme-color" content="#0b4f4a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="2027 베트남 가족여행 · 부산 김해 출발">
-<meta property="og:description" content="도시별 동선 지도와 환율 계산기, 예약 타임라인까지 한 페이지에.">
+<meta property="og:title" content="2027 하노이 가족여행 · 7.24–7.31">
+<meta property="og:description" content="7박 8일, 3명·초등 아이 동반. 일자별 동선 지도와 환율 계산기, 예약 타임라인까지 한 페이지에.">
 <meta property="og:url" content="https://hamting23-jpg.github.io/vietnam-family-trip/">
 <link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E">
 
@@ -65,23 +65,22 @@
   }
   .tabs__inner{
     max-width:var(--wrap);margin:0 auto;padding:.5rem .8rem;
-    display:flex;align-items:center;gap:.45rem;overflow-x:auto;
+    display:flex;align-items:center;gap:.35rem;overflow-x:auto;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;
   }
   .tabs__inner::-webkit-scrollbar{display:none}
   .brand{
     display:flex;align-items:center;gap:.4rem;font-weight:800;font-size:.9rem;
-    color:var(--sea);white-space:nowrap;margin-right:.3rem;letter-spacing:-.01em;
+    color:var(--sea);white-space:nowrap;margin-right:.4rem;letter-spacing:-.01em;
   }
   .tablink{
-    display:inline-flex;align-items:center;gap:.35rem;
+    display:inline-flex;align-items:center;
     font-size:.85rem;color:var(--ink-soft);white-space:nowrap;
     padding:.42rem .72rem;border-radius:999px;border:1px solid transparent;
     transition:background .15s,color .15s;
   }
   .tablink:hover{background:#fff;color:var(--sea);border-color:var(--line);text-decoration:none}
   .tablink.is-current{background:#fff;border-color:var(--line);color:var(--sea);font-weight:700;box-shadow:var(--shadow-sm)}
-  .tablink .ico{font-size:.95rem;line-height:1}
 
   /* ---------------- 히어로 ---------------- */
   .hero{
@@ -115,7 +114,7 @@
   .hero h1 em{font-style:normal;color:#ffd98a}
   .hero__sub{
     margin:.35rem 0 0;font-size:clamp(.95rem,2.5vw,1.08rem);
-    color:rgba(255,255,255,.86);max-width:36rem;
+    color:rgba(255,255,255,.86);max-width:38rem;
   }
   .hero__chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
   .hchip{
@@ -171,32 +170,31 @@
   }
   .btn:hover{border-color:var(--sea-2);color:var(--sea)}
   .btn:active{transform:translateY(1px)}
-  .btn--solid{background:var(--sea);border-color:var(--sea);color:#fff}
-  .btn--solid:hover{background:var(--sea-ink);border-color:var(--sea-ink);color:#fff}
 
   /* ---------------- 지도 ---------------- */
-  .city-tabs{
+  .day-tabs{
     display:flex;gap:.45rem;overflow-x:auto;padding:.15rem .1rem .7rem;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;
   }
-  .city-tabs::-webkit-scrollbar{display:none}
+  .day-tabs::-webkit-scrollbar{display:none}
   .ctab{
     appearance:none;cursor:pointer;font-family:inherit;
-    display:inline-flex;align-items:center;gap:.42rem;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;
     background:#fff;border:1px solid var(--line);color:var(--ink-soft);
-    border-radius:999px;padding:.52rem .95rem;font-size:.86rem;font-weight:700;
+    border-radius:999px;padding:.52rem .9rem;font-size:.84rem;font-weight:700;
     box-shadow:var(--shadow-sm);transition:all .16s;
   }
-  .ctab:hover{border-color:var(--sea-2);color:var(--sea)}
-  .ctab .flag{font-size:1rem;line-height:1}
-  .ctab[aria-selected="true"]{background:var(--sea);border-color:var(--sea);color:#fff;box-shadow:0 8px 18px rgba(15,111,106,.25)}
+  .ctab .dotc{width:.5rem;height:.5rem;border-radius:50%;background:var(--day);flex:0 0 auto}
+  .ctab:hover{border-color:var(--day);color:var(--ink)}
+  .ctab[aria-selected="true"]{background:var(--day);border-color:var(--day);color:#fff;box-shadow:0 8px 18px rgba(15,111,106,.22)}
+  .ctab[aria-selected="true"] .dotc{background:#fff}
   .map-layout{display:grid;gap:1rem;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:start}
   .map-card{
     position:relative;isolation:isolate;z-index:0;
     background:#dfe9e2;border:1px solid var(--line);border-radius:var(--radius);
     box-shadow:var(--shadow);overflow:hidden;
   }
-  #tripMap{height:clamp(380px,54vh,560px);width:100%;background:#e8efe9}
+  #tripMap{height:clamp(400px,56vh,580px);width:100%;background:#e8efe9}
   .map-fallback{padding:2rem 1.2rem;text-align:center;color:var(--ink-soft);font-size:.9rem}
   .map-note{
     margin:0;padding:.5rem .8rem .55rem;background:#fff;border-top:1px solid var(--linesoft);
@@ -205,19 +203,20 @@
   .map-side{display:grid;gap:.8rem}
   .map-blurb{padding:.9rem 1rem;font-size:.84rem;color:var(--ink-soft)}
   .map-blurb b{color:var(--sea);display:block;font-size:.95rem;margin-bottom:.15rem}
-  .spot-list{list-style:none;margin:0;padding:.4rem;display:grid;gap:.25rem;max-height:430px;overflow:auto}
+  .map-blurb .meta{margin-top:.5rem;font-size:.76rem;color:var(--ink-faint)}
+  .spot-list{list-style:none;margin:0;padding:.4rem;display:grid;gap:.25rem;max-height:470px;overflow:auto}
   .spot-list button{
     width:100%;text-align:left;font-family:inherit;cursor:pointer;background:transparent;border:0;
     padding:.55rem .6rem;border-radius:10px;display:grid;grid-template-columns:auto 1fr;gap:.55rem;align-items:start;
   }
   .spot-list button:hover{background:#fffaf1}
   .spot-list .dot{
-    width:.7rem;height:.7rem;border-radius:50%;background:var(--pin);margin-top:.45rem;
+    width:.7rem;height:.7rem;border-radius:50%;background:var(--pin-color);margin-top:.45rem;
     box-shadow:0 0 0 3px rgba(0,0,0,.05);
   }
   .spot-list .nm{display:block;font-size:.87rem;font-weight:700;color:var(--ink);line-height:1.35}
   .spot-list .cat{display:block;font-size:.73rem;color:var(--ink-faint);margin-top:.05rem}
-  .legend{display:flex;flex-wrap:wrap;gap:.5rem .95rem;margin-top:.9rem;font-size:.78rem;color:var(--ink-soft)}
+  .legend{display:flex;flex-wrap:wrap;gap:.45rem .9rem;margin-top:.9rem;font-size:.77rem;color:var(--ink-soft)}
   .legend span{display:inline-flex;align-items:center;gap:.35rem}
   .legend i{width:.62rem;height:.62rem;border-radius:50%;display:inline-block}
   .map-tip{
@@ -229,14 +228,15 @@
   /* Leaflet */
   .leaflet-container{font-family:inherit!important;background:#e8efe9}
   .leaflet-popup-content-wrapper{border-radius:14px;box-shadow:0 14px 34px rgba(30,25,18,.22);padding:0}
-  .leaflet-popup-content{margin:0;width:248px!important;line-height:1.5}
+  .leaflet-popup-content{margin:0;width:252px!important;line-height:1.5}
   .leaflet-popup-tip{box-shadow:0 14px 34px rgba(30,25,18,.22)}
   .leaflet-bar a{border-radius:6px!important}
   .pop{padding:.8rem .9rem .85rem;border-top:4px solid var(--pin);border-radius:13px;background:#fff}
   .pop__cat{
     display:inline-flex;align-items:center;gap:.3rem;
     font-size:.68rem;font-weight:800;letter-spacing:.02em;color:var(--pin);
-    background:#f3f6f5;background:color-mix(in srgb,var(--pin) 11%,#fff);border-radius:999px;padding:.12rem .5rem;
+    background:#f3f6f5;background:color-mix(in srgb,var(--pin) 11%,#fff);
+    border-radius:999px;padding:.12rem .5rem;
   }
   .pop__title{display:block;font-size:.95rem;font-weight:800;margin:.3rem 0 .25rem;color:var(--ink);letter-spacing:-.01em}
   .pop__desc{margin:0 0 .45rem;font-size:.78rem;color:var(--ink-soft)}
@@ -244,16 +244,16 @@
   .pop__when b{color:#6b4a0f;font-weight:800}
   .pop__link{
     display:inline-flex;align-items:center;gap:.25rem;font-size:.78rem;font-weight:800;
-    color:var(--pin);border-bottom:1px solid #e3d9cb;border-bottom-color:color-mix(in srgb,var(--pin) 35%,#fff);padding-bottom:1px;
+    color:var(--pin);border-bottom:1px solid #e3d9cb;
+    border-bottom-color:color-mix(in srgb,var(--pin) 35%,#fff);padding-bottom:1px;
   }
   .pop__link:hover{text-decoration:none;border-bottom-color:var(--pin)}
   .pin{
     width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-    background:var(--pin);border:2.5px solid #fff;
+    background:var(--pin);border:2.5px solid #fff;color:#fff;
     box-shadow:0 4px 12px rgba(20,15,10,.3),0 0 0 1px rgba(0,0,0,.04);
-    transform:translateY(-2px);font-size:15px;line-height:1;
+    transform:translateY(-2px);font-size:13px;font-weight:800;letter-spacing:0;line-height:1;
   }
-  .pin span{display:block;transform:translateY(-.5px)}
 
   /* ---------------- 환율 계산기 ---------------- */
   .fx-grid{display:grid;gap:1rem;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
@@ -272,10 +272,7 @@
     padding:.55rem 0;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
   }
   .fx-field .unit{font-size:.86rem;font-weight:800;color:var(--ink-faint);flex:0 0 auto}
-  .fx-swap{
-    display:flex;align-items:center;gap:.6rem;margin:.55rem 0;
-    color:var(--ink-faint);font-size:.76rem;
-  }
+  .fx-swap{display:flex;align-items:center;gap:.6rem;margin:.55rem 0;color:var(--ink-faint);font-size:.76rem}
   .fx-swap::before,.fx-swap::after{content:"";flex:1;height:1px;background:var(--linesoft)}
   .fx-swap span{
     width:1.8rem;height:1.8rem;border-radius:50%;border:1px solid var(--line);background:#fff;
@@ -325,8 +322,8 @@
   /* ---------------- 예약 현황 & 타임라인 ---------------- */
   .status-grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:1.5rem}
   .stat{padding:.95rem 1rem 1rem;position:relative;overflow:hidden}
-  .stat .ico{font-size:1.25rem;line-height:1}
-  .stat h3{margin:.45rem 0 .05rem;font-size:.95rem}
+  .stat .num{font-family:var(--serif);font-size:.72rem;font-weight:800;color:#c9b79a;letter-spacing:.08em}
+  .stat h3{margin:.35rem 0 .05rem;font-size:.95rem}
   .stat .val{font-size:.82rem;font-weight:800;color:var(--coral);margin-bottom:.3rem}
   .stat p{margin:0;font-size:.78rem;color:var(--ink-soft)}
   .stat .badge{
@@ -359,48 +356,34 @@
   }
   .tl--now .pill{color:#b4502d;background:#fdf1ec;border-color:#f3cdbc}
 
-  /* ---------------- 도시 비교 ---------------- */
-  .city-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
-  .city{overflow:hidden;display:flex;flex-direction:column}
-  .city-top{padding:1rem 1.1rem;color:#fff;position:relative}
-  .city:nth-child(1) .city-top{background:linear-gradient(135deg,#159a90,#0f6f6a)}
-  .city:nth-child(2) .city-top{background:linear-gradient(135deg,#3aa0c9,#1f6f90)}
-  .city:nth-child(3) .city-top{background:linear-gradient(135deg,#f0a14a,#e5714a)}
-  .city:nth-child(4) .city-top{background:linear-gradient(135deg,#8b9d5b,#5f7340)}
-  .city-top .tag{font-size:.68rem;font-weight:800;letter-spacing:.06em;opacity:.92}
-  .city-top h3{margin:.15rem 0 0;font-size:1.16rem;letter-spacing:-.01em}
-  .city-top .sub{font-size:.78rem;opacity:.9;margin-top:.05rem}
-  .city-body{padding:.9rem 1.1rem 1.05rem;display:grid;gap:.55rem;align-content:start}
-  .row{display:grid;grid-template-columns:5.2rem 1fr;gap:.55rem;font-size:.86rem;align-items:start}
-  .row dt{font-weight:800;color:var(--sea);font-size:.74rem;padding-top:.14rem;margin:0}
-  .row dd{margin:0;color:var(--ink-soft)}
-  .best{display:inline-block;background:var(--sand-2);border-radius:8px;padding:.1rem .4rem;font-size:.75rem;color:#6a5326;font-weight:700}
-  .city-map-link{
-    margin-top:.25rem;display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;font-weight:800;
-    color:var(--sea);background:none;border:0;padding:.25rem 0;cursor:pointer;font-family:inherit;
-  }
-  .city-map-link:hover{text-decoration:underline}
-  .table-scroll{margin-top:1.2rem;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--line);background:#fff}
-  table{border-collapse:collapse;width:100%;min-width:640px;font-size:.85rem}
-  th,td{padding:.65rem .8rem;text-align:left;border-bottom:1px solid #f1e7d8;vertical-align:top}
-  thead th{background:#f9f1e4;font-size:.76rem;color:#6a5326;white-space:nowrap}
-  tbody tr:last-child td{border-bottom:0}
-  td.cityname{font-weight:800;color:var(--ink)}
-  .scroll-hint{font-size:.74rem;color:var(--ink-faint);margin:.4rem 0 0}
+  /* ---------------- 하노이 정보 ---------------- */
+  .info-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+  .info{padding:1.05rem 1.1rem 1.15rem}
+  .info .num{font-family:var(--serif);font-size:.7rem;font-weight:800;color:var(--coral);letter-spacing:.12em}
+  .info h3{margin:.3rem 0 .4rem;font-size:1rem;letter-spacing:-.01em}
+  .info p{margin:0;font-size:.85rem;color:var(--ink-soft)}
+  .info p + p{margin-top:.45rem}
+  .info b{color:var(--ink)}
 
   /* ---------------- 일정 ---------------- */
-  .days{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .day{padding:1rem 1.05rem 1.1rem}
-  .day h3{margin:0 0 .15rem;font-size:1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-  .day h3 .n{background:var(--sea);color:#fff;font-size:.7rem;font-weight:800;padding:.15rem .5rem;border-radius:999px;letter-spacing:.04em}
-  .day .theme{font-size:.78rem;color:var(--coral);font-weight:700;margin-bottom:.6rem}
-  ul.time{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
-  ul.time li{display:grid;grid-template-columns:3.4rem 1fr;gap:.55rem;font-size:.85rem}
-  ul.time .t{font-variant-numeric:tabular-nums;font-weight:800;color:var(--sea);font-size:.74rem;padding-top:.1rem}
-  ul.time .what b{display:block;font-size:.87rem}
-  ul.time .what span{color:var(--ink-soft);font-size:.78rem}
-  .draft{margin-top:.75rem;border:1px dashed #d8c6a8;border-radius:10px;padding:.5rem .6rem;font-size:.75rem;color:var(--ink-faint);background:#fffdf8}
-  .itinerary-note{margin-top:1rem}
+  .days{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(245px,1fr))}
+  .day{padding:1rem 1.05rem 1.1rem;border-top:4px solid var(--day)}
+  .day h3{margin:0 0 .15rem;font-size:.98rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .day h3 .n{background:var(--day);color:#fff;font-size:.68rem;font-weight:800;padding:.15rem .5rem;border-radius:999px;letter-spacing:.04em}
+  .day .theme{font-size:.76rem;color:var(--coral);font-weight:700;margin-bottom:.6rem}
+  ul.time{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+  ul.time li{display:grid;grid-template-columns:3.3rem 1fr;gap:.5rem;font-size:.84rem}
+  ul.time .t{font-variant-numeric:tabular-nums;font-weight:800;color:var(--sea);font-size:.72rem;padding-top:.1rem}
+  ul.time .what b{display:block;font-size:.86rem}
+  ul.time .what span{color:var(--ink-soft);font-size:.77rem}
+  .draft{margin-top:.7rem;border:1px dashed #d8c6a8;border-radius:10px;padding:.5rem .6rem;font-size:.74rem;color:var(--ink-faint);background:#fffdf8}
+  .weather-note{
+    display:flex;gap:.7rem;align-items:flex-start;margin:0 0 1.2rem;
+    padding:.85rem 1rem;border-radius:14px;background:#fdf3ec;border:1px solid #f3d6c4;
+    font-size:.85rem;color:#8a4a2c;line-height:1.6;
+  }
+  .weather-note b{color:#b4502d}
+  .weather-note .big{font-family:var(--serif);font-size:1.25rem;font-weight:800;color:#b4502d;line-height:1.2;flex:0 0 auto}
 
   /* ---------------- 체크리스트 ---------------- */
   .check-head{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;justify-content:space-between;margin-bottom:.4rem}
@@ -412,7 +395,7 @@
   .group{padding:1rem 1.05rem 1.1rem}
   .group h3{margin:0 0 .6rem;font-size:.96rem;display:flex;align-items:center;gap:.45rem}
   .group h3 .count{margin-left:auto;font-size:.72rem;color:var(--ink-faint);font-weight:700}
-  label.item{display:flex;gap:.6rem;align-items:flex-start;padding:.4rem .35rem;border-radius:10px;font-size:.87rem;cursor:pointer;line-height:1.5}
+  label.item{display:flex;gap:.6rem;align-items:flex-start;padding:.4rem .35rem;border-radius:10px;font-size:.86rem;cursor:pointer;line-height:1.5}
   label.item:hover{background:#fffaf1}
   label.item input{margin:.2rem 0 0;width:1.15rem;height:1.15rem;accent-color:var(--sea);flex:0 0 auto;cursor:pointer}
   label.item small{display:block;font-size:.74rem;color:var(--ink-faint)}
@@ -422,15 +405,17 @@
 
   /* ---------------- 의견 ---------------- */
   .vote{padding:1.2rem 1.15rem 1.3rem}
-  .vote h3{margin:0 0 .3rem;font-size:1.05rem;font-family:var(--serif)}
+  .vote h3{margin:0 0 .3rem;font-size:1.02rem;font-family:var(--serif)}
   .vote > p{margin:0 0 .9rem;color:var(--ink-soft);font-size:.87rem}
-  .pick{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-  .pick label{display:flex;align-items:center;gap:.55rem;border:1px solid var(--line);border-radius:12px;padding:.65rem .75rem;font-size:.87rem;cursor:pointer;background:#fffdf9}
+  .vote .q{margin-top:1.15rem;padding-top:1.05rem;border-top:1px dashed var(--linesoft)}
+  .vote .q:first-of-type{margin-top:0;padding-top:0;border-top:0}
+  .pick{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .pick label{display:flex;align-items:center;gap:.55rem;border:1px solid var(--line);border-radius:12px;padding:.62rem .72rem;font-size:.85rem;cursor:pointer;background:#fffdf9}
   .pick label:has(input:checked){border-color:var(--sea);background:#eef8f6;box-shadow:0 0 0 2px rgba(21,154,144,.15)}
-  .pick input{accent-color:var(--sea);width:1.05rem;height:1.05rem;margin:0;cursor:pointer}
-  .vote-result{margin-top:.8rem;font-size:.85rem;color:var(--sea);font-weight:700;min-height:1.3em}
-  .vote-help{font-size:.76rem;color:var(--ink-faint);margin-top:.5rem}
-  .ask{margin-top:1rem;padding:.95rem 1rem;border-radius:14px;background:linear-gradient(135deg,#eef8f6,#f7fbf3);border:1px solid #cfe7e1;font-size:.87rem;color:#22605a}
+  .pick input{accent-color:var(--sea);width:1.05rem;height:1.05rem;margin:0;cursor:pointer;flex:0 0 auto}
+  .vote-result{margin-top:.55rem;font-size:.82rem;color:var(--sea);font-weight:700;min-height:1.2em}
+  .vote-help{font-size:.76rem;color:var(--ink-faint);margin-top:.6rem}
+  .ask{margin-top:1.1rem;padding:.95rem 1rem;border-radius:14px;background:linear-gradient(135deg,#eef8f6,#f7fbf3);border:1px solid #cfe7e1;font-size:.87rem;color:#22605a}
   .ask b{color:var(--sea)}
 
   /* ---------------- 푸터 ---------------- */
@@ -445,7 +430,6 @@
   @media (max-width:520px){
     section{padding:2.4rem .9rem}
     .hero{padding:2.6rem .9rem 3.2rem}
-    .row{grid-template-columns:4.7rem 1fr}
     .fx-field input{font-size:1.25rem}
   }
   @media (prefers-reduced-motion:reduce){
@@ -467,21 +451,22 @@
   <div class="hero__sun" aria-hidden="true"></div>
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="hero__inner">
-    <p class="eyebrow">Vietnam · 2027 Family Trip</p>
-    <h1>2027 베트남 <em>가족여행</em></h1>
-    <p class="hero__sub">부산(김해)에서 4시간 30분~5시간 20분. 바다와 골목, 야시장까지 — 가족이 같이 보는 준비 페이지입니다.</p>
+    <p class="eyebrow">Hanoi · Ha Long Bay · 2027 Summer</p>
+    <h1>2027 하노이 <em>가족여행</em></h1>
+    <p class="hero__sub">7월 24일 토요일부터 7박 8일. 호안끼엠 호수와 옛거리를 걷고, 하루는 하롱베이 배 위에서 — 셋이서 천천히 다녀오는 여행입니다.</p>
     <div class="hero__chips">
-      <span class="hchip" id="ddayChip">🗓 <b id="ddayText">시기 조율 중</b></span>
-      <span class="hchip">🛫 <b>부산(김해) 출발</b></span>
-      <span class="hchip">👨‍👩‍👧‍👦 <b>가족여행</b></span>
-      <span class="hchip hchip--accent">후보 도시 4곳</span>
+      <span class="hchip hchip--accent" id="ddayChip">D-239</span>
+      <span class="hchip"><b>3명</b> · 초등 아이 동반</span>
+      <span class="hchip"><b>7.24(토)–7.31(토)</b> · 7박 8일</span>
+      <span class="hchip">부산(김해) 직항 <b>4시간 35분</b></span>
+      <span class="hchip">시차 <b>2시간</b></span>
     </div>
     <div class="hero__actions">
-      <a class="hbtn" href="#map">🗺️ 동선 지도 보기</a>
-      <a class="hbtn hbtn--ghost" href="#money">💱 환율 계산기</a>
+      <a class="hbtn" href="#map">동선 지도 보기</a>
+      <a class="hbtn hbtn--ghost" href="#money">환율 계산기</a>
     </div>
   </div>
-  <p class="hero__note">도시·시기는 아직 미정입니다. 정해지는 대로 이 페이지가 실제 계획으로 바뀝니다.</p>
+  <p class="hero__note">2027년 7월 24일(토) 출발 · 7월 31일(토) 귀국 · 하롱베이 1박 포함 · 7월 말은 한여름 우기라 오전 야외, 한낮 실내로 짰습니다.</p>
   <svg class="hero__wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true">
     <path fill="#fdf8f0" d="M0,26 C220,48 430,2 720,16 C1010,30 1220,50 1440,20 L1440,46 L0,46 Z"></path>
   </svg>
@@ -490,14 +475,14 @@
 <!-- ================= 메뉴 ================= -->
 <nav class="tabs" aria-label="페이지 목차">
   <div class="tabs__inner">
-    <span class="brand">🌴 2027 베트남</span>
-    <a class="tablink" href="#map"><span class="ico">🗺</span>지도</a>
-    <a class="tablink" href="#money"><span class="ico">💱</span>환율</a>
-    <a class="tablink" href="#booking"><span class="ico">✈️</span>예약</a>
-    <a class="tablink" href="#cities"><span class="ico">📍</span>도시 비교</a>
-    <a class="tablink" href="#itinerary"><span class="ico">🗓</span>일정 초안</a>
-    <a class="tablink" href="#checklist"><span class="ico">🧳</span>준비물</a>
-    <a class="tablink" href="#vote"><span class="ico">💬</span>의견</a>
+    <span class="brand">하노이 2027</span>
+    <a class="tablink" href="#map">지도</a>
+    <a class="tablink" href="#money">환율</a>
+    <a class="tablink" href="#booking">예약</a>
+    <a class="tablink" href="#about">하노이 정보</a>
+    <a class="tablink" href="#itinerary">일정</a>
+    <a class="tablink" href="#checklist">준비물</a>
+    <a class="tablink" href="#vote">의견</a>
   </div>
 </nav>
 
@@ -509,14 +494,14 @@
     <div class="sec-head">
       <span class="kicker">Map</span>
       <h2>한눈에 보는 동선 지도</h2>
-      <p>아직 도시가 정해지지 않아 네 후보를 모두 담았습니다. 아래 탭으로 도시를 바꾸고, 핀을 누르면 장소 설명·추천 시간·Google 지도 길찾기가 뜹니다.</p>
+      <p>Day 탭을 누르면 그날 동선으로 지도가 이동합니다. 핀을 누르면 장소 설명·추천 시간·Google 지도 길찾기가 뜨고, 오른쪽 목록에서도 같은 곳을 열 수 있어요.</p>
     </div>
 
-    <div class="city-tabs" id="cityTabs" role="tablist" aria-label="도시 선택"></div>
+    <div class="day-tabs" id="dayTabs" role="tablist" aria-label="일자 선택"></div>
 
     <div class="map-layout">
       <div class="map-card">
-        <div id="tripMap" role="application" aria-label="베트남 후보 도시 여행 지도"></div>
+        <div id="tripMap" role="application" aria-label="하노이·하롱베이 가족여행 지도"></div>
         <p class="map-note">지도 타일 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · 핀 위치는 OpenStreetMap 좌표 기준입니다.</p>
       </div>
 
@@ -528,8 +513,8 @@
       </div>
     </div>
 
-    <div class="legend" id="mapLegend" aria-label="카테고리 색상 안내"></div>
-    <p class="map-tip">💡 <b>핀 색은 종류</b>를 뜻합니다. 도시가 정해지고 숙소·식당이 예약되면, 이 지도 핀을 실제 예약한 곳으로 바꿔 드릴게요.</p>
+    <div class="legend" id="mapLegend" aria-label="일자 색상 안내"></div>
+    <p class="map-tip">핀 색은 <b>일자</b>, 핀 안의 글자는 <b>종류</b>(공=공항, 숙=숙소, 명=명소, 맛=맛집·시장, 이=이동)입니다. Day 1·8의 공항 핀은 시내에서 북쪽 21km라, 목록에서 누르면 그쪽으로 지도가 이동합니다.</p>
   </div>
 </section>
 
@@ -586,12 +571,12 @@
         <p class="lead">2026년 기준 대략적인 값 · 환율에 맞춰 자동 계산</p>
         <ul class="price-list" id="priceList">
           <li><span class="what">쌀국수 한 그릇 <span class="vnd">50,000동</span></span><span class="krw" data-vnd="50000">—</span></li>
+          <li><span class="what">분짜 한 상 <span class="vnd">60,000동</span></span><span class="krw" data-vnd="60000">—</span></li>
           <li><span class="what">카페 스어(연유 커피) <span class="vnd">35,000동</span></span><span class="krw" data-vnd="35000">—</span></li>
-          <li><span class="what">생맥주 한 잔 <span class="vnd">25,000동</span></span><span class="krw" data-vnd="25000">—</span></li>
-          <li><span class="what">야시장 간식 하나 <span class="vnd">30,000동</span></span><span class="krw" data-vnd="30000">—</span></li>
+          <li><span class="what">수상인형극 1인 <span class="vnd">150,000동</span></span><span class="krw" data-vnd="150000">—</span></li>
+          <li><span class="what">롯데월드 아쿠아리움(어른) <span class="vnd">450,000동</span></span><span class="krw" data-vnd="450000">—</span></li>
           <li><span class="what">그랩 20분 <span class="vnd">120,000동</span></span><span class="krw" data-vnd="120000">—</span></li>
           <li><span class="what">마사지 60분 <span class="vnd">350,000동</span></span><span class="krw" data-vnd="350000">—</span></li>
-          <li><span class="what">편의점 생수 1병 <span class="vnd">10,000동</span></span><span class="krw" data-vnd="10000">—</span></li>
         </ul>
         <p class="fx-disclaimer">환율은 참고용입니다. 실제 환전·카드 결제 금액은 수수료와 적용 시점에 따라 다를 수 있어요.</p>
       </div>
@@ -605,88 +590,88 @@
     <div class="sec-head">
       <span class="kicker">Booking</span>
       <h2>항공 &amp; 숙소 · 예약 알림</h2>
-      <p>아직 예약 전이라 현황과 순서만 정리해 두었습니다. 도시와 시기가 정해지면 실제 예약 정보로 채웁니다.</p>
+      <p>날짜는 <b>2027.07.24(토)–07.31(토), 7박 8일</b>로 정해졌습니다. 이제 항공권부터 순서대로 예약하면 됩니다.</p>
     </div>
 
     <div class="status-grid">
       <div class="card stat">
         <span class="badge">준비 중</span>
-        <div class="ico">✈️</div>
+        <div class="num">01</div>
         <h3>항공권</h3>
-        <div class="val">미정 · 김해 직항 후보</div>
-        <p>다낭·나트랑·하노이·푸꾸옥 모두 직항이 있습니다. 도시가 정해지면 최저가부터 비교합니다.</p>
+        <div class="val">미정 · 김해–하노이 직항</div>
+        <p>3명, 직항 약 4시간 35분. 7월 24일 출발편은 2026년 말~2027년 초에 열리는 경우가 많습니다.</p>
       </div>
       <div class="card stat">
         <span class="badge">준비 중</span>
-        <div class="ico">🏨</div>
+        <div class="num">02</div>
         <h3>숙소</h3>
-        <div class="val">미정 · 해변 패밀리룸</div>
-        <p>수영장·조식·무료 취소 조건을 먼저 보고, 가족 인원에 맞는 방을 고릅니다.</p>
+        <div class="val">미정 · 호안끼엠 주변</div>
+        <p>호수·옛거리를 걸어서 볼 수 있는 패밀리룸. 하롱베이 1박 동안은 짐 보관을 요청하거나 4박+2박으로 나눠 예약합니다.</p>
       </div>
       <div class="card stat">
         <span class="badge">확인 필요</span>
-        <div class="ico">🛂</div>
+        <div class="num">03</div>
         <h3>여권</h3>
-        <div class="val">가족 전원 점검</div>
-        <p>베트남 입국은 여권 유효기간이 <b>6개월 이상</b> 남아 있어야 합니다. 부족하면 미리 재발급하세요.</p>
+        <div class="val">3명 모두 점검</div>
+        <p>2027-07-24 출발 기준, 여권은 <b>2028-01-24 이후</b>까지 유효해야 합니다. 아이 여권도 따로 확인하세요.</p>
       </div>
       <div class="card stat">
         <span class="badge ok">해당 없음(예상)</span>
-        <div class="ico">📄</div>
+        <div class="num">04</div>
         <h3>비자</h3>
         <div class="val">45일 이내 무비자</div>
-        <p>3박 4일이면 비자 없이 갑니다. 45일을 넘기면 e-visa(최대 90일)를 미리 받아야 해요.</p>
+        <p>7박 8일이면 비자 없이 갑니다. 45일을 넘기면 e-visa(최대 90일)를 미리 받아야 해요.</p>
       </div>
     </div>
 
     <div class="card" style="padding:1.15rem 1.1rem 1.25rem">
       <h3 style="margin:0 0 .2rem;font-size:1rem;font-family:var(--serif)">출국 전 챙길 일정</h3>
-      <p style="margin:0 0 1.1rem;font-size:.8rem;color:var(--ink-faint)">출발일 기준으로 거꾸로 정리했습니다. 항공권은 보통 출발 6~12개월 전에 열립니다(항공사별 차이).</p>
+      <p style="margin:0 0 1.1rem;font-size:.8rem;color:var(--ink-faint)">2027년 7월 24일 출발 기준으로 거꾸로 정리했습니다. 항공권은 보통 출발 6~12개월 전에 열립니다(항공사별 차이).</p>
       <ol class="timeline">
         <li class="tl tl--now">
-          <span class="tl__d">지금 ~ D-8개월</span>
-          <h3>가족 의견 모으기 <span class="pill">진행 중</span></h3>
-          <p>도시·시기·인원을 정합니다. 아래 ‘후보 도시 비교’와 ‘가족 의견’을 같이 보세요.</p>
+          <span class="tl__d">지금 ~ 2026.12 · D-239</span>
+          <h3>항공권 오픈 모니터링 <span class="pill">진행 중</span></h3>
+          <p>7월 24일 출발편이 열리면 바로 비교할 수 있게 가격 알림을 걸어 둡니다. 성수기 직항은 좌석이 빨리 닳아요.</p>
         </li>
         <li class="tl">
-          <span class="tl__d">D-8 ~ D-6개월</span>
-          <h3>항공권 오픈 모니터링 <span class="pill">대기</span></h3>
-          <p>김해 직항은 편수가 적어 성수기 좌석이 빨리 닳습니다. 가격 알림을 걸어 두면 좋아요.</p>
+          <span class="tl__d">2027.01 ~ 02 · D-6~5개월</span>
+          <h3>항공권 예약 <span class="pill">대기</span></h3>
+          <p>3명 좌석을 함께 지정하고, 수하물 규정과 취소 조건을 확인합니다.</p>
         </li>
         <li class="tl">
-          <span class="tl__d">D-6 ~ D-5개월</span>
-          <h3>항공 + 숙소 예약 <span class="pill">대기</span></h3>
-          <p>가족 좌석 붙이기, 수하물 규정, 숙소 무료 취소 기한을 함께 확인합니다.</p>
+          <span class="tl__d">2027.02 ~ 03 · D-5~4개월</span>
+          <h3>숙소 + 하롱베이 크루즈 예약 <span class="pill">대기</span></h3>
+          <p>호안끼엠 주변 패밀리룸과 가족용 크루즈 선실. 인기 배는 일찍 마감됩니다.</p>
         </li>
         <li class="tl">
-          <span class="tl__d">D-4개월</span>
+          <span class="tl__d">2027.03 ~ 04 · D-4개월</span>
           <h3>여권 점검 <span class="pill">대기</span></h3>
-          <p>유효기간 6개월 미만이면 재발급(2~4주). 아이·어르신 여권도 같이 확인하세요.</p>
+          <p>2028-01-24 이후까지 유효한지 확인. 부족하면 재발급(2~4주)하고, 아이 여권도 같이 봅니다.</p>
         </li>
         <li class="tl">
-          <span class="tl__d">D-3개월</span>
-          <h3>e-visa · 여행자 보험 <span class="pill">대기</span></h3>
-          <p>45일 초과 시 e-visa 신청(보통 3~5일 소요). 가족 전원 해외 의료비 포함 보험에 가입합니다.</p>
+          <span class="tl__d">2027.04 · D-3개월</span>
+          <h3>여행자 보험 · 비자 확인 <span class="pill">대기</span></h3>
+          <p>3명 모두 해외 의료비 포함 보험에 가입합니다. 45일 이내라 비자는 필요 없지만 규정을 한 번 더 확인하세요.</p>
         </li>
         <li class="tl">
-          <span class="tl__d">D-2개월</span>
-          <h3>픽업 차량 · 액티비티 <span class="pill">대기</span></h3>
-          <p>공항 픽업(인원·캐리어 수 알려 주기), 아이 체험·크루즈는 미리 예약하면 편합니다.</p>
+          <span class="tl__d">2027.05 · D-2개월</span>
+          <h3>수상인형극 · 픽업 · 닌빈 투어 <span class="pill">대기</span></h3>
+          <p>수상인형극은 좋은 자리가 일찍 나갑니다. 공항 픽업(3명·캐리어 수)과 짱안 보트 투어도 같이 예약하세요.</p>
         </li>
         <li class="tl">
-          <span class="tl__d">D-1개월</span>
+          <span class="tl__d">2027.06 · D-1개월</span>
           <h3>돈 · 통신 준비 <span class="pill">대기</span></h3>
-          <p>트래블카드 해외 사용 등록, 유심·eSIM, 소액 동 환전. 환율은 위 계산기로 확인하세요.</p>
+          <p>트래블카드 해외 사용 등록, 유심·eSIM, 소액 동 환전, 그랩 앱 카드 등록.</p>
         </li>
         <li class="tl">
-          <span class="tl__d">D-2주</span>
-          <h3>온라인 체크인 <span class="pill">대기</span></h3>
-          <p>출발 24시간 전부터 체크인. 항공·숙소·픽업·보험 확인서를 오프라인으로 저장해 둡니다.</p>
+          <span class="tl__d">2027.07.10 · D-14</span>
+          <h3>온라인 체크인 · 서류 저장 <span class="pill">대기</span></h3>
+          <p>출발 24시간 전 체크인. 항공·숙소·크루즈·보험 확인서를 오프라인으로 저장해 둡니다.</p>
         </li>
         <li class="tl">
-          <span class="tl__d">D-3일</span>
+          <span class="tl__d">2027.07.21 · D-3</span>
           <h3>짐 최종 확인 <span class="pill">대기</span></h3>
-          <p>액체류·보조배터리 기내/위탁 규정, 상비약, 아이 간식을 마지막으로 챙깁니다.</p>
+          <p>액체류·보조배터리 기내/위탁 규정, 아이 상비약·간식, 우비를 마지막으로 챙깁니다.</p>
         </li>
       </ol>
     </div>
@@ -697,191 +682,185 @@
   </div>
 </section>
 
-<!-- ================= 도시 비교 ================= -->
-<section id="cities" class="alt">
+<!-- ================= 하노이 정보 ================= -->
+<section id="about" class="alt">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker">Destinations</span>
-      <h2>후보 도시 비교</h2>
-      <p>비행시간은 부산(김해) 출발 직항 기준, 대략적인 값입니다. 카드의 ‘지도에서 보기’를 누르면 위 지도가 그 도시로 바뀝니다.</p>
+      <span class="kicker">Hanoi Guide</span>
+      <h2>7월의 하노이, 이만큼 알아 두면 편해요</h2>
+      <p>초등 아이와 함께, 7월 말에 가는 기준으로 꼭 필요한 것만 골랐습니다. 날씨·이동·숙소 위치·하롱베이 선택까지.</p>
     </div>
 
-    <div class="city-grid">
-      <article class="city card">
-        <div class="city-top">
-          <div class="tag">중부 · 가장 익숙한 선택</div>
-          <h3>다낭 · 호이안</h3>
-          <div class="sub">Da Nang &amp; Hoi An</div>
-        </div>
-        <div class="city-body">
-          <dl class="row"><dt>비행시간</dt><dd>김해 → 다낭 직항 약 <b>4시간 40분</b></dd></dl>
-          <dl class="row"><dt>추천 시기</dt><dd><span class="best">2~5월</span> 맑고 건조. 9~11월은 우기·태풍철</dd></dl>
-          <dl class="row"><dt>가족 장점</dt><dd>미케비치 해변 + 호이안 옛거리까지 차로 40분. 리조트 수영장·키즈클럽이 많고, 바구니배·오행산·야시장처럼 아이와 걷기 좋은 코스가 몰려 있어요.</dd></dl>
-          <dl class="row"><dt>숙소 스타일</dt><dd>해변가 패밀리 리조트, 3~4인실 또는 풀빌라 / 호이안 쪽은 강변 부티크 호텔 1박</dd></dl>
-          <button class="city-map-link" type="button" data-goto="danang">🗺️ 지도에서 보기 →</button>
-        </div>
-      </article>
-
-      <article class="city card">
-        <div class="city-top">
-          <div class="tag">중남부 · 바다와 온천</div>
-          <h3>나트랑</h3>
-          <div class="sub">Nha Trang</div>
-        </div>
-        <div class="city-body">
-          <dl class="row"><dt>비행시간</dt><dd>김해 → 나트랑 직항 약 <b>4시간 50분</b></dd></dl>
-          <dl class="row"><dt>추천 시기</dt><dd><span class="best">1~8월</span> 건기. 9~12월은 비가 잦음</dd></dl>
-          <dl class="row"><dt>가족 장점</dt><dd>긴 해변이 시내 바로 앞. 섬 케이블카·워터파크·온천·머드 스파가 한곳에 있어 아이들이 지루할 틈이 없어요. 물가가 부담 없고 한국어 안내도 많은 편.</dd></dl>
-          <dl class="row"><dt>숙소 스타일</dt><dd>해변 앞 대형 호텔(패밀리룸) 또는 섬 리조트 올인클루시브</dd></dl>
-          <button class="city-map-link" type="button" data-goto="nhatrang">🗺️ 지도에서 보기 →</button>
-        </div>
-      </article>
-
-      <article class="city card">
-        <div class="city-top">
-          <div class="tag">남부 섬 · 휴양 집중</div>
-          <h3>푸꾸옥</h3>
-          <div class="sub">Phu Quoc</div>
-        </div>
-        <div class="city-body">
-          <dl class="row"><dt>비행시간</dt><dd>김해 → 푸꾸옥 직항 약 <b>5시간 20분</b> (2026년 신규 노선)</dd></dl>
-          <dl class="row"><dt>추천 시기</dt><dd><span class="best">11~3월</span> 건기. 5~10월은 우기</dd></dl>
-          <dl class="row"><dt>가족 장점</dt><dd>섬 전체가 리조트 섬. 사파리·테마파크·케이블카가 붙어 있어 "숙소에서 다 해결"하는 여행에 좋아요. 다만 시내 관광·문화 쪽은 다른 도시보다 적습니다.</dd></dl>
-          <dl class="row"><dt>숙소 스타일</dt><dd>롱비치 대형 리조트, 올인클루시브(식사 포함) 패밀리룸</dd></dl>
-          <button class="city-map-link" type="button" data-goto="phuquoc">🗺️ 지도에서 보기 →</button>
-        </div>
-      </article>
-
-      <article class="city card">
-        <div class="city-top">
-          <div class="tag">북부 · 도시 + 자연</div>
-          <h3>하노이 · 하롱베이</h3>
-          <div class="sub">Hanoi &amp; Ha Long Bay</div>
-        </div>
-        <div class="city-body">
-          <dl class="row"><dt>비행시간</dt><dd>김해 → 하노이 직항 약 <b>4시간 35분</b> (+ 하롱베이까지 차로 2시간 30분)</dd></dl>
-          <dl class="row"><dt>추천 시기</dt><dd><span class="best">10~4월</span> 선선하고 건조. 6~8월은 덥고 비가 많고 태풍 변수</dd></dl>
-          <dl class="row"><dt>가족 장점</dt><dd>옛거리·호안끼엠 호수 구경과 하롱베이 크루즈 1박을 함께. 사진이 잘 나오고 볼거리가 다양하지만, 도시 이동이 많고 차로 오래 앉아 있어야 하는 구간이 있어요.</dd></dl>
-          <dl class="row"><dt>숙소 스타일</dt><dd>호안끼엠 근처 패밀리 호텔 + 하롱베이 1박 크루즈(가족용 선실)</dd></dl>
-          <button class="city-map-link" type="button" data-goto="hanoi">🗺️ 지도에서 보기 →</button>
-        </div>
-      </article>
+    <div class="info-grid">
+      <div class="card info">
+        <div class="num">01</div>
+        <h3>7월 말 날씨</h3>
+        <p><b>33~36℃</b>의 한여름 우기입니다. 습도가 높고 오후에 소나기가 잦으며, 태풍이 오면 하롱베이 배 일정이 바뀔 수 있어요.</p>
+        <p>그래서 <b>오전에 야외</b>, <b>한낮에는 실내·수영장</b>, <b>저녁에 산책</b>으로 일정을 짰습니다. 물·모자·휴대용 선풍기를 꼭 챙기세요.</p>
+      </div>
+      <div class="card info">
+        <div class="num">02</div>
+        <h3>공항에서 시내까지</h3>
+        <p>노이바이 공항에서 호안끼엠까지 <b>차로 40~50분</b>(약 35km). 짐이 많으면 그랩·택시, 가볍면 공항버스 86번도 있습니다.</p>
+        <p>시차는 한국보다 <b>2시간 느립니다</b>. 밤 도착이면 첫날은 이동만 하고 일정을 비워 두세요.</p>
+      </div>
+      <div class="card info">
+        <div class="num">03</div>
+        <h3>숙소는 어디에</h3>
+        <p><b>호안끼엠·옛거리</b>는 호수·성당·야시장·수상인형극장을 걸어서 볼 수 있어 첫 하노이에 가장 편합니다. 아이와 걷기 좋아요.</p>
+        <p><b>서호 주변</b>은 조용하고 리조트형 호텔이 많지만, 주요 명소까지 차로 15~20분. 하롱베이 1박 동안은 짐 보관을 요청하세요.</p>
+      </div>
+      <div class="card info">
+        <div class="num">04</div>
+        <h3>하롱베이, 1박 vs 당일</h3>
+        <p><b>1박 크루즈</b>는 일몰·일출을 배 위에서 보고 카약·동굴까지 담을 수 있어 아이에게 좋습니다. 하노이에서 편도 2시간 30분.</p>
+        <p><b>데이 크루즈</b>는 왕복 5시간 이동이지만 숙소를 옮기지 않아요. 이 일정은 1박 기준이고, 바꾸고 싶으면 아래 ‘가족 의견’에서 골라 주세요.</p>
+      </div>
+      <div class="card info">
+        <div class="num">05</div>
+        <h3>아이와 함께</h3>
+        <p><b>탕롱 수상인형극</b>(50분)과 <b>기찻길 마을</b>, <b>롯데월드 아쿠아리움</b>, <b>호안끼엠 주말 차 없는 거리</b>가 이 여행의 아이 코스입니다.</p>
+        <p>호찌민 묘소는 <b>월·금 휴무</b>라 7/27(화)에 넣었고, 수상인형극은 미리 예매하는 게 좋아요.</p>
+      </div>
+      <div class="card info">
+        <div class="num">06</div>
+        <h3>시내 이동과 안전</h3>
+        <p>시내는 <b>그랩</b>이 편합니다. 오토바이가 많아 횡단할 때 천천히 일정한 속도로 건너세요. 아이 손은 꼭 잡아 주세요.</p>
+        <p>호안끼엠 호수 주변은 <b>금·토·일 저녁</b> 차 없는 거리로 바뀝니다. 7/25(일) 저녁이 딱 맞아요.</p>
+      </div>
     </div>
 
-    <div class="table-scroll">
-      <table>
-        <caption class="sr-only">후보 도시 한눈에 비교</caption>
-        <thead>
-          <tr>
-            <th scope="col">도시</th>
-            <th scope="col">비행시간<br>(김해 직항)</th>
-            <th scope="col">추천 시기</th>
-            <th scope="col">가족여행 강점</th>
-            <th scope="col">추천 숙소</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="cityname">다낭·호이안</td>
-            <td>약 4시간 40분</td>
-            <td>2~5월</td>
-            <td>해변+옛거리, 리조트 인프라 좋음</td>
-            <td>해변 패밀리 리조트 / 풀빌라</td>
-          </tr>
-          <tr>
-            <td class="cityname">나트랑</td>
-            <td>약 4시간 50분</td>
-            <td>1~8월</td>
-            <td>워터파크·온천·섬, 물가 부담 적음</td>
-            <td>비치프론트 호텔 / 섬 리조트</td>
-          </tr>
-          <tr>
-            <td class="cityname">푸꾸옥</td>
-            <td>약 5시간 20분</td>
-            <td>11~3월</td>
-            <td>섬 휴양 집중, 테마파크·사파리</td>
-            <td>롱비치 리조트 / 올인클루시브</td>
-          </tr>
-          <tr>
-            <td class="cityname">하노이·하롱베이</td>
-            <td>약 4시간 35분<br>+ 차 2시간 30분</td>
-            <td>10~4월</td>
-            <td>도시 구경+크루즈, 사진 명소</td>
-            <td>시내 호텔 + 크루즈 1박</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="note">
+      <b>환전·결제</b> — 큰 호텔·식당은 카드가 되지만, 야시장·골목 식당은 현금이 편합니다. 공항보다 시내 금은방·환전소 환율이 나은 경우가 많으니 소액만 공항에서 바꾸세요. (위 환율 계산기 참고)
     </div>
-    <p class="scroll-hint">↔ 표는 옆으로 넘겨서 볼 수 있어요.</p>
   </div>
 </section>
 
-<!-- ================= 일정 초안 ================= -->
+<!-- ================= 일정 ================= -->
 <section id="itinerary">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker">Draft Itinerary</span>
-      <h2>일정표 초안 (Day 1 ~ Day 4)</h2>
-      <p>3박 4일 기준 예시입니다. 도시가 정해지면 이 틀에 실제 장소·시간을 채우면 됩니다. 점선 칸은 확정 후 채울 자리예요.</p>
+      <span class="kicker">Itinerary</span>
+      <h2>7박 8일 일정표 (7.24 – 7.31)</h2>
+      <p>하노이 4박 + 하롱베이 1박 + 하노이 2박, 3명·초등 아이 기준입니다. 점선 칸은 예약이 끝나면 실제 정보로 채울 자리예요.</p>
+    </div>
+
+    <div class="weather-note">
+      <span class="big">33–36℃</span>
+      <span><b>7월 말은 한여름 우기.</b> 오전에 야외 유적·산책을 몰아넣고, 12~16시는 실내(아쿠아리움·전망대·카페)나 숙소 수영장에서 쉽니다. 소나기가 잦으니 접이식 우산과 여벌옷을 가방에 넣어 두세요.</span>
     </div>
 
     <div class="days">
-      <article class="day card">
-        <h3><span class="n">DAY 1</span> 출발 &amp; 도착</h3>
-        <div class="theme">이동하는 날 — 무리하지 않기</div>
+      <article class="day card" style="--day:#0f8f83">
+        <h3><span class="n">DAY 1</span> 도착 &amp; 호안끼엠</h3>
+        <div class="theme">7/24 (토) · 이동하는 날, 무리하지 않기</div>
         <ul class="time">
-          <li><span class="t">오전</span><span class="what"><b>짐 최종 확인</b><span>여권·항공권(모바일)·상비약</span></span></li>
           <li><span class="t">15:00</span><span class="what"><b>김해공항 집결</b><span>출발 2시간 30분 전, 수하물 부치기</span></span></li>
-          <li><span class="t">18:00</span><span class="what"><b>출발 → 현지 도착</b><span>비행 약 4시간 40분, 시차 -2시간</span></span></li>
-          <li><span class="t">21:30</span><span class="what"><b>숙소 체크인</b><span>공항 픽업 차량 예약해 두면 편해요</span></span></li>
-          <li><span class="t">22:00</span><span class="what"><b>가볍게 첫 끼</b><span>숙소 근처 쌀국수·분짜</span></span></li>
+          <li><span class="t">18:30</span><span class="what"><b>출발 → 노이바이 도착</b><span>비행 약 4시간 35분, 시차 -2시간 (예시 시각)</span></span></li>
+          <li><span class="t">22:00</span><span class="what"><b>숙소 체크인</b><span>호안끼엠 주변, 공항 픽업 차량 추천</span></span></li>
+          <li><span class="t">22:40</span><span class="what"><b>호수 야경 산책</b><span>가볍게 10분, 더우면 바로 숙소로</span></span></li>
+          <li><span class="t">23:10</span><span class="what"><b>첫 끼 · 포 한 그릇</b><span>숙소 근처 쌀국수·반미</span></span></li>
         </ul>
         <div class="draft">확정 후 채우기: 항공편명 / 픽업 차량 / 숙소 주소</div>
       </article>
 
-      <article class="day card">
-        <h3><span class="n">DAY 2</span> 바다 &amp; 동네 산책</h3>
-        <div class="theme">가장 여유로운 날</div>
+      <article class="day card" style="--day:#e5714a">
+        <h3><span class="n">DAY 2</span> 호안끼엠 주말 거리</h3>
+        <div class="theme">7/25 (일) · 차 없는 호수 거리 &amp; 수상인형극</div>
         <ul class="time">
-          <li><span class="t">08:00</span><span class="what"><b>호텔 조식</b><span>천천히, 물놀이 준비</span></span></li>
-          <li><span class="t">10:00</span><span class="what"><b>해변·수영장</b><span>모자·선크림·방수팩 필수</span></span></li>
-          <li><span class="t">12:30</span><span class="what"><b>점심</b><span>현지식 한 끼 + 아이용 메뉴 확인</span></span></li>
-          <li><span class="t">15:00</span><span class="what"><b>낮잠 · 자유시간</b><span>더운 시간대는 실내에서</span></span></li>
-          <li><span class="t">18:00</span><span class="what"><b>노을 산책 &amp; 야시장</b><span>기념품·길거리 간식</span></span></li>
+          <li><span class="t">08:30</span><span class="what"><b>호텔 조식</b><span>물·모자 챙기기</span></span></li>
+          <li><span class="t">09:30</span><span class="what"><b>호안끼엠 호수 보행거리</b><span>저녁에 차 없는 거리, 낮엔 그늘 산책</span></span></li>
+          <li><span class="t">10:30</span><span class="what"><b>응옥선 사원</b><span>호수 위 붉은 다리, 아이 사진 찍기 좋아요</span></span></li>
+          <li><span class="t">12:00</span><span class="what"><b>점심 · 쌀국수</b><span>분짜·반미 중 아이 입맛대로</span></span></li>
+          <li><span class="t">14:00</span><span class="what"><b>숙소 수영장 · 낮잠</b><span>한낮 더위 피하기</span></span></li>
+          <li><span class="t">17:30</span><span class="what"><b>탕롱 수상인형극</b><span>50분 공연, 미리 예매</span></span></li>
+          <li><span class="t">19:00</span><span class="what"><b>옛거리 저녁 · 타이벡</b><span>맥주거리 산책, 아이는 아이스크림</span></span></li>
         </ul>
-        <div class="draft">확정 후 채우기: 해변 이름 / 야시장 위치 / 저녁 식당</div>
+        <div class="draft">확정 후 채우기: 수상인형극 시간 / 저녁 식당</div>
       </article>
 
-      <article class="day card">
-        <h3><span class="n">DAY 3</span> 가족 액티비티</h3>
-        <div class="theme">아이·어르신 취향대로 하나 고르기</div>
+      <article class="day card" style="--day:#b98a2e">
+        <h3><span class="n">DAY 3</span> 유적 &amp; 기찻길</h3>
+        <div class="theme">7/26 (월) · 오전 야외, 오후 휴식</div>
         <ul class="time">
-          <li><span class="t">08:30</span><span class="what"><b>조식 후 출발</b><span>하루 코스는 미리 예약</span></span></li>
-          <li><span class="t">10:00</span><span class="what"><b>액티비티 (택 1)</b><span>바구니배 / 스노클링 / 워터파크 / 크루즈</span></span></li>
-          <li><span class="t">13:00</span><span class="what"><b>점심 · 카페</b><span>에어컨 있는 곳에서 쉬어 가기</span></span></li>
-          <li><span class="t">16:00</span><span class="what"><b>마사지 · 자유시간</b><span>어르신은 숙소에서 휴식</span></span></li>
-          <li><span class="t">19:00</span><span class="what"><b>가족 저녁 (한 끼는 제대로)</b><span>해산물 식당은 예약 추천</span></span></li>
+          <li><span class="t">08:00</span><span class="what"><b>문묘</b><span>베트남 최초의 대학, 정원 산책</span></span></li>
+          <li><span class="t">10:00</span><span class="what"><b>탕롱 황성</b><span>세계유산, 그늘 적어 우산 챙기기</span></span></li>
+          <li><span class="t">12:00</span><span class="what"><b>점심 · 분짜 흐엉리엔</b><span>오바마 분짜, 조금 일찍 가기</span></span></li>
+          <li><span class="t">14:00</span><span class="what"><b>숙소 수영장 · 낮잠</b><span>가장 더운 시간</span></span></li>
+          <li><span class="t">16:30</span><span class="what"><b>기찻길 마을</b><span>기차 시간 확인, 출입 제한 주의</span></span></li>
+          <li><span class="t">18:00</span><span class="what"><b>성요셉 성당 · 카페</b><span>성당 앞 카페 골목</span></span></li>
         </ul>
-        <div class="draft">확정 후 채우기: 액티비티 업체 / 예약 시간 / 저녁 식당</div>
+        <div class="draft">확정 후 채우기: 기차 통과 시각 / 저녁 식당</div>
       </article>
 
-      <article class="day card">
-        <h3><span class="n">DAY 4</span> 마무리 &amp; 귀국</h3>
-        <div class="theme">쇼핑은 짧게, 공항은 여유 있게</div>
+      <article class="day card" style="--day:#2f74c0">
+        <h3><span class="n">DAY 4</span> 바딘 &amp; 전망대</h3>
+        <div class="theme">7/27 (화) · 묘소는 오전에, 한낮엔 실내</div>
         <ul class="time">
-          <li><span class="t">08:00</span><span class="what"><b>조식 · 짐 정리</b><span>액체류는 위탁으로</span></span></li>
-          <li><span class="t">10:00</span><span class="what"><b>기념품 쇼핑</b><span>커피·과자·라탄 소품</span></span></li>
-          <li><span class="t">12:00</span><span class="what"><b>체크아웃</b><span>짐 보관 후 주변 산책</span></span></li>
-          <li><span class="t">15:30</span><span class="what"><b>공항 이동</b><span>국제선 2시간 30분 전 도착</span></span></li>
-          <li><span class="t">18:00</span><span class="what"><b>귀국편 탑승</b><span>김해 도착은 다음 날 새벽~오전</span></span></li>
+          <li><span class="t">08:30</span><span class="what"><b>호찌민 묘소 · 바딘 광장</b><span>오전만 개방, 월·금 휴무 (화요일 OK)</span></span></li>
+          <li><span class="t">11:00</span><span class="what"><b>점심</b><span>바딘 쪽 현지식 또는 숙소 근처</span></span></li>
+          <li><span class="t">13:30</span><span class="what"><b>롯데센터 하노이 전망대</b><span>65층, 한낮 더위 피해 시내 조망</span></span></li>
+          <li><span class="t">15:30</span><span class="what"><b>서호 카페</b><span>호수 바람, 아이 간식</span></span></li>
+          <li><span class="t">18:30</span><span class="what"><b>저녁 · 숙소 근처</b><span>일찍 자고 내일 하롱베이 준비</span></span></li>
+        </ul>
+        <div class="draft">확정 후 채우기: 전망대 티켓 / 저녁 식당</div>
+      </article>
+
+      <article class="day card" style="--day:#7c5cc4">
+        <h3><span class="n">DAY 5</span> 하롱베이 크루즈</h3>
+        <div class="theme">7/28 (수) · 차로 2시간 30분, 배 위에서 1박</div>
+        <ul class="time">
+          <li><span class="t">07:30</span><span class="what"><b>조식 후 출발</b><span>뚜안쩌우 선착장으로</span></span></li>
+          <li><span class="t">11:30</span><span class="what"><b>크루즈 탑승</b><span>여권·예약 확인, 가족 선실</span></span></li>
+          <li><span class="t">12:30</span><span class="what"><b>선상 점심</b><span>해산물 위주, 아이 메뉴 확인</span></span></li>
+          <li><span class="t">15:00</span><span class="what"><b>카약 · 동굴 탐방</b><span>구명조끼 필수, 아이는 보호자와</span></span></li>
+          <li><span class="t">18:00</span><span class="what"><b>선상 일몰 · 저녁</b><span>갑판에서 노을, 이른 취침</span></span></li>
+        </ul>
+        <div class="draft">확정 후 채우기: 크루즈 이름 / 선실 / 픽업 시간</div>
+      </article>
+
+      <article class="day card" style="--day:#d2649a">
+        <h3><span class="n">DAY 6</span> 복귀 &amp; 아쿠아리움</h3>
+        <div class="theme">7/29 (목) · 실내에서 더위 식히기</div>
+        <ul class="time">
+          <li><span class="t">07:00</span><span class="what"><b>크루즈 조식 · 일출</b><span>갑판에서 아침, 짐 정리</span></span></li>
+          <li><span class="t">10:30</span><span class="what"><b>하선 → 하노이로</b><span>차로 2시간 30분</span></span></li>
+          <li><span class="t">13:30</span><span class="what"><b>점심 · 숙소 체크인</b><span>짐 풀고 잠깐 쉬기</span></span></li>
+          <li><span class="t">15:00</span><span class="what"><b>롯데월드 아쿠아리움</b><span>지하 1~2층, 9:30~22:00</span></span></li>
+          <li><span class="t">18:30</span><span class="what"><b>저녁 · 서호 산책</b><span>해 진 뒤 선선해져요</span></span></li>
+        </ul>
+        <div class="draft">확정 후 채우기: 아쿠아리움 티켓 / 저녁 식당</div>
+      </article>
+
+      <article class="day card" style="--day:#5f8b3a">
+        <h3><span class="n">DAY 7</span> 닌빈 짱안 보트</h3>
+        <div class="theme">7/30 (금) · 오전 보트, 오후 휴식</div>
+        <ul class="time">
+          <li><span class="t">07:00</span><span class="what"><b>출발</b><span>닌빈까지 차로 2시간</span></span></li>
+          <li><span class="t">09:30</span><span class="what"><b>짱안 보트 투어</b><span>동굴·절경, 2~3시간 (아이 구명조끼)</span></span></li>
+          <li><span class="t">13:00</span><span class="what"><b>점심 · 하노이로</b><span>차로 2시간, 아이 낮잠</span></span></li>
+          <li><span class="t">16:00</span><span class="what"><b>숙소 수영장 · 휴식</b><span>여행 마지막 여유</span></span></li>
+          <li><span class="t">19:00</span><span class="what"><b>마지막 저녁</b><span>가족이 좋아한 메뉴로 한 번 더</span></span></li>
+        </ul>
+        <div class="draft">확정 후 채우기: 보트 투어 예약 / 점심 식당</div>
+      </article>
+
+      <article class="day card" style="--day:#8a6a4f">
+        <h3><span class="n">DAY 8</span> 쇼핑 &amp; 귀국</h3>
+        <div class="theme">7/31 (토) · 쇼핑은 짧게, 공항은 여유 있게</div>
+        <ul class="time">
+          <li><span class="t">08:30</span><span class="what"><b>조식 · 체크아웃</b><span>짐은 호텔에 맡기고 가볍게</span></span></li>
+          <li><span class="t">09:30</span><span class="what"><b>동쑤언 시장</b><span>커피·건과일·기념품, 흥정은 짧게</span></span></li>
+          <li><span class="t">12:00</span><span class="what"><b>점심 · 공항 이동</b><span>시내에서 40~50분</span></span></li>
+          <li><span class="t">15:30</span><span class="what"><b>노이바이 공항 도착</b><span>국제선 2시간 30분 전</span></span></li>
+          <li><span class="t">18:00</span><span class="what"><b>귀국편 탑승</b><span>김해 도착은 8/1(일) 새벽 (예시)</span></span></li>
         </ul>
         <div class="draft">확정 후 채우기: 귀국편 시각 / 공항 이동 수단</div>
       </article>
     </div>
 
-    <div class="note itinerary-note">
-      <b>알아 두면 좋은 것</b><br>
-      베트남은 한국보다 <b>2시간 느립니다</b>(한국 오후 3시 = 베트남 오후 1시). 부산 출발편은 저녁·밤 출발이 많아 현지 도착이 밤늦은 경우가 많으니, 첫날은 일정을 비워 두는 게 좋아요. 4일 이상으로 늘리면 하루는 리조트에서 아무것도 안 하는 날로 두는 편이 가족 모두에게 편합니다.
+    <div class="note">
+      <b>일정을 바꿀 때</b> — 하롱베이를 <b>데이 크루즈</b>로 바꾸면 Day 5 저녁에 하노이로 돌아와 7박 모두 하노이에서 자고, Day 6은 하노이 실내 휴식이 됩니다. 닌빈(짱안)이 부담되면 Day 7을 <b>롯데몰·수영장·키즈카페</b>로 바꿔도 좋아요. 7월 말은 소나기가 잦으니, 야외 일정은 그날 아침 날씨를 보고 순서를 바꾸는 게 안전합니다.
     </div>
   </div>
 </section>
@@ -892,7 +871,7 @@
     <div class="sec-head">
       <span class="kicker">Checklist</span>
       <h2>준비물 · 체크리스트</h2>
-      <p>각자 폰에서 열어 직접 체크해 보세요. 체크한 상태는 그 폰에만 저장되고, 다른 사람 화면과는 섞이지 않습니다.</p>
+      <p>3명·초등 아이·7월 더위 기준입니다. 각자 폰에서 열어 직접 체크해 보세요. 체크한 상태는 그 폰에만 저장됩니다.</p>
     </div>
 
     <div class="check-head">
@@ -905,66 +884,80 @@
 
     <div class="groups">
       <div class="group card">
-        <h3>🛂 서류·입국 <span class="count" data-count-for="docs"></span></h3>
+        <h3>서류·입국 <span class="count" data-count-for="docs"></span></h3>
         <div data-group="docs">
-          <label class="item"><input type="checkbox" data-ck="passport"><span class="txt">여권 유효기간 6개월 이상 확인<small>부족하면 미리 재발급 (2~4주 걸립니다)</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="passport"><span class="txt">여권 유효기간 6개월 이상 확인<small>2027-07-24 출발이면 2028-01-24 이후까지 유효해야 해요</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="kid-passport"><span class="txt">아이 여권 따로 확인<small>어른 여권과 만료일이 달라요. 6개월 이상 남았는지</small></span></label>
           <label class="item"><input type="checkbox" data-ck="passport-copy"><span class="txt">여권 사본 · 사진 1장씩 보관<small>휴대폰 사진 + 종이 한 장</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="visa-check"><span class="txt">무비자 45일 규정 확인<small>45일 초과 시 e-visa 필요. 출발 전 재확인</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="visa-check"><span class="txt">무비자 45일 규정 확인<small>7박 8일은 해당 없음. 출발 전 재확인</small></span></label>
           <label class="item"><input type="checkbox" data-ck="return-ticket"><span class="txt">출국(귀국) 항공권 준비<small>입국 심사에서 요구할 수 있어요</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="kid-doc"><span class="txt">아이 동반 서류<small>부모 한 명만 동반 시 영문 가족관계증명서 등 준비</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="kid-doc"><span class="txt">아이 동반 서류<small>부모 한 명만 동반 시 영문 가족관계증명서 등</small></span></label>
         </div>
       </div>
 
       <div class="group card">
-        <h3>✈️ 항공·숙소 <span class="count" data-count-for="travel"></span></h3>
+        <h3>항공·숙소 <span class="count" data-count-for="travel"></span></h3>
         <div data-group="travel">
-          <label class="item"><input type="checkbox" data-ck="flight"><span class="txt">항공권 예매 (좌석 함께 지정)<small>가족 좌석 붙이기, 수하물 규정 확인</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="hotel"><span class="txt">숙소 예약 (패밀리룸·조식 포함)<small>무료 취소 조건 확인</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="pickup"><span class="txt">공항 픽업 차량 예약<small>인원수·캐리어 수 알려 주기</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="insurance"><span class="txt">여행자 보험 가입<small>가족 전원, 해외 의료비 포함</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="activity"><span class="txt">액티비티·투어 예약<small>Day 3 코스 확정 후</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="flight"><span class="txt">항공권 예매 (3명 좌석 함께)<small>김해–하노이 직항, 수하물 규정 확인</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="hotel"><span class="txt">숙소 예약 (패밀리룸·조식)<small>호안끼엠 주변, 4박+2박 또는 크루즈 기간 짐 보관</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="cruise"><span class="txt">하롱베이 크루즈 예약<small>가족 선실·픽업 포함 여부 확인</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="puppet"><span class="txt">탕롱 수상인형극 예매<small>아이와 앞자리, 저녁 공연</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="pickup"><span class="txt">공항 픽업 차량 예약<small>3명·캐리어 수 알려 주기</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="insurance"><span class="txt">여행자 보험 가입<small>3명 모두, 해외 의료비 포함</small></span></label>
         </div>
       </div>
 
       <div class="group card">
-        <h3>💳 돈·통신 <span class="count" data-count-for="money"></span></h3>
+        <h3>돈·통신 <span class="count" data-count-for="money"></span></h3>
         <div data-group="money">
-          <label class="item"><input type="checkbox" data-ck="card"><span class="txt">트래블카드·해외결제 카드 준비<small>카드사에 해외 사용 등록</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="card"><span class="txt">트래블카드·해외결제 카드<small>카드사에 해외 사용 등록</small></span></label>
           <label class="item"><input type="checkbox" data-ck="cash"><span class="txt">소액 현금(동) 환전<small>공항보다 시내 환전이 유리한 경우 많음</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="esim"><span class="txt">유심·eSIM 준비<small>가족 대표 1명 데이터 + 나머지는 와이파이</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="adapter"><span class="txt">전원 어댑터·멀티탭<small>220V지만 콘센트 모양이 달라 한국 플러그가 그대로 안 들어가는 곳이 많아요</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="tip"><span class="txt">팁·소액 잔돈 준비<small>마사지·벨보이 등</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="esim"><span class="txt">유심·eSIM 준비<small>어른 1명 데이터 + 나머지는 와이파이</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="adapter"><span class="txt">전원 어댑터·멀티탭<small>220V지만 콘센트 모양이 달라요</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="grab"><span class="txt">그랩 앱 설치·카드 등록<small>시내 이동은 그랩이 편해요</small></span></label>
         </div>
       </div>
 
       <div class="group card">
-        <h3>💊 건강·상비약 <span class="count" data-count-for="health"></span></h3>
+        <h3>건강·상비약 <span class="count" data-count-for="health"></span></h3>
         <div data-group="health">
-          <label class="item"><input type="checkbox" data-ck="meds"><span class="txt">상비약 세트<small>해열·소화·설사·연고·밴드, 처방약은 영문 처방전</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="sunscreen"><span class="txt">선크림·모자·선글라스<small>아이용 따로</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="mosquito"><span class="txt">모기 기피제<small>저녁 야시장·리조트 정원 대비</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="meds"><span class="txt">상비약 세트<small>소화·설사·연고·밴드, 처방약은 영문 처방전</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="kid-fever"><span class="txt">아이 해열제 · 체온계<small>7월 더위·냉방으로 컨디션이 흔들릴 때</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="sunscreen"><span class="txt">선크림·모자·선글라스<small>자외선 강해요. 아이용 따로</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="mosquito"><span class="txt">모기 기피제<small>저녁 야시장·호수·크루즈 대비</small></span></label>
           <label class="item"><input type="checkbox" data-ck="water"><span class="txt">생수·손소독 물티슈<small>수돗물은 마시지 않기</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="elder"><span class="txt">어르신 건강 체크<small>상비약·보조기구·휠체어 필요 여부</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="cruise-med"><span class="txt">멀미약<small>하롱베이 크루즈·닌빈 보트 대비</small></span></label>
         </div>
       </div>
 
       <div class="group card">
-        <h3>🎒 짐·생활 <span class="count" data-count-for="pack"></span></h3>
+        <h3>더위·물놀이 <span class="count" data-count-for="heat"></span></h3>
+        <div data-group="heat">
+          <label class="item"><input type="checkbox" data-ck="fan"><span class="txt">휴대용 선풍기<small>33~36℃ 야외 이동 필수템</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="rain"><span class="txt">접이식 우산·얇은 우비<small>오후 소나기 대비, 아이용 우비도</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="spare"><span class="txt">여벌옷 1~2벌<small>땀·비에 젖었을 때 갈아입기</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="swim"><span class="txt">수영복·아쿠아슈즈·튜브<small>숙소 수영장·하롱베이 물놀이</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="cool-towel"><span class="txt">쿨링 타월·물병<small>아이 목·등에 두르기</small></span></label>
+        </div>
+      </div>
+
+      <div class="group card">
+        <h3>짐·생활 <span class="count" data-count-for="pack"></span></h3>
         <div data-group="pack">
-          <label class="item"><input type="checkbox" data-ck="swim"><span class="txt">수영복·래시가드·아쿠아슈즈<small>아이 물놀이용 튜브도</small></span></label>
           <label class="item"><input type="checkbox" data-ck="light"><span class="txt">얇은 긴팔·가벼운 겉옷<small>실내 냉방·비 올 때 대비</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="shoes"><span class="txt">편한 신발 2켤레<small>모래 털어낼 슬리퍼 포함</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="shoes"><span class="txt">편한 신발 2켤레<small>옛거리·계단 많은 곳 대비</small></span></label>
           <label class="item"><input type="checkbox" data-ck="bag"><span class="txt">방수팩·지퍼백<small>폰·여권·젖은 옷 보관</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="snack"><span class="txt">아이 간식·이동용 물병<small>비행기·차 안 대비</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="snack"><span class="txt">아이 간식·이동용 물병<small>비행기·차 안·보트 대비</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="entertain"><span class="txt">아이 책·색연필·태블릿<small>2시간 차 이동·식당 대기용</small></span></label>
         </div>
       </div>
 
       <div class="group card">
-        <h3>📱 출발 전날 <span class="count" data-count-for="final"></span></h3>
+        <h3>출발 전날 <span class="count" data-count-for="final"></span></h3>
         <div data-group="final">
           <label class="item"><input type="checkbox" data-ck="checkin"><span class="txt">온라인 체크인<small>출발 24시간 전부터</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="docs-offline"><span class="txt">예약 확인서 오프라인 저장<small>항공·숙소·픽업·보험</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="weather"><span class="txt">현지 날씨·우산 확인<small>우기철이면 우비 챙기기</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="docs-offline"><span class="txt">예약 확인서 오프라인 저장<small>항공·숙소·크루즈·수상인형극·보험</small></span></label>
+          <label class="item"><input type="checkbox" data-ck="weather"><span class="txt">현지 날씨·태풍 확인<small>하롱베이 배 일정 변경 여부도</small></span></label>
           <label class="item"><input type="checkbox" data-ck="emergency"><span class="txt">비상 연락처 저장<small>주베트남 한국대사관·영사콜센터(+82-2-3210-0404)</small></span></label>
           <label class="item"><input type="checkbox" data-ck="home"><span class="txt">집·반려동물·택배 정리<small>가스·전원 확인</small></span></label>
         </div>
@@ -981,25 +974,37 @@
     <div class="sec-head">
       <span class="kicker">Family Vote</span>
       <h2>가족 의견 모으기</h2>
-      <p>아래에서 가고 싶은 곳을 하나 골라 보세요. 각자 폰에서 고르면 이 기기에만 기억됩니다 — 화면에 보이는 선택을 가족에게 말로 알려 주면 됩니다.</p>
+      <p>날짜는 7월 24일~31일로 정해졌어요. 이제 <b>하롱베이 방식</b>과 <b>닌빈 당일 여부</b>만 정하면 일정이 완성됩니다.</p>
     </div>
 
     <div class="vote card">
-      <h3>나는 어디가 좋아?</h3>
-      <p>가장 끌리는 곳 하나를 골라 주세요. 두 곳을 함께 가는 코스(예: 다낭 3박 + 호이안 1박)도 가능합니다.</p>
-      <div class="pick" role="radiogroup" aria-label="가고 싶은 도시">
-        <label><input type="radio" name="city" value="다낭·호이안"> 다낭·호이안</label>
-        <label><input type="radio" name="city" value="나트랑"> 나트랑</label>
-        <label><input type="radio" name="city" value="푸꾸옥"> 푸꾸옥</label>
-        <label><input type="radio" name="city" value="하노이·하롱베이"> 하노이·하롱베이</label>
-        <label><input type="radio" name="city" value="아직 모르겠어요"> 아직 모르겠어요</label>
+      <div class="q">
+        <h3>하롱베이, 어떻게 갈까?</h3>
+        <p>1박 크루즈는 일몰·일출을 배 위에서 봅니다. 데이 크루즈는 왕복 5시간 이동이지만 숙소를 옮기지 않아요.</p>
+        <div class="pick" role="radiogroup" aria-label="하롱베이 일정">
+          <label><input type="radio" name="cruise" value="1박 크루즈"> 1박 크루즈</label>
+          <label><input type="radio" name="cruise" value="데이 크루즈"> 데이 크루즈</label>
+          <label><input type="radio" name="cruise" value="아직 모르겠어요"> 아직 모르겠어요</label>
+        </div>
+        <div class="vote-result" id="cruiseResult" aria-live="polite"></div>
       </div>
-      <div class="vote-result" id="voteResult" aria-live="polite"></div>
+
+      <div class="q">
+        <h3>Day 7, 닌빈 짱안 보트 갈까?</h3>
+        <p>동굴과 물길을 배로 도는 코스(2~3시간). 더위가 걱정되면 하노이에서 수영장·아쿠아리움으로 쉬어도 됩니다.</p>
+        <div class="pick" role="radiogroup" aria-label="닌빈 일정">
+          <label><input type="radio" name="ninhbinh" value="가고 싶어요"> 가고 싶어요</label>
+          <label><input type="radio" name="ninhbinh" value="하노이에서 쉴래요"> 하노이에서 쉴래요</label>
+          <label><input type="radio" name="ninhbinh" value="아직 모르겠어요"> 아직 모르겠어요</label>
+        </div>
+        <div class="vote-result" id="ninhbinhResult" aria-live="polite"></div>
+      </div>
+
       <p class="vote-help">선택은 이 폰에만 저장됩니다. 여러 사람의 의견은 각자 고른 뒤 서로 말로 확인해 주세요.</p>
 
       <div class="ask">
-        <b>정해지면 알려 주세요 🙌</b><br>
-        도시·시기·인원 중 하나라도 정해지면 알려 주세요. 그때마다 이 페이지의 지도 핀·일정표·비교표를 실제 계획으로 바꿔 두겠습니다.
+        <b>정해지면 알려 주세요</b><br>
+        하롱베이 방식이나 닌빈 여부가 정해지면 알려 주세요. 그때마다 이 페이지의 일정표·지도·예약 타임라인을 실제 계획으로 바꿔 두겠습니다.
       </div>
     </div>
   </div>
@@ -1008,8 +1013,8 @@
 </main>
 
 <footer>
-  <p>🌴 2027 베트남 가족여행 준비 페이지</p>
-  <p>지도 타일 © OpenStreetMap contributors · 환율은 참고용입니다. 비행시간·요금·입국 규정은 시점에 따라 달라질 수 있으니 예약 전에 항공사와 공식 안내를 다시 확인해 주세요.</p>
+  <p>2027 하노이 · 하롱베이 가족여행 준비 페이지 · 7.24(토)–7.31(토), 7박 8일</p>
+  <p>지도 타일 © OpenStreetMap contributors · 환율은 참고용입니다. 비행시간·요금·운영시간·입국 규정은 시점에 따라 달라질 수 있으니 예약 전에 공식 안내를 다시 확인해 주세요.</p>
   <p>개인정보(이름·연락처·생일)는 이 페이지에 담지 않았습니다.</p>
   <p>마지막 정리: 2026년 11월 27일</p>
 </footer>
@@ -1020,10 +1025,9 @@
   'use strict';
 
   /* ============================================================
-     여행 설정 — 날짜가 정해지면 TRIP_START에 '2027-07-20'처럼 넣으면
-     히어로의 배지가 자동으로 D-Day로 바뀝니다.
+     여행 설정 — 출발일이 정해져 있어 D-Day가 자동 계산됩니다.
      ============================================================ */
-  var TRIP_START = null;
+  var TRIP_START = '2027-07-24';
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -1038,159 +1042,166 @@
      1. D-Day 배지
      ============================================================ */
   (function paintDday() {
-    var text = $('#ddayText');
-    if (!text) return;
-    if (!TRIP_START) { text.textContent = '시기 조율 중'; return; }
+    var chip = $('#ddayChip');
+    if (!chip) return;
+    if (!TRIP_START) { chip.textContent = '시기 조율 중'; return; }
     var start = new Date(TRIP_START + 'T00:00:00+09:00');
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var target = new Date(start.getFullYear(), start.getMonth(), start.getDate());
     var days = Math.round((target - today) / 86400000);
-    text.textContent = days > 0 ? 'D-' + days : (days === 0 ? 'D-DAY' : 'D+' + Math.abs(days));
+    chip.textContent = days > 0 ? 'D-' + days : (days === 0 ? 'D-DAY' : 'D+' + Math.abs(days));
   }());
 
   /* ============================================================
      2. 지도 데이터 (좌표는 OpenStreetMap 기준)
+        c: 공항 / 숙소 / 명소 / 맛집·시장 / 이동
      ============================================================ */
   var CATS = {
-    airport: { label: '공항',    color: '#2f74c0' },
-    stay:    { label: '숙소 구역', color: '#7c5cc4' },
-    sight:   { label: '명소',    color: '#0f8f83' },
-    food:    { label: '맛집·시장', color: '#e5714a' }
+    airport: { label: '공항',      mark: '공' },
+    stay:    { label: '숙소 구역',  mark: '숙' },
+    sight:   { label: '명소',      mark: '명' },
+    food:    { label: '맛집·시장',  mark: '맛' },
+    move:    { label: '이동',      mark: '이' }
   };
-  var CAT_ICON = { airport: '✈️', stay: '🏨', sight: '📸', food: '🍜' };
 
   function gmapDir(lat, lng) {
     return 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng +
       '&travelmode=driving&dir_action=navigate';
   }
 
-  var CITIES = [
+  var DAYS = [
     {
-      id: 'danang', tab: '다낭·호이안', flag: '🏖️',
-      title: '다낭 · 호이안',
-      blurb: '미케비치 해변에 리조트를 잡고, 하루는 호이안 옛거리로. 공항에서 해변까지 차로 10~15분이라 첫날·마지막 날이 편합니다.',
-      spots: [
-        { n: '다낭 국제공항', c: 'airport', lat: 16.0426, lng: 108.1972,
-          d: '김해에서 직항으로 도착하는 공항. 시내·미케비치까지 차로 10~15분입니다.',
-          w: '도착 후 30분 내 이동' },
-        { n: '미케비치 호텔 지구', c: 'stay', lat: 16.0397, lng: 108.2513,
-          d: '보 응우옌 지압 거리 연선에 패밀리 리조트가 몰려 있어요. 수영장·키즈클럽이 있는 곳을 고르면 편합니다.',
-          w: '체크인 15:00 · 체크아웃 12:00' },
-        { n: '용다리 (한강)', c: 'sight', lat: 16.0612, lng: 108.2279,
-          d: '주말 밤에 불과 물을 뿜는 쇼를 합니다. 강변 산책과 야경이 좋아요.',
-          w: '토·일 저녁 21:00 전후' },
-        { n: '오행산', c: 'sight', lat: 16.0040, lng: 108.2628,
-          d: '동굴 사원과 전망대. 계단이 많으니 어르신은 엘리베이터를 이용하세요.',
-          w: '오전 7~9시 (더위 피하기)' },
-        { n: '호이안 옛거리', c: 'sight', lat: 15.8780, lng: 108.3240,
-          d: '등불이 켜지는 저녁이 가장 예쁩니다. 다낭에서 차로 40분.',
-          w: '17:00~20:00' },
-        { n: '호이안 야시장', c: 'food', lat: 15.8758, lng: 108.3259,
-          d: '안호이 섬 야시장. 등불 배 띄우기와 길거리 간식이 있어요.',
-          w: '18:00~21:00' },
-        { n: '한시장', c: 'food', lat: 16.0684, lng: 108.2243,
-          d: '커피·기념품·건과일 쇼핑. 흥정은 필수입니다.',
-          w: '오전 8~10시 (덜 붐빔)' },
-        { n: '바나힐 · 골든브리지', c: 'sight', lat: 15.9959, lng: 107.9891,
-          d: '케이블카를 타고 올라가는 산 위 테마파크. 골든브리지가 대표 사진 명소입니다.',
-          w: '오전 일찍 (케이블카 대기 적음)' }
-      ]
-    },
-    {
-      id: 'nhatrang', tab: '나트랑', flag: '🌊',
-      title: '나트랑',
-      blurb: '해변 바로 앞에 호텔이 늘어서 있고, 섬 케이블카·워터파크·머드온천이 한곳에 모여 있어 아이와 어르신 모두 지루할 틈이 없습니다.',
-      spots: [
-        { n: '깜란 국제공항', c: 'airport', lat: 11.9983, lng: 109.2174,
-          d: '시내까지 차로 40~50분. 픽업 차량을 미리 예약해 두는 게 편합니다.',
-          w: '도착 후 1시간 내 이동' },
-        { n: '나트랑 해변 호텔 지구', c: 'stay', lat: 12.2334, lng: 109.1972,
-          d: '쩐푸 거리 해변 앞 호텔 지구. 바다까지 걸어서 2분 거리입니다.',
-          w: '체크인 14:00 · 일몰 17:30 전후' },
-        { n: '포나가르 사원', c: 'sight', lat: 12.2654, lng: 109.1952,
-          d: '참파 왕국의 힌두 사원. 언덕 위에서 강과 시내가 내려다보입니다.',
-          w: '오전 7~9시 (햇빛 강함)' },
-        { n: '빈원더스 나트랑', c: 'sight', lat: 12.2174, lng: 109.2412,
-          d: '혼째 섬 전체가 테마파크·워터파크·아쿠아리움. 케이블카로 들어갑니다.',
-          w: '개장 9시, 하루 종일' },
-        { n: '아이리조트 머드온천', c: 'sight', lat: 12.2718, lng: 109.1748,
-          d: '머드온천과 온천풀. 아이도 즐기는 온천 워터파크입니다.',
-          w: '오후 15~17시' },
-        { n: '롱선 사원', c: 'sight', lat: 12.2513, lng: 109.1806,
-          d: '큰 흰 불상이 있는 사원. 시내에서 가까워 잠깐 들르기 좋습니다.',
-          w: '오전 8~10시' },
-        { n: '나트랑 야시장', c: 'food', lat: 12.2396, lng: 109.1958,
-          d: '해산물과 기념품이 모인 저녁 시장. 숯불 해산물이 인기입니다.',
-          w: '18:00~22:00' }
-      ]
-    },
-    {
-      id: 'phuquoc', tab: '푸꾸옥', flag: '🏝️',
-      title: '푸꾸옥',
-      blurb: '섬 전체가 리조트 섬. 서쪽 롱비치에 숙소를 잡으면 일몰을 매일 보고, 테마파크·사파리는 북쪽에 모여 있습니다.',
-      spots: [
-        { n: '푸꾸옥 국제공항', c: 'airport', lat: 10.1727, lng: 103.9922,
-          d: '섬 북쪽 공항. 롱비치까지 차로 15분 정도입니다.',
-          w: '도착 후 30분 내 이동' },
-        { n: '롱비치 리조트 지구', c: 'stay', lat: 10.1288, lng: 103.9805,
-          d: '바이쯔엉(롱비치) 해변 연선에 패밀리 리조트가 이어집니다. 일몰이 유명합니다.',
-          w: '체크인 15:00 · 일몰 18:00 전후' },
-        { n: '딘꺼우 야시장', c: 'food', lat: 10.2163, lng: 103.9606,
-          d: '저녁 해산물·야시장. 듀엉동 시내 중심이라 숙소에서 가깝습니다.',
-          w: '18:00~22:00' },
-        { n: '딘꺼우 사원', c: 'sight', lat: 10.2172, lng: 103.9564,
-          d: '바다 위 바위에 앉은 작은 사원. 일몰 포인트로도 좋습니다.',
-          w: '일몰 30분 전' },
-        { n: '빈원더스 푸꾸옥', c: 'sight', lat: 10.3384, lng: 103.8547,
-          d: '대형 테마파크·워터파크·수족관. 하루를 통째로 씁니다.',
-          w: '개장 9시~' },
-        { n: '빈펄 사파리', c: 'sight', lat: 10.3394, lng: 103.8950,
-          d: '반나절 사파리. 아이들이 가장 좋아하는 코스입니다.',
-          w: '오전 9~12시' },
-        { n: '혼똔 케이블카', c: 'sight', lat: 9.9920, lng: 104.0124,
-          d: '바다 위를 가로지르는 긴 케이블카. 반대편 혼똔 섬 워터파크와 연결됩니다. 안토이역에서 출발.',
-          w: '오전 9~10시 (덜 붐빔)' },
-        { n: '선셋 사나토', c: 'sight', lat: 10.1540, lng: 103.9794,
-          d: '일몰 포토스팟과 비치클럽. 아이와 모래놀이 하기 좋습니다.',
-          w: '일몰 1시간 전' }
-      ]
-    },
-    {
-      id: 'hanoi', tab: '하노이·하롱베이', flag: '⛵',
-      title: '하노이 · 하롱베이',
-      blurb: '호안끼엠 호수 주변에 숙소를 잡고 옛거리를 걷다가, 하루는 차로 2시간 30분 이동해 하롱베이 크루즈로 1박. 도시와 자연을 함께 보는 코스입니다.',
+      id: 'd1', tab: 'Day 1', color: '#0f8f83',
+      title: 'Day 1 · 7/24 (토) 도착',
+      blurb: '노이바이 공항에서 호안끼엠으로. 첫날은 짐 풀고 호수 야경과 쌀국수 한 그릇이면 충분합니다.',
+      center: [21.040, 105.845], zoom: 12,
       spots: [
         { n: '노이바이 국제공항', c: 'airport', lat: 21.2189, lng: 105.8045,
-          d: '시내까지 차로 40~50분. 공항버스 86번도 있습니다.',
+          d: '김해에서 직항으로 도착하는 공항. 시내(호안끼엠)까지 차로 40~50분입니다.',
           w: '도착 후 1시간 내 이동' },
-        { n: '호안끼엠 호수 호텔 지구', c: 'stay', lat: 21.0288, lng: 105.8525,
-          d: '호수 주변 호텔 지구. 옛거리까지 걸어서 10분 거리입니다.',
-          w: '체크인 14:00 · 호수 야경 20:00' },
-        { n: '하노이 옛거리', c: 'sight', lat: 21.0353, lng: 105.8500,
-          d: '36거리 골목과 길거리 음식, 맥주 거리. 저녁에 가장 활기찹니다.',
-          w: '18:00~21:00' },
-        { n: '성요셉 성당', c: 'sight', lat: 21.0286, lng: 105.8489,
-          d: '하노이 대성당. 앞 카페 골목에서 커피 한 잔 하기 좋습니다.',
-          w: '오전 8~10시' },
+        { n: '호안끼엠 호수 & 숙소 지구', c: 'stay', lat: 21.0288, lng: 105.8525,
+          d: '호수 주변에 패밀리 호텔이 많아요. 옛거리·성당·수상인형극장까지 걸어서 10분 거리입니다.',
+          w: '체크인 14:00 · 야경 20:00 이후' },
+        { n: '포 자 쭈옌 (쌀국수)', c: 'food', lat: 21.0336, lng: 105.8464,
+          d: '하노이에서 유명한 소고기 쌀국수집(49 Bát Đàn). 줄이 길어 조금 일찍 가세요.',
+          w: '오전 6~10시, 오후 18~20시' }
+      ]
+    },
+    {
+      id: 'd2', tab: 'Day 2', color: '#e5714a',
+      title: 'Day 2 · 7/25 (일) 호안끼엠 주말',
+      blurb: '일요일 저녁 호안끼엠 호수 주변이 차 없는 거리로 바뀝니다. 낮에는 그늘 산책, 저녁에는 수상인형극과 옛거리.',
+      center: [21.031, 105.851], zoom: 15,
+      spots: [
+        { n: '호안끼엠 호수 보행거리', c: 'sight', lat: 21.0288, lng: 105.8525,
+          d: '금·토·일 저녁 차 없는 거리. 자전거·공연·길거리 간식이 늘어나 아이가 좋아합니다.',
+          w: '일요일 19:00 이후 (낮엔 그늘 산책)' },
+        { n: '응옥선 사원', c: 'sight', lat: 21.0307, lng: 105.8524,
+          d: '호수 위 붉은 다리로 들어가는 사원. 아이와 사진 찍기 좋아요.',
+          w: '07:00~18:00' },
+        { n: '탕롱 수상인형극장', c: 'sight', lat: 21.0317, lng: 105.8535,
+          d: '물 위에서 하는 인형극. 50분 공연으로 아이들이 가장 좋아하는 코스입니다.',
+          w: '16:10~20:00 공연 · 미리 예매' },
+        { n: '타이벡 맥주거리', c: 'food', lat: 21.0353, lng: 105.8520,
+          d: '옛거리의 맥주 골목. 저녁에 활기가 넘치고 아이스크림 가게도 많아요.',
+          w: '19:00~22:00' }
+      ]
+    },
+    {
+      id: 'd3', tab: 'Day 3', color: '#b98a2e',
+      title: 'Day 3 · 7/26 (월) 유적 & 기찻길',
+      blurb: '오전에 문묘와 탕롱 황성을 걷고, 가장 더운 시간엔 숙소 수영장. 해가 기울면 기찻길 마을과 성당.',
+      center: [21.032, 105.842], zoom: 14,
+      spots: [
         { n: '문묘', c: 'sight', lat: 21.0288, lng: 105.8360,
           d: '베트남 최초의 대학. 정원이 넓어 아이와 산책하기 좋습니다.',
-          w: '오전 8~10시' },
-        { n: '호찌민 묘소', c: 'sight', lat: 21.0368, lng: 105.8347,
-          d: '묘소·주석궁·원필라탑. 오전에만 개방하니 시간을 맞춰 가세요(월·금 휴무).',
-          w: '오전 8~11시' },
+          w: '08:00~17:00 · 오전 추천' },
+        { n: '탕롱 황성', c: 'sight', lat: 21.0363, lng: 105.8403,
+          d: '유네스코 세계유산. 발굴터와 성문이 남아 있고 그늘이 적습니다.',
+          w: '08:00~17:00 · 오전 추천' },
+        { n: '분짜 흐엉리엔', c: 'food', lat: 21.0181, lng: 105.8539,
+          d: '오바마 분짜로 유명한 집(24 Lê Văn Hưu). 웨이팅이 있어 조금 일찍 가세요.',
+          w: '점심 11:30~13:00' },
         { n: '기찻길 마을', c: 'sight', lat: 21.0309, lng: 105.8448,
           d: '기차가 지나가는 카페 골목. 기차 시간 확인이 필수이고 출입이 제한될 때가 있습니다.',
-          w: '기차 통과 30분 전' },
-        { n: '동쑤언 시장', c: 'food', lat: 21.0383, lng: 105.8497,
-          d: '하노이 최대 재래시장. 기념품·건과일·커피를 여기서 많이 삽니다.',
-          w: '오전 8~10시' },
-        { n: '뚜안쩌우 선착장', c: 'sight', lat: 20.9226, lng: 106.9907,
+          w: '기차 통과 30분 전 · 카페 9:00~22:00' },
+        { n: '성요셉 성당', c: 'sight', lat: 21.0286, lng: 105.8489,
+          d: '하노이 대성당. 앞 카페 골목에서 커피 한 잔 하기 좋습니다.',
+          w: '오전 8~10시 또는 저녁' }
+      ]
+    },
+    {
+      id: 'd4', tab: 'Day 4', color: '#2f74c0',
+      title: 'Day 4 · 7/27 (화) 바딘 & 전망대',
+      blurb: '호찌민 묘소는 오전에만 열고 월·금 휴무라 화요일인 오늘 넣었습니다. 한낮에는 롯데센터 전망대로.',
+      center: [21.040, 105.825], zoom: 13,
+      spots: [
+        { n: '호찌민 묘소 · 바딘 광장', c: 'sight', lat: 21.0368, lng: 105.8347,
+          d: '묘소·주석궁·원필라탑. 오전에만 개방하고 월·금은 휴무입니다.',
+          w: '08:00~11:00 (월·금 휴무)' },
+        { n: '롯데센터 하노이 전망대', c: 'sight', lat: 21.0323, lng: 105.8126,
+          d: '65층 전망대에서 하노이 시내를 한눈에. 한낮 더위를 피하기 좋습니다.',
+          w: '10:00~22:00 · 일몰 무렵 추천' },
+        { n: '서호', c: 'sight', lat: 21.0580, lng: 105.8140,
+          d: '호수 둘레에 카페와 산책로가 이어집니다. 해 질 무렵 바람이 시원해요.',
+          w: '17:30~19:00' }
+      ]
+    },
+    {
+      id: 'd5', tab: 'Day 5', color: '#7c5cc4',
+      title: 'Day 5 · 7/28 (수) 하롱베이',
+      blurb: '하노이에서 차로 2시간 30분. 뚜안쩌우 선착장에서 크루즈에 올라 하루를 배 위에서 보냅니다.',
+      center: [20.94, 107.02], zoom: 11,
+      spots: [
+        { n: '뚜안쩌우 선착장', c: 'move', lat: 20.9226, lng: 106.9907,
           d: '하롱베이 크루즈 출발지. 하노이에서 차로 2시간 30분 걸립니다.',
-          w: '크루즈 탑승 30분 전' },
+          w: '11:30 탑승 전 도착' },
         { n: '하롱베이', c: 'sight', lat: 20.9084, lng: 107.0683,
           d: '유네스코 세계유산. 1박 크루즈로 일몰과 일출을 배 위에서 봅니다.',
           w: '1박 2일 크루즈' }
+      ]
+    },
+    {
+      id: 'd6', tab: 'Day 6', color: '#d2649a',
+      title: 'Day 6 · 7/29 (목) 복귀 & 아쿠아리움',
+      blurb: '크루즈에서 내려 하노이로. 오후에는 롯데몰 웨스트레이크의 실내 아쿠아리움에서 더위를 피합니다.',
+      center: [21.076, 105.813], zoom: 15,
+      spots: [
+        { n: '롯데월드 아쿠아리움 하노이', c: 'sight', lat: 21.0760, lng: 105.8125,
+          d: '롯데몰 웨스트레이크 지하 1~2층. 수족관·해양생물 프로그램이 있고 실내라 더위 걱정이 없어요.',
+          w: '09:30~22:00 (입장 마감 21:00)' },
+        { n: '서호 산책', c: 'sight', lat: 21.0580, lng: 105.8140,
+          d: '아쿠아리움에서 차로 10분. 저녁 바람 쐬며 호수 한 바퀴.',
+          w: '18:00~19:30' }
+      ]
+    },
+    {
+      id: 'd7', tab: 'Day 7', color: '#5f8b3a',
+      title: 'Day 7 · 7/30 (금) 닌빈 짱안',
+      blurb: '아침 일찍 닌빈으로 내려가 짱안 보트를 타고, 오후에는 하노이로 돌아와 쉬는 날입니다.',
+      center: [20.252, 105.918], zoom: 12,
+      spots: [
+        { n: '짱안 보트 선착장', c: 'sight', lat: 20.2527, lng: 105.9181,
+          d: '동굴과 물길을 배로 도는 코스. 2~3시간 걸리고 아이 구명조끼를 챙겨 주세요.',
+          w: '07:00~17:00 · 오전 추천' },
+        { n: '닌빈 시내', c: 'move', lat: 20.2506, lng: 105.9745,
+          d: '점심을 먹고 하노이로 돌아가는 길. 차로 2시간입니다.',
+          w: '점심 12:30~13:30' }
+      ]
+    },
+    {
+      id: 'd8', tab: 'Day 8', color: '#8a6a4f',
+      title: 'Day 8 · 7/31 (토) 쇼핑 & 귀국',
+      blurb: '동쑤언 시장에서 기념품을 사고 공항으로. 국제선은 2시간 30분 전 도착이 안전합니다.',
+      center: [21.040, 105.852], zoom: 13,
+      spots: [
+        { n: '동쑤언 시장', c: 'food', lat: 21.0383, lng: 105.8497,
+          d: '하노이 최대 재래시장. 커피·건과일·기념품을 여기서 많이 삽니다.',
+          w: '06:00~18:00 · 오전 추천' },
+        { n: '노이바이 국제공항', c: 'airport', lat: 21.2189, lng: 105.8045,
+          d: '귀국편이 뜨는 공항. 시내에서 40~50분 걸리니 일찍 출발하세요.',
+          w: '출발 2시간 30분 전 도착' }
       ]
     }
   ];
@@ -1201,35 +1212,35 @@
   var map = null;
   var markerLayer = null;
   var markers = [];
-  var currentCity = CITIES[0].id;
+  var currentDay = DAYS[0].id;
 
   function buildLegend() {
     var el = $('#mapLegend');
     if (!el) return;
-    el.innerHTML = Object.keys(CATS).map(function (k) {
-      return '<span><i style="background:' + CATS[k].color + '"></i>' + esc(CATS[k].label) + '</span>';
+    el.innerHTML = DAYS.map(function (d) {
+      return '<span><i style="background:' + d.color + '"></i>' + esc(d.title) + '</span>';
     }).join('');
   }
 
   function buildTabs() {
-    var host = $('#cityTabs');
+    var host = $('#dayTabs');
     if (!host) return;
-    host.innerHTML = CITIES.map(function (c) {
-      return '<button class="ctab" type="button" role="tab" data-city="' + c.id + '"' +
-        ' aria-selected="' + (c.id === currentCity) + '" aria-controls="tripMap">' +
-        '<span class="flag" aria-hidden="true">' + c.flag + '</span>' + esc(c.tab) + '</button>';
+    host.innerHTML = DAYS.map(function (d) {
+      return '<button class="ctab" type="button" role="tab" data-day="' + d.id + '"' +
+        ' style="--day:' + d.color + '" aria-selected="' + (d.id === currentDay) + '" aria-controls="tripMap">' +
+        '<span class="dotc" aria-hidden="true"></span>' + d.tab + '</button>';
     }).join('');
     host.addEventListener('click', function (e) {
       var b = e.target.closest('.ctab');
       if (!b) return;
-      selectCity(b.getAttribute('data-city'), true);
+      selectDay(b.getAttribute('data-day'), true);
     });
   }
 
-  function spotPopup(city, s) {
-    var color = CATS[s.c].color;
+  function spotPopup(day, s) {
+    var color = day.color;
     return '<div class="pop" style="--pin:' + color + '">' +
-      '<span class="pop__cat">' + CAT_ICON[s.c] + ' ' + esc(CATS[s.c].label) + '</span>' +
+      '<span class="pop__cat">' + esc(CATS[s.c].label) + ' · ' + esc(day.tab) + '</span>' +
       '<strong class="pop__title">' + esc(s.n) + '</strong>' +
       '<p class="pop__desc">' + esc(s.d) + '</p>' +
       '<p class="pop__when"><b>추천 시간</b> · ' + esc(s.w) + '</p>' +
@@ -1237,12 +1248,12 @@
       '</div>';
   }
 
-  function buildSpotList(city) {
+  function buildSpotList(day) {
     var host = $('#spotList');
     if (!host) return;
-    host.innerHTML = city.spots.map(function (s, i) {
+    host.innerHTML = day.spots.map(function (s, i) {
       return '<li><button type="button" data-i="' + i + '">' +
-        '<span class="dot" style="--pin:' + CATS[s.c].color + '"></span>' +
+        '<span class="dot" style="--pin-color:' + day.color + '"></span>' +
         '<span><span class="nm">' + esc(s.n) + '</span>' +
         '<span class="cat">' + CATS[s.c].label + ' · ' + esc(s.w) + '</span></span>' +
         '</button></li>';
@@ -1252,55 +1263,52 @@
       var b = e.target.closest('button[data-i]');
       if (!b) return;
       var idx = Number(b.getAttribute('data-i'));
-      var s = city.spots[idx];
+      var s = day.spots[idx];
       if (!map) return;
-      map.flyTo([s.lat, s.lng], Math.max(map.getZoom(), 15), { duration: 0.8 });
+      map.flyTo([s.lat, s.lng], 15, { duration: 0.8 });
       map.once('moveend', function () {
         if (markers[idx]) markers[idx].openPopup();
       });
     };
   }
 
-  function selectCity(id, animate) {
-    var city = CITIES.filter(function (c) { return c.id === id; })[0];
-    if (!city) city = CITIES[0];
-    currentCity = city.id;
+  function selectDay(id, animate) {
+    var day = DAYS.filter(function (d) { return d.id === id; })[0];
+    if (!day) day = DAYS[0];
+    currentDay = day.id;
 
-    $$('#cityTabs .ctab').forEach(function (b) {
-      b.setAttribute('aria-selected', String(b.getAttribute('data-city') === city.id));
+    $$('#dayTabs .ctab').forEach(function (b) {
+      b.setAttribute('aria-selected', String(b.getAttribute('data-day') === day.id));
     });
 
     var blurb = $('#mapBlurb');
     if (blurb) {
-      blurb.innerHTML = '<b>' + city.flag + ' ' + esc(city.title) + '</b>' + esc(city.blurb) +
-        '<div style="margin-top:.5rem;font-size:.76rem;color:#9a8b73">핀 ' + city.spots.length + '곳 · 핀을 누르면 설명이 열립니다</div>';
+      blurb.innerHTML = '<b>' + esc(day.title) + '</b>' + esc(day.blurb) +
+        '<div class="meta">핀 ' + day.spots.length + '곳 · 핀을 누르면 설명이 열립니다</div>';
     }
-    buildSpotList(city);
+    buildSpotList(day);
 
     if (!map) return;
 
     markerLayer.clearLayers();
     markers = [];
-    var pts = [];
 
-    city.spots.forEach(function (s) {
-      pts.push([s.lat, s.lng]);
+    day.spots.forEach(function (s) {
       var icon = L.divIcon({
         className: '',
-        html: '<div class="pin" style="--pin:' + CATS[s.c].color + '"><span>' + CAT_ICON[s.c] + '</span></div>',
+        html: '<div class="pin" style="--pin:' + day.color + '">' + CATS[s.c].mark + '</div>',
         iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -17]
       });
       var m = L.marker([s.lat, s.lng], { icon: icon, title: s.n, alt: s.n })
-        .bindPopup(spotPopup(city, s), { maxWidth: 280, closeButton: true });
+        .bindPopup(spotPopup(day, s), { maxWidth: 285, closeButton: true });
       markerLayer.addLayer(m);
       markers.push(m);
     });
 
-    var bounds = L.latLngBounds(pts);
     if (animate) {
-      map.flyToBounds(bounds, { padding: [45, 45], maxZoom: 14, duration: 1.0 });
+      map.flyTo(day.center, day.zoom, { duration: 0.9 });
     } else {
-      map.fitBounds(bounds, { padding: [45, 45], maxZoom: 14 });
+      map.setView(day.center, day.zoom);
     }
   }
 
@@ -1312,13 +1320,13 @@
       return;
     }
     map = L.map(el, { scrollWheelZoom: true, zoomSnap: 0.5, worldCopyJump: false })
-      .setView([16.03, 108.23], 11);
+      .setView(DAYS[0].center, DAYS[0].zoom);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
     markerLayer = L.layerGroup().addTo(map);
-    selectCity(currentCity, false);
+    selectDay(currentDay, false);
     setTimeout(function () { map.invalidateSize(); }, 220);
   }
 
@@ -1357,12 +1365,12 @@
     });
   }
 
-  function fromVnd(skipSync) {
+  function fromVnd() {
     var input = $('#vndInput');
     var out = $('#krwInput');
     if (!input || !out) return;
     var v = toNum(input.value);
-    if (!skipSync) out.value = v ? fmt(v * fx.krwPerVnd) : '';
+    out.value = v ? fmt(v * fx.krwPerVnd) : '';
     $$('.qbtn').forEach(function (b) {
       b.classList.toggle('is-on', Number(b.getAttribute('data-vnd')) === v && v > 0);
     });
@@ -1435,7 +1443,7 @@
      5. 체크리스트 (localStorage)
      ============================================================ */
   function initChecklist() {
-    var STORE_KEY = 'vn2027.checklist.v1';
+    var STORE_KEY = 'vn2027.checklist.v2';
     var boxes = $$('input[data-ck]');
     var bar = $('#bar');
     var label = $('#progressLabel');
@@ -1471,7 +1479,7 @@
       var total = boxes.length;
       var pct = total ? Math.round((done / total) * 100) : 0;
       if (bar) bar.style.width = pct + '%';
-      if (label) label.textContent = done + ' / ' + total + ' 완료' + (done === total && total ? ' 🎉 다 챙겼어요!' : '');
+      if (label) label.textContent = done + ' / ' + total + ' 완료' + (done === total && total ? ' — 다 챙겼어요!' : '');
       if (progressEl) progressEl.setAttribute('aria-valuenow', String(pct));
     }
 
@@ -1497,48 +1505,38 @@
   }
 
   /* ============================================================
-     6. 가족 의견
+     6. 가족 의견 (하롱베이 · 닌빈)
      ============================================================ */
   function initVote() {
-    var VOTE_KEY = 'vn2027.vote.v1';
-    var radios = $$('input[name="city"]');
-    var result = $('#voteResult');
-    var saved = null;
-    try { saved = localStorage.getItem(VOTE_KEY); } catch (e) { saved = null; }
+    function group(name, key, resultSel) {
+      var radios = $$('input[name="' + name + '"]');
+      var result = $(resultSel);
+      var saved = null;
+      try { saved = localStorage.getItem(key); } catch (e) { saved = null; }
 
-    radios.forEach(function (r) { if (saved && r.value === saved) r.checked = true; });
+      radios.forEach(function (r) { if (saved && r.value === saved) r.checked = true; });
 
-    function show() {
-      var picked = radios.filter(function (r) { return r.checked; })[0];
-      if (result) result.textContent = picked ? '이 폰의 선택: ' + picked.value + ' ✓' : '';
+      function show() {
+        var picked = radios.filter(function (r) { return r.checked; })[0];
+        if (result) result.textContent = picked ? '이 폰의 선택: ' + picked.value : '';
+      }
+
+      radios.forEach(function (r) {
+        r.addEventListener('change', function () {
+          try { localStorage.setItem(key, r.value); } catch (e) { /* 저장 불가 */ }
+          show();
+        });
+      });
+
+      show();
     }
 
-    radios.forEach(function (r) {
-      r.addEventListener('change', function () {
-        try { localStorage.setItem(VOTE_KEY, r.value); } catch (e) { /* 저장 불가 */ }
-        show();
-      });
-    });
-
-    show();
+    group('cruise', 'vn2027.vote.cruise.v1', '#cruiseResult');
+    group('ninhbinh', 'vn2027.vote.ninhbinh.v1', '#ninhbinhResult');
   }
 
   /* ============================================================
-     7. 도시 카드 → 지도 이동
-     ============================================================ */
-  function initCityLinks() {
-    $$('[data-goto]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var id = btn.getAttribute('data-goto');
-        selectCity(id, true);
-        var target = $('#map');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-  }
-
-  /* ============================================================
-     8. 실행
+     7. 실행
      ============================================================ */
   function boot() {
     buildLegend();
@@ -1547,7 +1545,6 @@
     initFx();
     initChecklist();
     initVote();
-    initCityLinks();
   }
 
   if (document.readyState === 'loading') {
