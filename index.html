@@ -631,6 +631,45 @@
     .bar{grid-template-columns:4.1rem 1fr 2.1rem}
   }
 
+  /* ================= 모바일 가로 넘침 방지 ================= */
+  html,body{max-width:100%;overflow-x:clip}
+  section,.wrap,.wrap--wide,.card,.map-layout,.map-side,.map-card{max-width:100%;min-width:0}
+  .fx-grid,.fx-card,.fx-table,.fx-row,.fx-field,.price-list,.days,.info-grid,.status-grid,
+  .groups,.group,.stay-grid,.stay,.budget,.budg-panel,.budg-result,.budg-row,.budg-ctl,
+  .check-head,.progress-wrap,.item,.item .txt,.timeline,.tl,.share-row,.check-head{min-width:0}
+  .fx-field input{min-width:0}
+  .price-list li{flex-wrap:wrap}
+  .price-list .what{min-width:0;overflow-wrap:anywhere}
+  .price-list .krw{margin-left:auto}
+  .item .txt{overflow-wrap:anywhere}
+  .leaflet-container img,.leaflet-container svg{max-width:none}
+  .leaflet-popup-content{max-width:min(252px,78vw)!important}
+
+  @media (max-width:640px){
+    .tabs__inner{flex-wrap:wrap;overflow-x:visible;row-gap:.26rem;padding:.4rem .6rem}
+    .brand{display:none}
+    .tablink{font-size:.79rem;padding:.4rem .6rem;min-height:36px}
+    .tabs__inner .tablink{flex:0 0 auto}
+    section{scroll-margin-top:calc(var(--navH, 84px) + 10px)}
+    .day-tabs{scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding-bottom:.6rem}
+    .ctab{scroll-snap-align:start;font-size:.79rem;padding:.44rem .72rem}
+    .fx-grid{grid-template-columns:minmax(0,1fr)}
+    .fx-field input{font-size:1.2rem}
+    .fx-card,.fx-table{padding:1rem .9rem 1.1rem}
+    .price-list li{font-size:.82rem}
+    .item{font-size:.84rem}
+  }
+
+  @media (max-width:520px){
+    section{padding:2.2rem .85rem}
+    .hero{padding:2.3rem .85rem 3rem}
+    .sec-head h2{font-size:1.3rem}
+    .stay dl div{grid-template-columns:4.3rem 1fr}
+    .budg-row__top label{font-size:.8rem}
+    .bar{grid-template-columns:3.9rem 1fr 2rem}
+    .legend{font-size:.73rem;gap:.35rem .7rem}
+  }
+
   @media print{
     .tabs,.hero__actions,.map-card,.fx-refresh{display:none}
     body{background:#fff}
@@ -2340,6 +2379,7 @@
      ============================================================ */
   function initNav() {
     var inner = $('.tabs__inner');
+    var navBar = $('.tabs');
     var links = $$('.tablink[href^="#"]');
     var sections = [];
     links.forEach(function (a) {
@@ -2347,6 +2387,14 @@
       if (sec) sections.push(sec);
     });
     if (!sections.length) return;
+
+    function syncNav() {
+      if (!navBar) return;
+      document.documentElement.style.setProperty('--navH', Math.round(navBar.getBoundingClientRect().height) + 'px');
+    }
+    syncNav();
+    window.addEventListener('resize', syncNav);
+    window.addEventListener('load', syncNav);
 
     function setCurrent(hash) {
       links.forEach(function (a) {
