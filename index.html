@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>2027 하노이 가족여행 · 7.24–7.31 · 부산 출발</title>
-<meta name="description" content="2027년 7월 24일~31일, 7박 8일 하노이·하롱베이 가족여행(3명·초등 아이 동반). 일자별 동선 지도, 베트남 동↔원화 환율 계산기, 예약 타임라인, 8일 일정, 준비물 체크리스트.">
+<meta name="description" content="2027년 7월 24일~31일, 7박 8일 하노이·하롱베이 가족여행(3명·초등 아이 동반). 전체·일자별 동선 지도와 이동 경로, 숙소 후보 비교, 3인 예상 경비 계산기, 동↔원화 환율, 8일 일정, 준비물 체크리스트.">
 <meta name="theme-color" content="#0b4f4a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="2027 하노이 가족여행 · 7.24–7.31">
-<meta property="og:description" content="7박 8일, 3명·초등 아이 동반. 일자별 동선 지도와 환율 계산기, 예약 타임라인까지 한 페이지에.">
+<meta property="og:description" content="7박 8일, 3명·초등 아이 동반. 전체·일자별 동선 지도, 숙소 비교, 3인 예상 경비 계산기까지 한 페이지에.">
 <meta property="og:url" content="https://hamting23-jpg.github.io/vietnam-family-trip/">
 <link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E">
 
@@ -437,6 +437,200 @@
     .progress span{transition:none}
     .hbtn:hover{transform:none}
   }
+  /* ================= 업그레이드: 내비게이션 ================= */
+  .tabs__inner{scroll-padding-left:.8rem}
+  .tablink{min-height:38px}
+  button.hbtn{border:0;font-family:inherit;cursor:pointer}
+  button.hbtn.hbtn--ghost{border:1px solid rgba(255,255,255,.4)}
+
+  /* ================= 업그레이드: 지도 동선·목록 연동 ================= */
+  .map-toolbar{display:flex;flex-wrap:wrap;gap:.4rem;padding:.5rem .65rem;background:#fff;border-top:1px solid var(--linesoft)}
+  .mapbtn{
+    appearance:none;cursor:pointer;font-family:inherit;font-size:.75rem;font-weight:800;color:var(--sea);
+    background:#f2faf8;border:1px solid #cfe7e1;border-radius:999px;padding:.35rem .7rem;min-height:32px;
+  }
+  .mapbtn:hover{background:#e7f6f2;border-color:var(--sea-2)}
+  .mapbtn:active{transform:translateY(1px)}
+  .pin{position:relative}
+  .pin__ord{
+    position:absolute;right:-5px;top:-5px;width:16px;height:16px;border-radius:50%;
+    background:#fff;color:var(--pin);font-size:10px;font-weight:900;font-style:normal;line-height:1;
+    display:grid;place-items:center;border:1.5px solid var(--pin);box-shadow:0 1px 3px rgba(0,0,0,.25);
+  }
+  .spot-list button{border:1.5px solid transparent;transition:background .15s,border-color .15s}
+  .spot-list button.is-active{background:#eef8f6;border-color:#bfe3db;box-shadow:inset 3px 0 0 var(--pin-color)}
+  .spot-list .ttl{min-width:0}
+  .spot-list .ordn{
+    display:inline-grid;place-items:center;width:1.05rem;height:1.05rem;border-radius:50%;
+    background:var(--pin-color);color:#fff;font-size:.62rem;font-weight:800;margin-right:.15rem;
+    vertical-align:.1em;
+  }
+  .spot-grp{
+    position:sticky;top:0;z-index:1;padding:.5rem .6rem .22rem;margin-top:.15rem;
+    font-size:.68rem;font-weight:800;letter-spacing:.03em;color:var(--ink-faint);
+    background:#fff;border-top:1px dashed var(--linesoft);
+  }
+  .spot-grp:first-child{border-top:0;margin-top:0}
+  .spot-grp span::before{
+    content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;
+    background:var(--pin-color);margin-right:.35rem;
+  }
+
+  /* ================= 업그레이드: 숙소 비교 ================= */
+  .stay-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));align-items:stretch}
+  .stay{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.65rem;border-top:4px solid var(--stay)}
+  .stay__head{display:flex;align-items:flex-start;gap:.55rem}
+  .stay__badge{
+    flex:0 0 auto;font-size:.64rem;font-weight:800;color:#fff;background:var(--stay);
+    border-radius:999px;padding:.16rem .5rem;margin-top:.2rem;letter-spacing:.02em;
+  }
+  .stay h3{margin:0;font-size:.98rem;line-height:1.35}
+  .stay h3 span{display:block;font-size:.73rem;color:var(--ink-faint);font-weight:600;margin-top:.1rem}
+  .stay__tags{display:flex;flex-wrap:wrap;gap:.28rem}
+  .stay__tags i{font-style:normal;font-size:.67rem;font-weight:700;color:#3f6b62;background:#eef8f6;border:1px solid #d5eae4;border-radius:999px;padding:.1rem .45rem}
+  .stay dl{margin:0;display:grid;gap:.3rem;font-size:.8rem}
+  .stay dl div{display:grid;grid-template-columns:5.1rem 1fr;gap:.5rem;padding-bottom:.3rem;border-bottom:1px dashed var(--linesoft)}
+  .stay dl div:last-child{border-bottom:0;padding-bottom:0}
+  .stay dt{color:var(--ink-faint);font-weight:800;font-size:.71rem;padding-top:.06rem}
+  .stay dd{margin:0;color:var(--ink-soft)}
+  .stay dd b{color:var(--ink)}
+  .stay__pick{
+    margin-top:auto;font-size:.76rem;color:#22605a;line-height:1.55;
+    background:linear-gradient(135deg,#eef8f6,#f7fbf3);border:1px solid #cfe7e1;border-radius:10px;padding:.5rem .65rem;
+  }
+  .stay__pick b{color:var(--sea)}
+  .stay-combo{
+    margin-top:1rem;padding:1rem 1.1rem;border-radius:14px;
+    background:#fff8ea;border:1px dashed #e8c98a;font-size:.85rem;color:#7a5a20;line-height:1.65;
+  }
+  .stay-combo b{color:#6b4a0f}
+  .stay-combo ol{margin:.45rem 0 0;padding-left:1.15rem}
+  .stay-combo li{margin:.2rem 0}
+
+  /* ================= 업그레이드: 경비 계산기 ================= */
+  .budget{display:grid;gap:1rem;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}
+  .budg-panel{padding:1.05rem 1.1rem 1.15rem}
+  .budg-presets{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.85rem}
+  .budg-presets button{
+    appearance:none;cursor:pointer;font-family:inherit;font-size:.78rem;font-weight:800;
+    border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+    padding:.34rem .8rem;min-height:34px;
+  }
+  .budg-presets button:hover{border-color:var(--sea-2);color:var(--sea)}
+  .budg-presets button.is-on{background:var(--sea);border-color:var(--sea);color:#fff}
+  .budg-row{padding:.62rem 0;border-bottom:1px dashed var(--linesoft)}
+  .budg-row:last-child{border-bottom:0;padding-bottom:0}
+  .budg-row__top{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+  .budg-row__top label{font-size:.83rem;font-weight:800;color:var(--ink)}
+  .budg-qty{font-size:.69rem;color:var(--ink-faint);font-weight:700;margin-left:.28rem}
+  .budg-line{font-size:.78rem;color:var(--sea);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .budg-ctl{display:flex;align-items:center;gap:.7rem;margin-top:.28rem}
+  .budg-ctl input[type="range"]{flex:1;min-width:6rem;accent-color:var(--sea);height:24px;cursor:pointer}
+  .budg-num{display:flex;align-items:center;gap:.25rem;flex:0 0 auto}
+  .budg-num input{
+    width:6.4rem;border:1.5px solid var(--line);border-radius:9px;background:#fffefb;
+    font-family:inherit;font-size:.82rem;font-weight:800;color:var(--ink);
+    padding:.3rem .45rem;text-align:right;font-variant-numeric:tabular-nums;
+  }
+  .budg-num input:focus{outline:none;border-color:var(--sea-2);box-shadow:0 0 0 3px rgba(21,154,144,.12)}
+  .budg-num span{font-size:.65rem;color:var(--ink-faint);white-space:nowrap}
+  .budg-result{padding:1.05rem 1.1rem 1.15rem;position:sticky;top:72px}
+  .budg-total{border-bottom:1px solid var(--linesoft);padding-bottom:.7rem}
+  .budg-total .lab{display:block;font-size:.73rem;font-weight:800;color:var(--ink-faint);letter-spacing:.02em}
+  .budg-total strong{
+    display:block;font-family:var(--serif);font-size:clamp(1.55rem,5vw,2rem);
+    color:var(--sea-ink);line-height:1.2;margin:.15rem 0 .1rem;font-variant-numeric:tabular-nums;
+  }
+  .budg-total .vnd{font-size:.79rem;color:var(--ink-faint);font-weight:700}
+  .budg-split{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.4rem}
+  .budg-split li{display:flex;justify-content:space-between;gap:.6rem;font-size:.82rem;color:var(--ink-soft)}
+  .budg-split b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .budg-bars{display:grid;gap:.35rem;margin-top:.85rem}
+  .bar{display:grid;grid-template-columns:4.6rem 1fr 2.3rem;align-items:center;gap:.45rem;font-size:.71rem;color:var(--ink-soft)}
+  .bar__track{height:8px;border-radius:999px;background:#efe7d8;overflow:hidden}
+  .bar__track i{display:block;height:100%;border-radius:999px}
+  .bar b{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-faint);font-weight:800}
+  .budg-note{font-size:.72rem;color:var(--ink-faint);margin:.9rem 0 0;line-height:1.55}
+
+  /* ================= 업그레이드: 체크리스트 추가/삭제 ================= */
+  .item{
+    display:grid;grid-template-columns:auto 1fr auto;gap:.55rem;align-items:start;
+    padding:.4rem .35rem;border-radius:10px;font-size:.86rem;line-height:1.5;
+  }
+  .item:hover{background:#fffaf1}
+  .item input{margin:.2rem 0 0;width:1.15rem;height:1.15rem;accent-color:var(--sea);cursor:pointer;flex:0 0 auto}
+  .item .txt{cursor:pointer;color:var(--ink)}
+  .item .txt small{display:block;font-size:.74rem;color:var(--ink-faint)}
+  .item input:checked ~ .txt{color:var(--ink-faint);text-decoration:line-through}
+  .item input:checked ~ .txt small{text-decoration:none;color:#b8ab96}
+  .ck-del{
+    appearance:none;background:none;border:0;color:#cbbda6;font-family:inherit;font-size:.82rem;
+    cursor:pointer;padding:.18rem .3rem;border-radius:6px;line-height:1;min-width:26px;min-height:26px;
+  }
+  .ck-del:hover{color:#b4502d;background:#fdf1ec}
+  .item--custom .txt::after{
+    content:"직접 추가";font-size:.61rem;font-weight:800;color:#9a7b3a;background:#fdf6e6;
+    border-radius:999px;padding:.05rem .35rem;margin-left:.3rem;vertical-align:.12em;white-space:nowrap;
+  }
+  .ck-add{display:flex;gap:.35rem;margin-top:.55rem;padding-top:.55rem;border-top:1px dashed var(--linesoft)}
+  .ck-add input{
+    flex:1;min-width:0;border:1.5px solid var(--line);border-radius:9px;background:#fffefb;
+    font-family:inherit;font-size:.8rem;padding:.4rem .5rem;color:var(--ink);
+  }
+  .ck-add input:focus{outline:none;border-color:var(--sea-2);box-shadow:0 0 0 3px rgba(21,154,144,.12)}
+  .ck-add button{
+    appearance:none;cursor:pointer;font-family:inherit;font-size:.78rem;font-weight:800;color:#fff;
+    background:var(--sea);border:1px solid var(--sea);border-radius:9px;padding:.4rem .62rem;white-space:nowrap;
+  }
+  .ck-add button:hover{background:var(--sea-2);border-color:var(--sea-2)}
+
+  /* ================= 업그레이드: 공유 · 토스트 ================= */
+  .share-row{
+    display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center;justify-content:space-between;
+    margin-top:1.1rem;padding:1rem 1.1rem;border-radius:14px;background:#fff;
+    border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  }
+  .share-row b{font-size:.92rem}
+  .share-row p{margin:.15rem 0 0;font-size:.79rem;color:var(--ink-soft)}
+  .btn--solid{background:var(--sea);border-color:var(--sea);color:#fff;padding:.62rem 1rem;font-size:.85rem}
+  .btn--solid:hover{background:var(--sea-2);border-color:var(--sea-2);color:#fff}
+  .toast{
+    position:fixed;left:50%;bottom:1.1rem;z-index:200;max-width:min(92vw,520px);
+    display:flex;align-items:center;gap:.7rem;
+    background:#243b36;color:#fff;border-radius:14px;padding:.7rem .9rem;
+    font-size:.82rem;line-height:1.4;box-shadow:0 14px 34px rgba(20,30,25,.32);
+    transform:translate(-50%,140%);opacity:0;pointer-events:none;
+    transition:transform .28s ease,opacity .28s ease;
+  }
+  .toast.is-on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  .toast__msg{flex:1}
+  .toast__act{
+    appearance:none;cursor:pointer;font-family:inherit;font-size:.78rem;font-weight:800;color:#ffd98a;
+    background:transparent;border:1px solid rgba(255,217,138,.55);border-radius:8px;padding:.28rem .55rem;white-space:nowrap;
+  }
+
+  @media (max-width:860px){
+    .budget{grid-template-columns:1fr}
+    .budg-result{position:static}
+  }
+  @media (max-width:560px){
+    .tabs__inner{padding:.42rem .6rem;gap:.26rem}
+    .brand{font-size:.8rem;margin-right:.1rem}
+    .tablink{font-size:.79rem;padding:.4rem .6rem;min-height:36px}
+    .share-row{align-items:flex-start}
+    .share-row .btn{width:100%;text-align:center}
+  }
+  @media (max-width:520px){
+    #tripMap{height:clamp(340px,50vh,440px)}
+    .budg-ctl{flex-wrap:wrap;gap:.4rem}
+    .budg-ctl input[type="range"]{flex:1 1 100%}
+    .budg-num{flex:1}
+    .budg-num input{width:auto;flex:1}
+    .map-toolbar{padding:.45rem .5rem}
+    .stay dl div{grid-template-columns:4.6rem 1fr}
+    .bar{grid-template-columns:4.1rem 1fr 2.1rem}
+  }
+
   @media print{
     .tabs,.hero__actions,.map-card,.fx-refresh{display:none}
     body{background:#fff}
@@ -464,6 +658,7 @@
     <div class="hero__actions">
       <a class="hbtn" href="#map">동선 지도 보기</a>
       <a class="hbtn hbtn--ghost" href="#money">환율 계산기</a>
+      <button class="hbtn hbtn--ghost" type="button" data-share>가족에게 요약 복사</button>
     </div>
   </div>
   <p class="hero__note">2027년 7월 24일(토) 출발 · 7월 31일(토) 귀국 · 하롱베이 1박 포함 · 7월 말은 한여름 우기라 오전 야외, 한낮 실내로 짰습니다.</p>
@@ -479,7 +674,9 @@
     <a class="tablink" href="#map">지도</a>
     <a class="tablink" href="#money">환율</a>
     <a class="tablink" href="#booking">예약</a>
-    <a class="tablink" href="#about">하노이 정보</a>
+    <a class="tablink" href="#stay">숙소</a>
+    <a class="tablink" href="#budget">경비</a>
+    <a class="tablink" href="#about">현지 정보</a>
     <a class="tablink" href="#itinerary">일정</a>
     <a class="tablink" href="#checklist">준비물</a>
     <a class="tablink" href="#vote">의견</a>
@@ -494,7 +691,7 @@
     <div class="sec-head">
       <span class="kicker">Map</span>
       <h2>한눈에 보는 동선 지도</h2>
-      <p>Day 탭을 누르면 그날 동선으로 지도가 이동합니다. 핀을 누르면 장소 설명·추천 시간·Google 지도 길찾기가 뜨고, 오른쪽 목록에서도 같은 곳을 열 수 있어요.</p>
+      <p><b>전체</b> 탭에서 8일 동선을 한 번에 보고, Day 탭에서는 그날 방문 순서대로 점선이 이어집니다. 핀이나 오른쪽 목록의 장소를 누르면 지도·팝업·목록이 함께 움직여요.</p>
     </div>
 
     <div class="day-tabs" id="dayTabs" role="tablist" aria-label="일자 선택"></div>
@@ -502,6 +699,10 @@
     <div class="map-layout">
       <div class="map-card">
         <div id="tripMap" role="application" aria-label="하노이·하롱베이 가족여행 지도"></div>
+        <div class="map-toolbar">
+          <button class="mapbtn" type="button" id="mapFit">전체 맞춤</button>
+          <span class="mapbtn" style="pointer-events:none;background:#fff;border-style:dashed;color:var(--ink-faint)">핀 숫자 = 그날 방문 순서</span>
+        </div>
         <p class="map-note">지도 타일 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · 핀 위치는 OpenStreetMap 좌표 기준입니다.</p>
       </div>
 
@@ -514,7 +715,7 @@
     </div>
 
     <div class="legend" id="mapLegend" aria-label="일자 색상 안내"></div>
-    <p class="map-tip">핀 색은 <b>일자</b>, 핀 안의 글자는 <b>종류</b>(공=공항, 숙=숙소, 명=명소, 맛=맛집·시장, 이=이동)입니다. Day 1·8의 공항 핀은 시내에서 북쪽 21km라, 목록에서 누르면 그쪽으로 지도가 이동합니다.</p>
+    <p class="map-tip">핀 색은 <b>일자</b>, 핀 안 글자는 <b>종류</b>(공=공항, 숙=숙소, 명=명소, 맛=맛집·시장, 이=이동)이고, 오른쪽 위 작은 숫자가 <b>그날 몇 번째</b> 장소입니다. <b>전체</b> 탭에서는 핀 안 글자가 Day 번호로 바뀝니다. Day 1·8의 공항 핀은 시내에서 북쪽 21km라, 누르면 그쪽으로 지도가 이동합니다.</p>
   </div>
 </section>
 
@@ -678,6 +879,124 @@
 
     <div class="note">
       <b>참고</b> — 무비자 45일 조치는 2028년 3월 14일까지 유효한 것으로 안내되고 있습니다(2026년 확인 기준). 규정은 바뀔 수 있으니 항공권 예매 전에 외교부 해외안전여행과 주베트남 대사관 공지를 한 번 더 확인하세요.
+    </div>
+  </div>
+</section>
+
+<!-- ================= 숙소 비교 ================= -->
+<section id="stay" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Where to stay</span>
+      <h2>숙소 세 가지 후보, 3인 기준 비교</h2>
+      <p>3명(어른 2 + 초등 1)이 7박을 어떻게 나눌지 비교했습니다. 엑스트라베드·수영장·이동 편의가 후보마다 다릅니다.</p>
+    </div>
+
+    <div class="stay-grid">
+      <article class="card stay" style="--stay:#0f6f6a">
+        <div class="stay__head">
+          <span class="stay__badge">A</span>
+          <h3>호안끼엠·구시가지<span>5성 호텔 / 부티크</span></h3>
+        </div>
+        <div class="stay__tags"><i>도보 관광</i><i>첫 하노이</i><i>조식</i><i>수상인형극장 도보</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd><b>5성</b>은 트리플·엑스트라베드 가능, <b>부티크</b>는 방이 좁아 패밀리룸이어야 3인</dd></div>
+          <div><dt>수영장</dt><dd>5성은 루프톱 풀(작음), 부티크는 없는 곳이 많아요</dd></div>
+          <div><dt>명소</dt><dd>호수·응옥선·수상인형극장 <b>도보 5~15분</b></dd></div>
+          <div><dt>이동</dt><dd>공항 차 40~50분 · 시내 그랩 3~5만동</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>18~35만원</b> (3인·조식 포함, 대략)</dd></div>
+          <div><dt>아이</dt><dd>야시장·호수 산책·아이스크림 골목이 바로 앞</dd></div>
+          <div><dt>주의</dt><dd>밤 소음, 골목 차량 진입, 객실 크기</dd></div>
+        </dl>
+        <p class="stay__pick"><b>첫 4박은 여기.</b> 낮잠 자러 숙소에 자주 돌아오는 일정이라 도보 거리가 제일 큰 무기입니다.</p>
+      </article>
+
+      <article class="card stay" style="--stay:#2f74c0">
+        <div class="stay__head">
+          <span class="stay__badge">B</span>
+          <h3>서호·롯데몰 근처<span>리조트 / 레지던스</span></h3>
+        </div>
+        <div class="stay__tags"><i>넓은 객실</i><i>대형 수영장</i><i>아쿠아리움 도보</i><i>마트</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>2베드룸 레지던스면 3인이 넉넉, 주방·세탁기까지</dd></div>
+          <div><dt>수영장</dt><dd>야외 <b>대형 풀</b>이 있는 곳이 많아요</dd></div>
+          <div><dt>명소</dt><dd>호안끼엠까지 <b>차 15~20분</b> (도보 관광은 어려움)</dd></div>
+          <div><dt>이동</dt><dd>그랩 7~10만동 · 롯데몰은 걸어서 5분</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>15~30만원</b> (3인 기준, 대략)</dd></div>
+          <div><dt>아이</dt><dd>롯데몰 안에 아쿠아리움·키즈카페·마트·식당</dd></div>
+          <div><dt>주의</dt><dd>저녁 외출은 차 필요, 관광지 도보 불가</dd></div>
+        </dl>
+        <p class="stay__pick"><b>하롱베이 다녀온 뒤 2박.</b> 아쿠아리움·마트·수영장이 한 건물 안이라 더위 피하기 좋습니다.</p>
+      </article>
+
+      <article class="card stay" style="--stay:#7c5cc4">
+        <div class="stay__head">
+          <span class="stay__badge">C</span>
+          <h3>하롱베이 크루즈<span>1박 선실</span></h3>
+        </div>
+        <div class="stay__tags"><i>일몰·일출</i><i>카약</i><i>식사 포함</i><i>1박만</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>트리플 선실 또는 커넥팅 2실, 아이 요금은 별도</dd></div>
+          <div><dt>수영장</dt><dd>없음(바다·카약), 갑판 선베드에서 쉬기</dd></div>
+          <div><dt>볼거리</dt><dd>섬·동굴·일몰, 아침 갑판 요가·일출</dd></div>
+          <div><dt>이동</dt><dd>하노이→뚜안쩌우 <b>2시간 30분</b> (픽업 포함 상품 많음)</dd></div>
+          <div><dt>1인 1박</dt><dd>약 <b>25~45만원</b> (식사 포함, 대략)</dd></div>
+          <div><dt>아이</dt><dd>카약·동굴 탐방 — 구명조끼 필수, 보호자 동반</dd></div>
+          <div><dt>주의</dt><dd>태풍·기상으로 일정 변경 가능, 7월 성수기 마감 빠름</dd></div>
+        </dl>
+        <p class="stay__pick"><b>Day 5 하루만 배 위에서.</b> 7박 중 하루는 숙소를 옮기는 대신 배에서 자는 날로 씁니다.</p>
+      </article>
+    </div>
+
+    <div class="stay-combo">
+      <b>추천 조합 — 짐은 두 번만 옮깁니다.</b>
+      <ol>
+        <li><b>7/24–7/27 (4박)</b> 호안끼엠 A — 도보 관광, 수상인형극장까지 걸어서</li>
+        <li><b>7/28 (1박)</b> 하롱베이 크루즈 C — 큰 캐리어는 A에 맡기고 작은 가방만</li>
+        <li><b>7/29–7/30 (2박)</b> 서호·롯데몰 B — 아쿠아리움·마트·수영장, 공항 가는 날도 수월</li>
+      </ol>
+      이동이 부담되면 <b>A 6박 + C 1박</b>(하롱베이 당일 왕복)으로도 됩니다. 어느 쪽이든 7월 성수기 크루즈는 2~3월에 마감되는 인기 배가 많으니 일찍 잡으세요.
+    </div>
+
+    <div class="note">
+      <b>3인 투숙은 꼭 미리 알리세요</b> — 요금·정책은 2026년 기준 대략치입니다. 성인 2 + 초등 1은 기존 침대 사용이면 조식만 추가되는 경우가 많지만, 엑스트라베드가 필요하면 유료이고 객실 크기 제한이 있습니다. 예약할 때 “성인 2명, 초등 1명(만 나이)”을 명시하고 조식·엑스트라베드 요금을 확인하세요.
+    </div>
+  </div>
+</section>
+
+<!-- ================= 예상 경비 ================= -->
+<section id="budget">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Budget</span>
+      <h2>7박 8일 · 3인 예상 경비 계산기</h2>
+      <p>슬라이더나 금액을 바꾸면 3인 합계·1인당·하루 평균이 바로 다시 계산됩니다. 동(VND) 환산은 위 환율 계산기와 같은 환율을 씁니다.</p>
+    </div>
+
+    <div class="budget">
+      <div class="card budg-panel">
+        <div class="budg-presets" role="group" aria-label="예산 시나리오">
+          <button type="button" data-preset="lean">알뜰</button>
+          <button type="button" data-preset="standard" class="is-on">표준</button>
+          <button type="button" data-preset="comfy">여유</button>
+        </div>
+        <div id="budgRows"></div>
+      </div>
+
+      <div class="card budg-result">
+        <div class="budg-total">
+          <span class="lab">3인 합계 (항공 포함)</span>
+          <strong id="budgTotal">—</strong>
+          <span class="vnd" id="budgVnd">—</span>
+        </div>
+        <ul class="budg-split">
+          <li><span>1인당</span><b id="budgPer">—</b></li>
+          <li><span>하루 평균(3인)</span><b id="budgDay">—</b></li>
+          <li><span>숙소 6박 합계</span><b id="budgStay">—</b></li>
+        </ul>
+        <div class="budg-bars" id="budgBars" aria-label="항목별 비중"></div>
+        <p class="budg-note">2026년 기준 대략적인 시세로 만든 참고값입니다. 성수기·환율·예약 시점에 따라 달라지니 실제 견적과 함께 보세요. 쇼핑·기념품은 빠져 있습니다.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -862,6 +1181,14 @@
     <div class="note">
       <b>일정을 바꿀 때</b> — 하롱베이를 <b>데이 크루즈</b>로 바꾸면 Day 5 저녁에 하노이로 돌아와 7박 모두 하노이에서 자고, Day 6은 하노이 실내 휴식이 됩니다. 닌빈(짱안)이 부담되면 Day 7을 <b>롯데몰·수영장·키즈카페</b>로 바꿔도 좋아요. 7월 말은 소나기가 잦으니, 야외 일정은 그날 아침 날씨를 보고 순서를 바꾸는 게 안전합니다.
     </div>
+
+    <div class="share-row">
+      <div>
+        <b>가족에게 보낼 요약</b>
+        <p>날짜·8일 일정·지도 링크를 한 번에 복사합니다. 카톡에 붙여넣기만 하면 돼요.</p>
+      </div>
+      <button class="btn btn--solid" type="button" data-share>일정 요약 복사</button>
+    </div>
   </div>
 </section>
 
@@ -871,7 +1198,7 @@
     <div class="sec-head">
       <span class="kicker">Checklist</span>
       <h2>준비물 · 체크리스트</h2>
-      <p>3명·초등 아이·7월 더위 기준입니다. 각자 폰에서 열어 직접 체크해 보세요. 체크한 상태는 그 폰에만 저장됩니다.</p>
+      <p>각자 폰에서 열어 직접 체크하세요. 체크 표시와 <b>직접 추가한 항목</b>은 그 폰에만 저장됩니다. 필요 없는 항목은 ✕로 지우고, 없는 건 각 칸 아래에 적어 넣으면 됩니다.</p>
     </div>
 
     <div class="check-head">
@@ -882,89 +1209,9 @@
       <button class="btn" type="button" id="resetBtn">전체 초기화</button>
     </div>
 
-    <div class="groups">
-      <div class="group card">
-        <h3>서류·입국 <span class="count" data-count-for="docs"></span></h3>
-        <div data-group="docs">
-          <label class="item"><input type="checkbox" data-ck="passport"><span class="txt">여권 유효기간 6개월 이상 확인<small>2027-07-24 출발이면 2028-01-24 이후까지 유효해야 해요</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="kid-passport"><span class="txt">아이 여권 따로 확인<small>어른 여권과 만료일이 달라요. 6개월 이상 남았는지</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="passport-copy"><span class="txt">여권 사본 · 사진 1장씩 보관<small>휴대폰 사진 + 종이 한 장</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="visa-check"><span class="txt">무비자 45일 규정 확인<small>7박 8일은 해당 없음. 출발 전 재확인</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="return-ticket"><span class="txt">출국(귀국) 항공권 준비<small>입국 심사에서 요구할 수 있어요</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="kid-doc"><span class="txt">아이 동반 서류<small>부모 한 명만 동반 시 영문 가족관계증명서 등</small></span></label>
-        </div>
-      </div>
+    <div class="groups" id="ckGroups"></div>
 
-      <div class="group card">
-        <h3>항공·숙소 <span class="count" data-count-for="travel"></span></h3>
-        <div data-group="travel">
-          <label class="item"><input type="checkbox" data-ck="flight"><span class="txt">항공권 예매 (3명 좌석 함께)<small>김해–하노이 직항, 수하물 규정 확인</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="hotel"><span class="txt">숙소 예약 (패밀리룸·조식)<small>호안끼엠 주변, 4박+2박 또는 크루즈 기간 짐 보관</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="cruise"><span class="txt">하롱베이 크루즈 예약<small>가족 선실·픽업 포함 여부 확인</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="puppet"><span class="txt">탕롱 수상인형극 예매<small>아이와 앞자리, 저녁 공연</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="pickup"><span class="txt">공항 픽업 차량 예약<small>3명·캐리어 수 알려 주기</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="insurance"><span class="txt">여행자 보험 가입<small>3명 모두, 해외 의료비 포함</small></span></label>
-        </div>
-      </div>
-
-      <div class="group card">
-        <h3>돈·통신 <span class="count" data-count-for="money"></span></h3>
-        <div data-group="money">
-          <label class="item"><input type="checkbox" data-ck="card"><span class="txt">트래블카드·해외결제 카드<small>카드사에 해외 사용 등록</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="cash"><span class="txt">소액 현금(동) 환전<small>공항보다 시내 환전이 유리한 경우 많음</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="esim"><span class="txt">유심·eSIM 준비<small>어른 1명 데이터 + 나머지는 와이파이</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="adapter"><span class="txt">전원 어댑터·멀티탭<small>220V지만 콘센트 모양이 달라요</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="grab"><span class="txt">그랩 앱 설치·카드 등록<small>시내 이동은 그랩이 편해요</small></span></label>
-        </div>
-      </div>
-
-      <div class="group card">
-        <h3>건강·상비약 <span class="count" data-count-for="health"></span></h3>
-        <div data-group="health">
-          <label class="item"><input type="checkbox" data-ck="meds"><span class="txt">상비약 세트<small>소화·설사·연고·밴드, 처방약은 영문 처방전</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="kid-fever"><span class="txt">아이 해열제 · 체온계<small>7월 더위·냉방으로 컨디션이 흔들릴 때</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="sunscreen"><span class="txt">선크림·모자·선글라스<small>자외선 강해요. 아이용 따로</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="mosquito"><span class="txt">모기 기피제<small>저녁 야시장·호수·크루즈 대비</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="water"><span class="txt">생수·손소독 물티슈<small>수돗물은 마시지 않기</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="cruise-med"><span class="txt">멀미약<small>하롱베이 크루즈·닌빈 보트 대비</small></span></label>
-        </div>
-      </div>
-
-      <div class="group card">
-        <h3>더위·물놀이 <span class="count" data-count-for="heat"></span></h3>
-        <div data-group="heat">
-          <label class="item"><input type="checkbox" data-ck="fan"><span class="txt">휴대용 선풍기<small>33~36℃ 야외 이동 필수템</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="rain"><span class="txt">접이식 우산·얇은 우비<small>오후 소나기 대비, 아이용 우비도</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="spare"><span class="txt">여벌옷 1~2벌<small>땀·비에 젖었을 때 갈아입기</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="swim"><span class="txt">수영복·아쿠아슈즈·튜브<small>숙소 수영장·하롱베이 물놀이</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="cool-towel"><span class="txt">쿨링 타월·물병<small>아이 목·등에 두르기</small></span></label>
-        </div>
-      </div>
-
-      <div class="group card">
-        <h3>짐·생활 <span class="count" data-count-for="pack"></span></h3>
-        <div data-group="pack">
-          <label class="item"><input type="checkbox" data-ck="light"><span class="txt">얇은 긴팔·가벼운 겉옷<small>실내 냉방·비 올 때 대비</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="shoes"><span class="txt">편한 신발 2켤레<small>옛거리·계단 많은 곳 대비</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="bag"><span class="txt">방수팩·지퍼백<small>폰·여권·젖은 옷 보관</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="snack"><span class="txt">아이 간식·이동용 물병<small>비행기·차 안·보트 대비</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="entertain"><span class="txt">아이 책·색연필·태블릿<small>2시간 차 이동·식당 대기용</small></span></label>
-        </div>
-      </div>
-
-      <div class="group card">
-        <h3>출발 전날 <span class="count" data-count-for="final"></span></h3>
-        <div data-group="final">
-          <label class="item"><input type="checkbox" data-ck="checkin"><span class="txt">온라인 체크인<small>출발 24시간 전부터</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="docs-offline"><span class="txt">예약 확인서 오프라인 저장<small>항공·숙소·크루즈·수상인형극·보험</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="weather"><span class="txt">현지 날씨·태풍 확인<small>하롱베이 배 일정 변경 여부도</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="emergency"><span class="txt">비상 연락처 저장<small>주베트남 한국대사관·영사콜센터(+82-2-3210-0404)</small></span></label>
-          <label class="item"><input type="checkbox" data-ck="home"><span class="txt">집·반려동물·택배 정리<small>가스·전원 확인</small></span></label>
-        </div>
-      </div>
-    </div>
-
-    <p class="save-note">체크 표시는 이 브라우저에만 저장됩니다(서버로 보내지 않아요). 폰을 바꾸거나 저장 기록을 지우면 초기화됩니다.</p>
+    <p class="save-note">체크 표시·추가한 항목·지운 항목은 이 브라우저에만 저장됩니다(서버로 보내지 않아요). 폰을 바꾸거나 저장 기록을 지우면 초기화됩니다.</p>
   </div>
 </section>
 
@@ -1012,6 +1259,8 @@
 
 </main>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <footer>
   <p>2027 하노이 · 하롱베이 가족여행 준비 페이지 · 7.24(토)–7.31(토), 7박 8일</p>
   <p>지도 타일 © OpenStreetMap contributors · 환율은 참고용입니다. 비행시간·요금·운영시간·입국 규정은 시점에 따라 달라질 수 있으니 예약 전에 공식 안내를 다시 확인해 주세요.</p>
@@ -1025,9 +1274,10 @@
   'use strict';
 
   /* ============================================================
-     여행 설정 — 출발일이 정해져 있어 D-Day가 자동 계산됩니다.
+     공통 설정 — 출발일이 정해져 있어 D-Day가 자동 계산됩니다.
      ============================================================ */
   var TRIP_START = '2027-07-24';
+  var PAGE_URL = 'https://hamting23-jpg.github.io/vietnam-family-trip/';
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -1036,6 +1286,40 @@
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function digits(s) { return String(s == null ? '' : s).replace(/[^\d]/g, ''); }
+  function toNum(s) { var d = digits(s); return d ? Number(d) : 0; }
+  function lsGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function lsSet(key, value) { try { localStorage.setItem(key, value); return true; } catch (e) { return false; } }
+  function lsObject(key) {
+    try { return JSON.parse(lsGet(key) || 'null'); } catch (e) { return null; }
+  }
+
+  /* ============================================================
+     0. 토스트 (복사·삭제 알림)
+     ============================================================ */
+  var toastTimer = null;
+
+  function showToast(msg, action) {
+    var el = $('#toast');
+    if (!el) return;
+    el.innerHTML = '<span class="toast__msg">' + esc(msg) + '</span>';
+    if (action && action.label) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toast__act';
+      btn.textContent = action.label;
+      btn.addEventListener('click', function () {
+        el.classList.remove('is-on');
+        clearTimeout(toastTimer);
+        if (action.fn) action.fn();
+      });
+      el.appendChild(btn);
+    }
+    el.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-on'); }, action ? 6500 : 2800);
   }
 
   /* ============================================================
@@ -1055,14 +1339,14 @@
 
   /* ============================================================
      2. 지도 데이터 (좌표는 OpenStreetMap 기준)
-        c: 공항 / 숙소 / 명소 / 맛집·시장 / 이동
+        c: airport 공항 / stay 숙소 / sight 명소 / food 맛집·시장 / move 이동
      ============================================================ */
   var CATS = {
-    airport: { label: '공항',      mark: '공' },
-    stay:    { label: '숙소 구역',  mark: '숙' },
-    sight:   { label: '명소',      mark: '명' },
-    food:    { label: '맛집·시장',  mark: '맛' },
-    move:    { label: '이동',      mark: '이' }
+    airport: { label: '공항',     mark: '공' },
+    stay:    { label: '숙소 구역', mark: '숙' },
+    sight:   { label: '명소',     mark: '명' },
+    food:    { label: '맛집·시장', mark: '맛' },
+    move:    { label: '이동',     mark: '이' }
   };
 
   function gmapDir(lat, lng) {
@@ -1072,7 +1356,7 @@
 
   var DAYS = [
     {
-      id: 'd1', tab: 'Day 1', color: '#0f8f83',
+      id: 'd1', tab: 'Day 1', date: '7/24 (토)', color: '#0f8f83',
       title: 'Day 1 · 7/24 (토) 도착',
       blurb: '노이바이 공항에서 호안끼엠으로. 첫날은 짐 풀고 호수 야경과 쌀국수 한 그릇이면 충분합니다.',
       center: [21.031, 105.850], zoom: 15,
@@ -1089,7 +1373,7 @@
       ]
     },
     {
-      id: 'd2', tab: 'Day 2', color: '#e5714a',
+      id: 'd2', tab: 'Day 2', date: '7/25 (일)', color: '#e5714a',
       title: 'Day 2 · 7/25 (일) 호안끼엠 주말',
       blurb: '일요일 저녁 호안끼엠 호수 주변이 차 없는 거리로 바뀝니다. 낮에는 그늘 산책, 저녁에는 수상인형극과 옛거리.',
       center: [21.0305, 105.8515], zoom: 16,
@@ -1109,7 +1393,7 @@
       ]
     },
     {
-      id: 'd3', tab: 'Day 3', color: '#b98a2e',
+      id: 'd3', tab: 'Day 3', date: '7/26 (월)', color: '#b98a2e',
       title: 'Day 3 · 7/26 (월) 유적 & 기찻길',
       blurb: '오전에 문묘와 탕롱 황성을 걷고, 가장 더운 시간엔 숙소 수영장. 해가 기울면 기찻길 마을과 성당.',
       center: [21.0325, 105.8420], zoom: 15,
@@ -1132,7 +1416,7 @@
       ]
     },
     {
-      id: 'd4', tab: 'Day 4', color: '#2f74c0',
+      id: 'd4', tab: 'Day 4', date: '7/27 (화)', color: '#2f74c0',
       title: 'Day 4 · 7/27 (화) 바딘 & 전망대',
       blurb: '호찌민 묘소는 오전에만 열고 월·금 휴무라 화요일인 오늘 넣었습니다. 한낮에는 롯데센터 전망대로.',
       center: [21.040, 105.825], zoom: 14,
@@ -1141,7 +1425,7 @@
           d: '묘소·주석궁·원필라탑. 오전에만 개방하고 월·금은 휴무입니다.',
           w: '08:00~11:00 (월·금 휴무)' },
         { n: '롯데센터 하노이 전망대', c: 'sight', lat: 21.0323, lng: 105.8126,
-          d: '65층 전망대(하노이 스카이). 유리 바닥 스카이워크에서 시내·서호가 한눈에 보입니다. 어른 230,000동, 아이(3~12세) 170,000동이고, 성인 2명+아이 가족이면 아이는 반값이에요.',
+          d: '65층 전망대(하노이 스카이). 유리 바닥 스카이워크에서 시내·서호가 한눈에 보입니다. 어른 230,000동, 아이(3~12세) 170,000동.',
           w: '09:30~22:30 · 한낮 더위 피하기' },
         { n: '서호', c: 'sight', lat: 21.0580, lng: 105.8140,
           d: '호수 둘레에 카페와 산책로가 이어집니다. 해 질 무렵 바람이 시원해요.',
@@ -1149,11 +1433,14 @@
       ]
     },
     {
-      id: 'd5', tab: 'Day 5', color: '#7c5cc4',
+      id: 'd5', tab: 'Day 5', date: '7/28 (수)', color: '#7c5cc4',
       title: 'Day 5 · 7/28 (수) 하롱베이',
       blurb: '하노이에서 차로 2시간 30분. 뚜안쩌우 선착장에서 크루즈에 올라 하루를 배 위에서 보냅니다.',
-      center: [20.915, 107.030], zoom: 12,
+      center: [20.990, 106.930], zoom: 10,
       spots: [
+        { n: '하노이 숙소 출발', c: 'move', lat: 21.0288, lng: 105.8524,
+          d: '07:30 숙소에서 뚜안쩌우 선착장으로 출발. 차로 2시간 30분, 중간에 휴게소 한 번 들릅니다.',
+          w: '07:30 출발' },
         { n: '뚜안쩌우 선착장', c: 'move', lat: 20.9226, lng: 106.9907,
           d: '하롱베이 크루즈 출발지. 하노이에서 차로 2시간 30분 걸립니다.',
           w: '11:30 탑승 전 도착' },
@@ -1163,11 +1450,17 @@
       ]
     },
     {
-      id: 'd6', tab: 'Day 6', color: '#d2649a',
+      id: 'd6', tab: 'Day 6', date: '7/29 (목)', color: '#d2649a',
       title: 'Day 6 · 7/29 (목) 복귀 & 아쿠아리움',
       blurb: '크루즈에서 내려 하노이로. 오후에는 롯데몰 웨스트레이크의 실내 아쿠아리움에서 더위를 피합니다.',
-      center: [21.067, 105.813], zoom: 14,
+      center: [21.067, 105.813], zoom: 13,
       spots: [
+        { n: '크루즈 하선 · 하노이로', c: 'move', lat: 20.9226, lng: 106.9907,
+          d: '07:00 조식 후 갑판에서 일출, 10:30 하선해 하노이로 돌아옵니다(2시간 30분).',
+          w: '07:00 조식 · 10:30 하선' },
+        { n: '서호·롯데몰 숙소 구역', c: 'stay', lat: 21.0740, lng: 105.8112,
+          d: '6~7일 차 2박은 서호·롯데몰 쪽. 아쿠아리움·마트·식당이 걸어서 5분이라 아이와 편합니다.',
+          w: '13:30 체크인' },
         { n: '롯데월드 아쿠아리움 하노이', c: 'sight', lat: 21.0760, lng: 105.8125,
           d: '롯데몰 웨스트레이크 지하 1~2층. 수족관·해양생물 프로그램이 있고 실내라 더위 걱정이 없어요.',
           w: '09:30~22:00 (입장 마감 21:00)' },
@@ -1177,25 +1470,34 @@
       ]
     },
     {
-      id: 'd7', tab: 'Day 7', color: '#5f8b3a',
+      id: 'd7', tab: 'Day 7', date: '7/30 (금)', color: '#5f8b3a',
       title: 'Day 7 · 7/30 (금) 닌빈 짱안',
       blurb: '아침 일찍 닌빈으로 내려가 짱안 보트를 타고, 오후에는 하노이로 돌아와 쉬는 날입니다.',
-      center: [20.252, 105.918], zoom: 12,
+      center: [20.620, 105.900], zoom: 9,
       spots: [
+        { n: '하노이 숙소 출발', c: 'move', lat: 21.0740, lng: 105.8112,
+          d: '07:00 닌빈으로 출발. 차로 2시간, 아이 낮잠 시간으로 쓰기 좋아요.',
+          w: '07:00 출발' },
         { n: '짱안 보트 선착장', c: 'sight', lat: 20.2527, lng: 105.9181,
           d: '동굴과 물길을 배로 도는 코스. 2~3시간 걸리고 아이 구명조끼를 챙겨 주세요.',
           w: '07:00~17:00 · 오전 추천' },
         { n: '닌빈 시내', c: 'move', lat: 20.2506, lng: 105.9745,
           d: '점심을 먹고 하노이로 돌아가는 길. 차로 2시간입니다.',
-          w: '점심 12:30~13:30' }
+          w: '점심 12:30~13:30' },
+        { n: '하노이 숙소 복귀', c: 'move', lat: 21.0740, lng: 105.8112,
+          d: '16:00 숙소로 돌아와 수영장·휴식. 여행 마지막 여유 시간입니다.',
+          w: '16:00 복귀' }
       ]
     },
     {
-      id: 'd8', tab: 'Day 8', color: '#8a6a4f',
+      id: 'd8', tab: 'Day 8', date: '7/31 (토)', color: '#8a6a4f',
       title: 'Day 8 · 7/31 (토) 쇼핑 & 귀국',
       blurb: '동쑤언 시장에서 기념품을 사고 공항으로. 국제선은 2시간 30분 전 도착이 안전합니다.',
-      center: [21.040, 105.852], zoom: 14,
+      center: [21.060, 105.840], zoom: 12,
       spots: [
+        { n: '숙소 체크아웃', c: 'stay', lat: 21.0740, lng: 105.8112,
+          d: '08:30 조식 후 체크아웃. 짐은 호텔에 맡기고 가볍게 나섭니다.',
+          w: '08:30 체크아웃' },
         { n: '동쑤언 시장', c: 'food', lat: 21.0383, lng: 105.8497,
           d: '하노이 최대 재래시장. 커피·건과일·기념품을 여기서 많이 삽니다.',
           w: '06:00~18:00 · 오전 추천' },
@@ -1206,106 +1508,222 @@
     }
   ];
 
+  var ALL_TAB = {
+    id: 'all', tab: '전체', color: '#0f6f6a',
+    title: '전체 · 7/24–7/31 여덟 날 동선',
+    blurb: '여덟 날 동선을 한 장에 겹쳐 봅니다. 일자별 색 점선이 방문 순서이고, 핀 안 숫자는 그날 몇 번째 장소인지예요. 하노이 시내 핀은 겹쳐 보이니 세부 동선은 Day 탭에서 확인하세요.'
+  };
+
   /* ============================================================
-     3. 지도 렌더
+     3. 지도 — 전체 탭 · 일자별 동선 점선 · 핀/목록 연동
      ============================================================ */
   var map = null;
-  var markerLayer = null;
-  var markers = [];
-  var currentDay = DAYS[0].id;
+  var pinLayer = null;
+  var routeLayer = null;
+  var view = { items: [], markers: [] };
+  var currentId = 'd1';
+
+  function itemsFor(id) {
+    if (id === 'all') {
+      var all = [];
+      DAYS.forEach(function (d, di) {
+        d.spots.forEach(function (s, si) {
+          all.push({ day: d, dayNo: di + 1, spot: s, ord: si + 1 });
+        });
+      });
+      return all;
+    }
+    var day = null;
+    DAYS.forEach(function (d) { if (d.id === id) day = d; });
+    if (!day) day = DAYS[0];
+    var dayNo = DAYS.indexOf(day) + 1;
+    return day.spots.map(function (s, si) {
+      return { day: day, dayNo: dayNo, spot: s, ord: si + 1 };
+    });
+  }
 
   function buildLegend() {
     var el = $('#mapLegend');
     if (!el) return;
     el.innerHTML = DAYS.map(function (d) {
-      return '<span><i style="background:' + d.color + '"></i>' + esc(d.title) + '</span>';
-    }).join('');
+      return '<span><i style="background:' + d.color + '"></i>' + esc(d.tab) + '</span>';
+    }).join('') + '<span><i style="background:#fff;border:2px dashed #9a8b73"></i>점선 = 방문 순서</span>';
   }
 
   function buildTabs() {
     var host = $('#dayTabs');
     if (!host) return;
-    host.innerHTML = DAYS.map(function (d) {
+    var tabs = [ALL_TAB].concat(DAYS);
+    host.innerHTML = tabs.map(function (d) {
       return '<button class="ctab" type="button" role="tab" data-day="' + d.id + '"' +
-        ' style="--day:' + d.color + '" aria-selected="' + (d.id === currentDay) + '" aria-controls="tripMap">' +
-        '<span class="dotc" aria-hidden="true"></span>' + d.tab + '</button>';
+        ' style="--day:' + d.color + '" aria-selected="false" aria-controls="tripMap">' +
+        '<span class="dotc" aria-hidden="true"></span>' + esc(d.tab) + '</button>';
     }).join('');
+
     host.addEventListener('click', function (e) {
-      var b = e.target.closest('.ctab');
+      var b = e.target.closest ? e.target.closest('.ctab') : null;
       if (!b) return;
       selectDay(b.getAttribute('data-day'), true);
     });
+    host.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var btns = $$('.ctab', host);
+      var i = btns.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      btns[(i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length].focus();
+    });
   }
 
-  function spotPopup(day, s) {
-    var color = day.color;
-    return '<div class="pop" style="--pin:' + color + '">' +
-      '<span class="pop__cat">' + esc(CATS[s.c].label) + ' · ' + esc(day.tab) + '</span>' +
+  function spotPopup(it) {
+    var s = it.spot, day = it.day;
+    return '<div class="pop" style="--pin:' + day.color + '">' +
+      '<span class="pop__cat">' + esc(CATS[s.c].label) + ' · ' + esc(day.tab) + ' ' + esc(day.date) + '</span>' +
       '<strong class="pop__title">' + esc(s.n) + '</strong>' +
       '<p class="pop__desc">' + esc(s.d) + '</p>' +
-      '<p class="pop__when"><b>추천 시간</b> · ' + esc(s.w) + '</p>' +
+      '<p class="pop__when"><b>' + it.ord + '번째 방문</b> · ' + esc(s.w) + '</p>' +
       '<a class="pop__link" href="' + gmapDir(s.lat, s.lng) + '" target="_blank" rel="noopener">Google 지도 길찾기 ↗</a>' +
       '</div>';
   }
 
-  function buildSpotList(day) {
+  function buildSpotList(items, isAll) {
     var host = $('#spotList');
     if (!host) return;
-    host.innerHTML = day.spots.map(function (s, i) {
-      return '<li><button type="button" data-i="' + i + '">' +
-        '<span class="dot" style="--pin-color:' + day.color + '"></span>' +
-        '<span><span class="nm">' + esc(s.n) + '</span>' +
-        '<span class="cat">' + CATS[s.c].label + ' · ' + esc(s.w) + '</span></span>' +
+    var html = '';
+    var last = '';
+    items.forEach(function (it, idx) {
+      if (isAll && it.day.id !== last) {
+        last = it.day.id;
+        html += '<li class="spot-grp" style="--pin-color:' + it.day.color + '"><span>' +
+          esc(it.day.tab) + ' · ' + esc(it.day.date) + '</span></li>';
+      }
+      html += '<li><button type="button" data-i="' + idx + '" style="--pin-color:' + it.day.color + '">' +
+        '<span class="dot" aria-hidden="true"></span>' +
+        '<span class="ttl"><span class="nm">' +
+          (isAll ? '<b class="ordn">' + it.ord + '</b>' : '') + esc(it.spot.n) + '</span>' +
+        '<span class="cat">' + esc(CATS[it.spot.c].label) + ' · ' + esc(it.spot.w) + '</span></span>' +
         '</button></li>';
-    }).join('');
+    });
+    host.innerHTML = html;
+    highlightItem(-1);
+  }
 
-    host.onclick = function (e) {
-      var b = e.target.closest('button[data-i]');
+  function highlightItem(idx) {
+    var host = $('#spotList');
+    if (!host) return;
+    $$('button[data-i]', host).forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-i') === String(idx));
+    });
+    if (idx < 0) return;
+    var active = $('button[data-i="' + idx + '"]', host);
+    if (!active) return;
+    if (host.scrollHeight - host.clientHeight > 8) {
+      var hr = host.getBoundingClientRect();
+      var ar = active.getBoundingClientRect();
+      if (ar.top < hr.top + 4) {
+        host.scrollTop += ar.top - hr.top - 8;
+      } else if (ar.bottom > hr.bottom - 4) {
+        host.scrollTop += ar.bottom - hr.bottom + 8;
+      }
+    }
+  }
+
+  function focusSpot(idx) {
+    var it = view.items[idx];
+    var m = view.markers[idx];
+    if (!it) return;
+    highlightItem(idx);
+    if (!map || !m) return;
+    var zoom = Math.max(map.getZoom(), 15);
+    map.flyTo([it.spot.lat, it.spot.lng], zoom, { duration: 0.7 });
+    setTimeout(function () { m.openPopup(); }, 240);
+  }
+
+  function initSpotList() {
+    var host = $('#spotList');
+    if (!host) return;
+    host.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-i]') : null;
       if (!b) return;
-      var idx = Number(b.getAttribute('data-i'));
-      var s = day.spots[idx];
-      if (!map) return;
-      map.flyTo([s.lat, s.lng], 15, { duration: 0.8 });
-      map.once('moveend', function () {
-        if (markers[idx]) markers[idx].openPopup();
-      });
-    };
+      focusSpot(Number(b.getAttribute('data-i')));
+    });
   }
 
   function selectDay(id, animate) {
-    var day = DAYS.filter(function (d) { return d.id === id; })[0];
-    if (!day) day = DAYS[0];
-    currentDay = day.id;
+    var exists = false;
+    DAYS.forEach(function (d) { if (d.id === id) exists = true; });
+    if (id !== 'all' && !exists) id = DAYS[0].id;
+    currentId = id;
 
     $$('#dayTabs .ctab').forEach(function (b) {
-      b.setAttribute('aria-selected', String(b.getAttribute('data-day') === day.id));
+      var on = b.getAttribute('data-day') === id;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
     });
+
+    var isAll = id === 'all';
+    var day = null;
+    DAYS.forEach(function (d) { if (d.id === id) day = d; });
+    var items = itemsFor(id);
+    view.items = items;
+    view.markers = [];
 
     var blurb = $('#mapBlurb');
     if (blurb) {
-      blurb.innerHTML = '<b>' + esc(day.title) + '</b>' + esc(day.blurb) +
-        '<div class="meta">핀 ' + day.spots.length + '곳 · 핀을 누르면 설명이 열립니다</div>';
+      blurb.innerHTML = isAll
+        ? '<b>' + esc(ALL_TAB.title) + '</b>' + esc(ALL_TAB.blurb) +
+          '<div class="meta">8일 · 핀 ' + items.length + '곳 · 일자별 점선</div>'
+        : '<b>' + esc(day.title) + '</b>' + esc(day.blurb) +
+          '<div class="meta">핀 ' + items.length + '곳 · 번호 순서대로 점선이 이어집니다</div>';
     }
-    buildSpotList(day);
 
+    buildSpotList(items, isAll);
     if (!map) return;
 
-    markerLayer.clearLayers();
-    markers = [];
+    pinLayer.clearLayers();
+    routeLayer.clearLayers();
 
-    day.spots.forEach(function (s) {
-      var icon = L.divIcon({
-        className: '',
-        html: '<div class="pin" style="--pin:' + day.color + '">' + CATS[s.c].mark + '</div>',
-        iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -17]
-      });
-      var m = L.marker([s.lat, s.lng], { icon: icon, title: s.n, alt: s.n })
-        .bindPopup(spotPopup(day, s), { maxWidth: 285, closeButton: true });
-      markerLayer.addLayer(m);
-      markers.push(m);
+    var byDay = {};
+    items.forEach(function (it) {
+      if (!byDay[it.day.id]) byDay[it.day.id] = { day: it.day, pts: [] };
+      byDay[it.day.id].pts.push([it.spot.lat, it.spot.lng]);
+    });
+    Object.keys(byDay).forEach(function (k) {
+      var g = byDay[k];
+      if (g.pts.length < 2) return;
+      L.polyline(g.pts, {
+        color: '#ffffff', weight: 7, opacity: 0.7, lineCap: 'round', lineJoin: 'round', interactive: false
+      }).addTo(routeLayer);
+      L.polyline(g.pts, {
+        color: g.day.color, weight: 3, opacity: 0.95, dashArray: '7 8',
+        lineCap: 'round', lineJoin: 'round', interactive: false
+      }).addTo(routeLayer);
     });
 
-    if (animate) {
+    items.forEach(function (it, idx) {
+      var mark = isAll ? String(it.dayNo) : CATS[it.spot.c].mark;
+      var icon = L.divIcon({
+        className: '',
+        html: '<div class="pin" style="--pin:' + it.day.color + '">' + mark +
+          '<i class="pin__ord">' + it.ord + '</i></div>',
+        iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -17]
+      });
+      var m = L.marker([it.spot.lat, it.spot.lng], {
+        icon: icon,
+        title: (isAll ? it.day.tab + ' · ' : '') + it.spot.n,
+        alt: it.spot.n
+      }).bindPopup(spotPopup(it), { maxWidth: 292, closeButton: true });
+
+      m.on('click', function () { highlightItem(idx); });
+      m.on('popupopen', function () { highlightItem(idx); });
+      m.addTo(pinLayer);
+      view.markers.push(m);
+    });
+
+    if (isAll) {
+      var bounds = L.latLngBounds(items.map(function (it) { return [it.spot.lat, it.spot.lng]; }));
+      map.fitBounds(bounds, { padding: [34, 34], maxZoom: 11, animate: !!animate });
+    } else if (animate) {
       map.flyTo(day.center, day.zoom, { duration: 0.9 });
     } else {
       map.setView(day.center, day.zoom);
@@ -1325,21 +1743,27 @@
       maxZoom: 19,
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
-    markerLayer = L.layerGroup().addTo(map);
-    selectDay(currentDay, false);
+    routeLayer = L.layerGroup().addTo(map);
+    pinLayer = L.layerGroup().addTo(map);
+    selectDay(currentId, false);
     setTimeout(function () { map.invalidateSize(); }, 220);
+
+    var fit = $('#mapFit');
+    if (fit) {
+      fit.addEventListener('click', function () {
+        var pts = view.items.map(function (it) { return [it.spot.lat, it.spot.lng]; });
+        if (!pts.length) return;
+        map.fitBounds(L.latLngBounds(pts), { padding: [34, 34], maxZoom: 11 });
+      });
+    }
   }
 
   /* ============================================================
-     4. 환율 계산기
+     4. 환율 계산기 (open.er-api.com · 실패 시 기본 환율)
      ============================================================ */
   var FX_KEY = 'vn2027.fx.v1';
   var FX_FALLBACK = { krwPerVnd: 0.05209, updated: '2026-11-27', live: false };
   var fx = FX_FALLBACK;
-
-  function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
-  function digits(s) { return String(s == null ? '' : s).replace(/[^\d]/g, ''); }
-  function toNum(s) { var d = digits(s); return d ? Number(d) : 0; }
 
   function paintRate() {
     var line = $('#fxRateLine');
@@ -1356,6 +1780,7 @@
     }
     if (dot) dot.className = 'dotlive' + (fx.live ? '' : ' offline');
     paintPrices();
+    paintBudget();
   }
 
   function paintPrices() {
@@ -1388,7 +1813,7 @@
   function loadFx(force) {
     var cached = null;
     if (!force) {
-      try { cached = JSON.parse(localStorage.getItem(FX_KEY) || 'null'); } catch (e) { cached = null; }
+      cached = lsObject(FX_KEY);
       if (cached && cached.krwPerVnd) { fx = cached; paintRate(); }
     }
     fetch('https://open.er-api.com/v6/latest/KRW', { cache: 'no-store' })
@@ -1398,7 +1823,7 @@
         var d = new Date(j.time_last_update_unix * 1000);
         var upd = d.toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
         fx = { krwPerVnd: 1 / j.rates.VND, updated: upd, live: true };
-        try { localStorage.setItem(FX_KEY, JSON.stringify(fx)); } catch (e) { /* 저장 불가 */ }
+        lsSet(FX_KEY, JSON.stringify(fx));
         paintRate();
         if (toNum($('#vndInput').value)) fromVnd(); else fromKrw();
       })
@@ -1440,79 +1865,457 @@
   }
 
   /* ============================================================
-     5. 체크리스트 (localStorage)
+     5. 숙소 비교 (정적 카드)
      ============================================================ */
-  function initChecklist() {
-    var STORE_KEY = 'vn2027.checklist.v2';
-    var boxes = $$('input[data-ck]');
-    var bar = $('#bar');
-    var label = $('#progressLabel');
-    var progressEl = $('.progress');
-    var state = {};
 
-    function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 저장 불가 */ } }
+  /* ============================================================
+     6. 3인 예상 경비 계산기
+     ============================================================ */
+  var BUD_KEY = 'vn2027.budget.v2';
+  var BUD_ITEMS = [
+    { id: 'flight', label: '항공 (김해–하노이 왕복)', short: '항공', unit: '1인', qty: 3, qtyLabel: '3명',
+      min: 300000, max: 1000000, step: 10000, val: 620000, color: '#0f6f6a' },
+    { id: 'hotel', label: '하노이 숙소', short: '숙소', unit: '1박', qty: 6, qtyLabel: '6박',
+      min: 60000, max: 450000, step: 10000, val: 180000, color: '#159a90' },
+    { id: 'cruise', label: '하롱베이 크루즈', short: '크루즈', unit: '1인 1박', qty: 3, qtyLabel: '3명',
+      min: 150000, max: 700000, step: 10000, val: 350000, color: '#7c5cc4' },
+    { id: 'food', label: '식비', short: '식비', unit: '3인 1일', qty: 8, qtyLabel: '8일',
+      min: 40000, max: 300000, step: 5000, val: 120000, color: '#e5714a' },
+    { id: 'tours', label: '입장료·투어', short: '입장·투어', unit: '3인 합계', qty: 1, qtyLabel: '',
+      min: 0, max: 2000000, step: 25000, val: 600000, color: '#f2b544' },
+    { id: 'etc', label: '유심·교통·기타', short: '기타', unit: '3인 합계', qty: 1, qtyLabel: '',
+      min: 0, max: 900000, step: 10000, val: 300000, color: '#8a6a4f' }
+  ];
+  var BUD_PRESETS = {
+    lean:     { flight: 480000, hotel: 110000, cruise: 260000, food: 90000,  tours: 400000, etc: 200000 },
+    standard: { flight: 620000, hotel: 180000, cruise: 350000, food: 120000, tours: 600000, etc: 300000 },
+    comfy:    { flight: 820000, hotel: 260000, cruise: 480000, food: 170000, tours: 800000, etc: 450000 }
+  };
+  var budValues = {};
 
-    try { state = JSON.parse(safeGet(STORE_KEY) || '{}') || {}; } catch (e) { state = {}; }
-
-    boxes.forEach(function (box) {
-      if (state[box.getAttribute('data-ck')]) box.checked = true;
-    });
-
-    function updateCounts() {
-      var groups = {};
-      var done = 0;
-
-      boxes.forEach(function (box) {
-        var g = box.closest('[data-group]');
-        var name = g ? g.getAttribute('data-group') : 'etc';
-        if (!groups[name]) groups[name] = { total: 0, done: 0 };
-        groups[name].total += 1;
-        if (box.checked) { groups[name].done += 1; done += 1; }
-      });
-
-      Object.keys(groups).forEach(function (name) {
-        var el = document.querySelector('.count[data-count-for="' + name + '"]');
-        if (el) el.textContent = groups[name].done + '/' + groups[name].total;
-      });
-
-      var total = boxes.length;
-      var pct = total ? Math.round((done / total) * 100) : 0;
-      if (bar) bar.style.width = pct + '%';
-      if (label) label.textContent = done + ' / ' + total + ' 완료' + (done === total && total ? ' — 다 챙겼어요!' : '');
-      if (progressEl) progressEl.setAttribute('aria-valuenow', String(pct));
-    }
-
-    boxes.forEach(function (box) {
-      box.addEventListener('change', function () {
-        state[box.getAttribute('data-ck')] = box.checked;
-        safeSet(STORE_KEY, JSON.stringify(state));
-        updateCounts();
-      });
-    });
-
-    var resetBtn = $('#resetBtn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        boxes.forEach(function (box) { box.checked = false; });
-        state = {};
-        safeSet(STORE_KEY, '{}');
-        updateCounts();
+  function budLoad() {
+    BUD_ITEMS.forEach(function (it) { budValues[it.id] = it.val; });
+    var saved = lsObject(BUD_KEY);
+    if (saved) {
+      BUD_ITEMS.forEach(function (it) {
+        if (typeof saved[it.id] === 'number' && saved[it.id] >= 0) budValues[it.id] = saved[it.id];
       });
     }
+  }
+  function budSave() { lsSet(BUD_KEY, JSON.stringify(budValues)); }
 
-    updateCounts();
+  function paintBudget() {
+    var host = $('#budgRows');
+    if (!host || !host.querySelector('.budg-row')) return;
+    var rate = (fx && fx.krwPerVnd) ? fx.krwPerVnd : 0.05209;
+    var total = 0;
+    var parts = [];
+    var hotelLine = 0;
+
+    BUD_ITEMS.forEach(function (it) {
+      var v = budValues[it.id] || 0;
+      var line = v * it.qty;
+      total += line;
+      if (it.id === 'hotel') hotelLine = line;
+      parts.push({ label: it.short || it.label, v: line, color: it.color });
+
+      var lineEl = $('[data-line="' + it.id + '"]');
+      if (lineEl) lineEl.textContent = '약 ' + fmt(line) + '원';
+
+      var range = document.getElementById('bud-r-' + it.id);
+      if (range && Number(range.value) !== v) range.value = String(v);
+
+      var num = document.querySelector('[data-num="' + it.id + '"]');
+      if (num && document.activeElement !== num) num.value = fmt(v);
+    });
+
+    var totalEl = $('#budgTotal');
+    var perEl = $('#budgPer');
+    var dayEl = $('#budgDay');
+    var stayEl = $('#budgStay');
+    var vndEl = $('#budgVnd');
+    if (totalEl) totalEl.textContent = fmt(total) + '원';
+    if (perEl) perEl.textContent = fmt(total / 3) + '원';
+    if (dayEl) dayEl.textContent = fmt(total / 8) + '원';
+    if (stayEl) stayEl.textContent = fmt(hotelLine) + '원';
+    if (vndEl) vndEl.textContent = '≈ ' + fmt(total / rate) + '동 (3인 합계)';
+
+    var bars = $('#budgBars');
+    if (bars) {
+      var max = 0;
+      parts.forEach(function (p) { if (p.v > max) max = p.v; });
+      bars.innerHTML = parts.map(function (p) {
+        var pct = max ? Math.round((p.v / max) * 100) : 0;
+        var share = total ? Math.round((p.v / total) * 100) : 0;
+        return '<div class="bar"><span>' + esc(p.label) + '</span>' +
+          '<span class="bar__track"><i style="width:' + pct + '%;background:' + p.color + '"></i></span>' +
+          '<b>' + share + '%</b></div>';
+      }).join('');
+    }
+  }
+
+  function initBudget() {
+    var host = $('#budgRows');
+    if (!host) return;
+    budLoad();
+
+    host.innerHTML = BUD_ITEMS.map(function (it) {
+      return '<div class="budg-row" data-id="' + it.id + '">' +
+        '<div class="budg-row__top">' +
+          '<label for="bud-' + it.id + '">' + esc(it.label) +
+            (it.qtyLabel ? '<span class="budg-qty">× ' + esc(it.qtyLabel) + '</span>' : '') +
+          '</label>' +
+          '<span class="budg-line" data-line="' + it.id + '">—</span>' +
+        '</div>' +
+        '<div class="budg-ctl">' +
+          '<input type="range" id="bud-r-' + it.id + '" min="' + it.min + '" max="' + it.max +
+            '" step="' + it.step + '" value="' + budValues[it.id] + '" aria-label="' + esc(it.label) + ' 금액 조절">' +
+          '<span class="budg-num">' +
+            '<input type="text" inputmode="numeric" autocomplete="off" id="bud-' + it.id +
+              '" data-num="' + it.id + '" value="' + fmt(budValues[it.id]) + '" aria-label="' + esc(it.label) + ' 금액 입력">' +
+            '<span>원 / ' + esc(it.unit) + '</span>' +
+          '</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    host.addEventListener('input', function (e) {
+      var t = e.target;
+      if (t.matches && t.matches('input[type="range"]')) {
+        var id = t.id.replace('bud-r-', '');
+        budValues[id] = Number(t.value) || 0;
+        budSave();
+        paintBudget();
+      } else if (t.matches && t.matches('input[data-num]')) {
+        var id2 = t.getAttribute('data-num');
+        budValues[id2] = toNum(t.value);
+        budSave();
+        paintBudget();
+      }
+    });
+
+    host.addEventListener('blur', function (e) {
+      var t = e.target;
+      if (t.matches && t.matches('input[data-num]')) {
+        var id = t.getAttribute('data-num');
+        t.value = fmt(budValues[id] || 0);
+      }
+    }, true);
+
+    $$('[data-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-preset');
+        var preset = BUD_PRESETS[key];
+        if (!preset) return;
+        BUD_ITEMS.forEach(function (it) {
+          if (typeof preset[it.id] === 'number') budValues[it.id] = preset[it.id];
+        });
+        budSave();
+        paintBudget();
+        $$('[data-preset]').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+        showToast(btn.textContent + ' 기준으로 다시 계산했어요.');
+      });
+    });
+
+    paintBudget();
   }
 
   /* ============================================================
-     6. 가족 의견 (하롱베이 · 닌빈)
+     7. 준비물 체크리스트 — 추가/삭제 + localStorage
+     ============================================================ */
+  var CK_KEY = 'vn2027.checklist.v3';
+  var CK_OLD_KEY = 'vn2027.checklist.v2';
+  var CK_GROUPS = [
+    {
+      id: 'docs', title: '서류·입국', items: [
+        { id: 'passport', t: '여권 유효기간 6개월 이상 확인', s: '2027-07-24 출발이면 2028-01-24 이후까지 유효해야 해요' },
+        { id: 'kid-passport', t: '아이 여권 따로 확인', s: '어른 여권과 만료일이 달라요. 6개월 이상 남았는지' },
+        { id: 'passport-copy', t: '여권 사본 · 사진 1장씩 보관', s: '휴대폰 사진 + 종이 한 장' },
+        { id: 'visa-check', t: '무비자 45일 규정 확인', s: '7박 8일은 해당 없음. 출발 전 재확인' },
+        { id: 'return-ticket', t: '출국(귀국) 항공권 준비', s: '입국 심사에서 요구할 수 있어요' },
+        { id: 'kid-doc', t: '아이 동반 서류', s: '부모 한 명만 동반 시 영문 가족관계증명서 등' }
+      ]
+    },
+    {
+      id: 'travel', title: '항공·숙소', items: [
+        { id: 'flight', t: '항공권 예매 (3명 좌석 함께)', s: '김해–하노이 직항, 수하물 규정 확인' },
+        { id: 'hotel', t: '숙소 예약 (패밀리룸·조식)', s: '호안끼엠 주변, 4박+2박 또는 크루즈 기간 짐 보관' },
+        { id: 'cruise', t: '하롱베이 크루즈 예약', s: '가족 선실·픽업 포함 여부 확인' },
+        { id: 'puppet', t: '탕롱 수상인형극 예매', s: '아이와 앞자리, 저녁 공연' },
+        { id: 'pickup', t: '공항 픽업 차량 예약', s: '3명·캐리어 수 알려 주기' },
+        { id: 'insurance', t: '여행자 보험 가입', s: '3명 모두, 해외 의료비 포함' }
+      ]
+    },
+    {
+      id: 'money', title: '돈·통신', items: [
+        { id: 'card', t: '트래블카드·해외결제 카드', s: '카드사에 해외 사용 등록' },
+        { id: 'cash', t: '소액 현금(동) 환전', s: '공항보다 시내 환전이 유리한 경우 많음' },
+        { id: 'esim', t: '유심·eSIM 준비', s: '어른 1명 데이터 + 나머지는 와이파이' },
+        { id: 'adapter', t: '전원 어댑터·멀티탭', s: '220V지만 콘센트 모양이 달라요' },
+        { id: 'grab', t: '그랩 앱 설치·카드 등록', s: '시내 이동은 그랩이 편해요' }
+      ]
+    },
+    {
+      id: 'health', title: '건강·상비약', items: [
+        { id: 'meds', t: '상비약 세트', s: '소화·설사·연고·밴드, 처방약은 영문 처방전' },
+        { id: 'kid-fever', t: '아이 해열제 · 체온계', s: '7월 더위·냉방으로 컨디션이 흔들릴 때' },
+        { id: 'sunscreen', t: '선크림·모자·선글라스', s: '자외선 강해요. 아이용 따로' },
+        { id: 'mosquito', t: '모기 기피제', s: '저녁 야시장·호수·크루즈 대비' },
+        { id: 'water', t: '생수·손소독 물티슈', s: '수돗물은 마시지 않기' },
+        { id: 'cruise-med', t: '멀미약', s: '하롱베이 크루즈·닌빈 보트 대비' }
+      ]
+    },
+    {
+      id: 'heat', title: '더위·물놀이', items: [
+        { id: 'fan', t: '휴대용 선풍기', s: '33~36℃ 야외 이동 필수템' },
+        { id: 'rain', t: '접이식 우산·얇은 우비', s: '오후 소나기 대비, 아이용 우비도' },
+        { id: 'spare', t: '여벌옷 1~2벌', s: '땀·비에 젖었을 때 갈아입기' },
+        { id: 'swim', t: '수영복·아쿠아슈즈·튜브', s: '숙소 수영장·하롱베이 물놀이' },
+        { id: 'cool-towel', t: '쿨링 타월·물병', s: '아이 목·등에 두르기' }
+      ]
+    },
+    {
+      id: 'pack', title: '짐·생활', items: [
+        { id: 'light', t: '얇은 긴팔·가벼운 겉옷', s: '실내 냉방·비 올 때 대비' },
+        { id: 'shoes', t: '편한 신발 2켤레', s: '옛거리·계단 많은 곳 대비' },
+        { id: 'bag', t: '방수팩·지퍼백', s: '폰·여권·젖은 옷 보관' },
+        { id: 'snack', t: '아이 간식·이동용 물병', s: '비행기·차 안·보트 대비' },
+        { id: 'entertain', t: '아이 책·색연필·태블릿', s: '2시간 차 이동·식당 대기용' }
+      ]
+    },
+    {
+      id: 'final', title: '출발 전날', items: [
+        { id: 'checkin', t: '온라인 체크인', s: '출발 24시간 전부터' },
+        { id: 'docs-offline', t: '예약 확인서 오프라인 저장', s: '항공·숙소·크루즈·수상인형극·보험' },
+        { id: 'weather', t: '현지 날씨·태풍 확인', s: '하롱베이 배 일정 변경 여부도' },
+        { id: 'emergency', t: '비상 연락처 저장', s: '주베트남 한국대사관·영사콜센터(+82-2-3210-0404)' },
+        { id: 'home', t: '집·반려동물·택배 정리', s: '가스·전원 확인' }
+      ]
+    }
+  ];
+  var ckState = { checked: {}, custom: {}, removed: [] };
+
+  function ckLoad() {
+    var saved = lsObject(CK_KEY);
+    if (saved && typeof saved === 'object') {
+      ckState.checked = saved.checked || {};
+      ckState.custom = saved.custom || {};
+      ckState.removed = saved.removed || [];
+      return;
+    }
+    var old = lsObject(CK_OLD_KEY);
+    if (old && typeof old === 'object') {
+      Object.keys(old).forEach(function (k) { if (old[k]) ckState.checked[k] = true; });
+    }
+  }
+  function ckSave() { lsSet(CK_KEY, JSON.stringify(ckState)); }
+
+  function ckItemHtml(gid, id, text, sub, isCustom) {
+    var inputId = 'ck-' + gid + '-' + id;
+    return '<div class="item' + (isCustom ? ' item--custom' : '') + '">' +
+      '<input type="checkbox" id="' + inputId + '" data-ck="' + id + '"' + (ckState.checked[id] ? ' checked' : '') + '>' +
+      '<label class="txt" for="' + inputId + '">' + esc(text) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</label>' +
+      '<button type="button" class="ck-del" data-del="' + gid + '|' + id + '" aria-label="' + esc(text) + ' 삭제" title="삭제">✕</button>' +
+    '</div>';
+  }
+
+  function ckRender() {
+    var host = $('#ckGroups');
+    if (!host) return;
+    host.innerHTML = CK_GROUPS.map(function (g) {
+      var defaults = g.items.filter(function (it) {
+        return ckState.removed.indexOf(it.id) < 0;
+      }).map(function (it) {
+        return ckItemHtml(g.id, it.id, it.t, it.s, false);
+      });
+      var customs = (ckState.custom[g.id] || []).map(function (c) {
+        return ckItemHtml(g.id, c.id, c.t, '', true);
+      });
+      return '<div class="group card">' +
+        '<h3>' + esc(g.title) + ' <span class="count" data-count-for="' + g.id + '"></span></h3>' +
+        '<div data-group="' + g.id + '">' + defaults.concat(customs).join('') + '</div>' +
+        '<form class="ck-add" data-add="' + g.id + '">' +
+          '<input type="text" maxlength="60" autocomplete="off" placeholder="항목 직접 추가"' +
+            ' aria-label="' + esc(g.title) + '에 항목 추가">' +
+          '<button type="submit">＋ 추가</button>' +
+        '</form>' +
+      '</div>';
+    }).join('');
+    ckCounts();
+  }
+
+  function ckCounts() {
+    var boxes = $$('#ckGroups input[data-ck]');
+    var groups = {};
+    var done = 0;
+
+    boxes.forEach(function (box) {
+      var host = box.closest('[data-group]');
+      var name = host ? host.getAttribute('data-group') : 'etc';
+      if (!groups[name]) groups[name] = { total: 0, done: 0 };
+      groups[name].total += 1;
+      if (box.checked) { groups[name].done += 1; done += 1; }
+    });
+
+    Object.keys(groups).forEach(function (name) {
+      var el = $('.count[data-count-for="' + name + '"]');
+      if (el) el.textContent = groups[name].done + '/' + groups[name].total;
+    });
+
+    var total = boxes.length;
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    var bar = $('#bar');
+    var label = $('#progressLabel');
+    var progressEl = $('.progress');
+    if (bar) bar.style.width = pct + '%';
+    if (label) label.textContent = done + ' / ' + total + ' 완료' + (total && done === total ? ' — 다 챙겼어요!' : '');
+    if (progressEl) progressEl.setAttribute('aria-valuenow', String(pct));
+  }
+
+  function ckRemove(gid, id) {
+    var customList = ckState.custom[gid] || [];
+    var customItem = null;
+    var isCustom = false;
+    customList.forEach(function (c) { if (c.id === id) { customItem = c; isCustom = true; } });
+    var wasChecked = !!ckState.checked[id];
+
+    if (isCustom) {
+      ckState.custom[gid] = customList.filter(function (c) { return c.id !== id; });
+      delete ckState.checked[id];
+    } else {
+      if (ckState.removed.indexOf(id) < 0) ckState.removed.push(id);
+    }
+    ckSave();
+    ckRender();
+
+    showToast('항목을 지웠어요.', {
+      label: '되돌리기',
+      fn: function () {
+        if (isCustom && customItem) {
+          ckState.custom[gid] = ckState.custom[gid] || [];
+          ckState.custom[gid].push(customItem);
+        } else {
+          ckState.removed = ckState.removed.filter(function (x) { return x !== id; });
+        }
+        if (wasChecked) ckState.checked[id] = true;
+        ckSave();
+        ckRender();
+      }
+    });
+  }
+
+  function initChecklist() {
+    var host = $('#ckGroups');
+    if (!host) return;
+    ckLoad();
+    ckRender();
+
+    host.addEventListener('change', function (e) {
+      var box = e.target;
+      if (!box.matches || !box.matches('input[data-ck]')) return;
+      var id = box.getAttribute('data-ck');
+      if (box.checked) ckState.checked[id] = true; else delete ckState.checked[id];
+      ckSave();
+      ckCounts();
+    });
+
+    host.addEventListener('click', function (e) {
+      var del = e.target.closest ? e.target.closest('.ck-del') : null;
+      if (!del) return;
+      var parts = del.getAttribute('data-del').split('|');
+      ckRemove(parts[0], parts[1]);
+    });
+
+    host.addEventListener('submit', function (e) {
+      var form = e.target;
+      if (!form.getAttribute('data-add')) return;
+      e.preventDefault();
+      var gid = form.getAttribute('data-add');
+      var input = form.querySelector('input');
+      if (!input) return;
+      var text = input.value.replace(/\s+/g, ' ').trim();
+      if (!text) { input.focus(); return; }
+      if (!ckState.custom[gid]) ckState.custom[gid] = [];
+      ckState.custom[gid].push({
+        id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        t: text.slice(0, 60)
+      });
+      ckSave();
+      ckRender();
+      var again = document.querySelector('form[data-add="' + gid + '"] input');
+      if (again) again.focus();
+      showToast('“' + text + '” 항목을 추가했어요.');
+    });
+
+    var reset = $('#resetBtn');
+    if (reset) {
+      reset.addEventListener('click', function () {
+        var ok = window.confirm('체크 표시와 직접 추가한 항목을 모두 지우고 처음 상태로 돌아갈까요?');
+        if (!ok) return;
+        ckState = { checked: {}, custom: {}, removed: [] };
+        ckSave();
+        ckRender();
+        showToast('체크리스트를 처음 상태로 되돌렸어요.');
+      });
+    }
+  }
+
+  /* ============================================================
+     8. 가족에게 공유할 요약 복사
+     ============================================================ */
+  function buildShareText() {
+    var lines = ['[2027 하노이 가족여행] 7.24(토)–7.31(토) · 7박 8일 · 3명(초등 아이 동반)', ''];
+    $$('#itinerary .day').forEach(function (card) {
+      var h = card.querySelector('h3');
+      if (!h) return;
+      var title = h.textContent.replace(/\s+/g, ' ').trim();
+      var theme = card.querySelector('.theme');
+      lines.push('· ' + title + (theme ? ' — ' + theme.textContent.replace(/\s+/g, ' ').trim() : ''));
+    });
+    lines.push('');
+    lines.push('전체 일정·동선 지도: ' + PAGE_URL);
+    lines.push('7/24(토) 부산(김해) 출발 · 하노이 4박 + 하롱베이 1박 + 하노이 2박');
+    return lines.join('\n');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject(new Error('copy failed'));
+    });
+  }
+
+  function initShare() {
+    $$('[data-share]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = buildShareText();
+        copyText(text)
+          .then(function () { showToast('가족에게 보낼 요약을 복사했어요. 카톡에 붙여넣기 하세요.'); })
+          .catch(function () { showToast('복사가 막혔어요. 화면의 일정을 길게 눌러 복사해 주세요.'); });
+      });
+    });
+  }
+
+  /* ============================================================
+     9. 가족 의견 (하롱베이 · 닌빈)
      ============================================================ */
   function initVote() {
     function group(name, key, resultSel) {
       var radios = $$('input[name="' + name + '"]');
       var result = $(resultSel);
-      var saved = null;
-      try { saved = localStorage.getItem(key); } catch (e) { saved = null; }
+      var saved = lsGet(key);
 
       radios.forEach(function (r) { if (saved && r.value === saved) r.checked = true; });
 
@@ -1522,10 +2325,7 @@
       }
 
       radios.forEach(function (r) {
-        r.addEventListener('change', function () {
-          try { localStorage.setItem(key, r.value); } catch (e) { /* 저장 불가 */ }
-          show();
-        });
+        r.addEventListener('change', function () { lsSet(key, r.value); show(); });
       });
 
       show();
@@ -1536,15 +2336,67 @@
   }
 
   /* ============================================================
-     7. 실행
+     10. 상단 메뉴 — 현재 위치 표시 + 자동 스크롤
+     ============================================================ */
+  function initNav() {
+    var inner = $('.tabs__inner');
+    var links = $$('.tablink[href^="#"]');
+    var sections = [];
+    links.forEach(function (a) {
+      var sec = document.querySelector(a.getAttribute('href'));
+      if (sec) sections.push(sec);
+    });
+    if (!sections.length) return;
+
+    function setCurrent(hash) {
+      links.forEach(function (a) {
+        var on = a.getAttribute('href') === hash;
+        a.classList.toggle('is-current', on);
+        if (on) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      if (!inner) return;
+      var active = links.filter(function (a) { return a.getAttribute('href') === hash; })[0];
+      if (!active) return;
+      var ar = active.getBoundingClientRect();
+      var ir = inner.getBoundingClientRect();
+      if (ar.left < ir.left + 12 || ar.right > ir.right - 12) {
+        inner.scrollTo({ left: Math.max(0, active.offsetLeft - 40), behavior: 'smooth' });
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && en.target.id) setCurrent('#' + en.target.id);
+        });
+      }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+      sections.forEach(function (s) { io.observe(s); });
+    }
+
+    links.forEach(function (a) {
+      a.addEventListener('click', function () { setCurrent(a.getAttribute('href')); });
+    });
+
+    window.addEventListener('scroll', function () {
+      if (window.scrollY < 200) setCurrent('#map');
+    }, { passive: true });
+  }
+
+  /* ============================================================
+     11. 실행
      ============================================================ */
   function boot() {
     buildLegend();
     buildTabs();
     initMap();
+    initSpotList();
     initFx();
+    initBudget();
     initChecklist();
+    initShare();
     initVote();
+    initNav();
   }
 
   if (document.readyState === 'loading') {
