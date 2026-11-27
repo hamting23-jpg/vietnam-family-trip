@@ -1,359 +1,709 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>2027 베트남 가족여행</title>
-<meta name="description" content="2027년 베트남 가족여행 준비 페이지 — 후보 도시 비교, 일정 초안, 준비물 체크리스트, 가족 의견 모으기" />
-<meta name="theme-color" content="#0f6f6a" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>2027 베트남 가족여행 · 부산 김해 출발</title>
+<meta name="description" content="2027년 베트남 가족여행 준비 페이지. 도시별 동선 지도, 베트남 동↔원화 환율 계산기, 예약 타임라인, 후보 도시 비교, 3박 4일 일정 초안, 준비물 체크리스트.">
+<meta name="theme-color" content="#0f6f6a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 베트남 가족여행 · 부산 김해 출발">
+<meta property="og:description" content="도시별 동선 지도와 환율 계산기, 예약 타임라인까지 한 페이지에.">
+<meta property="og:url" content="https://hamting23-jpg.github.io/vietnam-family-trip/">
+<link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
 <style>
   :root{
     --sand:#fdf8f0;
     --sand-2:#f6ecdc;
-    --line:#e6d8c3;
+    --line:#e7d9c4;
+    --linesoft:#f0e6d6;
     --ink:#2b2723;
     --ink-soft:#5f574e;
+    --ink-faint:#9a8b73;
     --sea:#0f6f6a;
     --sea-2:#159a90;
+    --sea-ink:#0b4f4a;
     --coral:#e5714a;
     --sun:#f2b544;
     --card:#ffffff;
     --shadow:0 10px 30px rgba(60,45,25,.08);
+    --shadow-sm:0 4px 14px rgba(60,45,25,.06);
     --radius:18px;
+    --wrap:1080px;
+    --serif:"Noto Serif KR","Apple SD Gothic Neo",serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0;
-    background:var(--sand);
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-    line-height:1.65;
-    -webkit-text-size-adjust:100%;
-    word-break:keep-all;
+    margin:0;background:var(--sand);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.65;-webkit-text-size-adjust:100%;word-break:keep-all;
   }
   a{color:var(--sea);text-decoration:none}
   a:hover{text-decoration:underline}
+  img{max-width:100%}
+  :focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+  .skip{position:absolute;left:-9999px;top:0;background:#fff;padding:.7rem 1rem;z-index:200}
+  .skip:focus{left:.5rem;top:.5rem}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-  /* ---------- 상단 메뉴 ---------- */
-  .nav{
-    position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(10px);
-    background:rgba(253,248,240,.88);
+  /* ---------------- 상단 메뉴 ---------------- */
+  .tabs{
+    position:sticky;top:0;z-index:60;
+    background:rgba(253,248,240,.9);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
     border-bottom:1px solid var(--line);
   }
-  .nav-inner{
-    max-width:1080px;margin:0 auto;padding:.55rem .9rem;
-    display:flex;align-items:center;gap:.9rem;overflow-x:auto;
+  .tabs__inner{
+    max-width:var(--wrap);margin:0 auto;padding:.5rem .8rem;
+    display:flex;align-items:center;gap:.45rem;overflow-x:auto;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;
   }
-  .nav-inner::-webkit-scrollbar{display:none}
-  .nav-brand{font-weight:800;font-size:.95rem;white-space:nowrap;color:var(--sea)}
-  .nav a{
-    font-size:.86rem;color:var(--ink-soft);white-space:nowrap;
-    padding:.25rem .1rem;border-bottom:2px solid transparent;
+  .tabs__inner::-webkit-scrollbar{display:none}
+  .brand{
+    display:flex;align-items:center;gap:.4rem;font-weight:800;font-size:.9rem;
+    color:var(--sea);white-space:nowrap;margin-right:.3rem;letter-spacing:-.01em;
   }
-  .nav a:hover{color:var(--sea);text-decoration:none;border-bottom-color:var(--sea-2)}
+  .tablink{
+    display:inline-flex;align-items:center;gap:.35rem;
+    font-size:.85rem;color:var(--ink-soft);white-space:nowrap;
+    padding:.42rem .72rem;border-radius:999px;border:1px solid transparent;
+    transition:background .15s,color .15s;
+  }
+  .tablink:hover{background:#fff;color:var(--sea);border-color:var(--line);text-decoration:none}
+  .tablink.is-current{background:#fff;border-color:var(--line);color:var(--sea);font-weight:700;box-shadow:var(--shadow-sm)}
+  .tablink .ico{font-size:.95rem;line-height:1}
 
-  /* ---------- 히어로 ---------- */
+  /* ---------------- 히어로 ---------------- */
   .hero{
-    position:relative;overflow:hidden;
+    position:relative;overflow:hidden;color:#fff;
     background:
-      radial-gradient(120% 90% at 12% 0%, #cdeee6 0%, rgba(205,238,230,0) 60%),
-      radial-gradient(100% 90% at 95% 10%, #ffe6c9 0%, rgba(255,230,201,0) 55%),
-      linear-gradient(180deg,#f7f0e3 0%, #fdf8f0 100%);
-    padding:3.2rem 1.1rem 3.6rem;
+      radial-gradient(90% 120% at 88% -10%, rgba(242,181,68,.55) 0%, rgba(242,181,68,0) 55%),
+      radial-gradient(80% 100% at 5% 110%, rgba(21,154,144,.75) 0%, rgba(21,154,144,0) 60%),
+      linear-gradient(150deg,#0b4f4a 0%,#0f6f6a 52%,#12867e 100%);
+    padding:3.4rem 1.1rem 4.2rem;
   }
-  .hero-inner{max-width:1080px;margin:0 auto;position:relative;z-index:2}
+  .hero__sun{
+    position:absolute;right:-70px;top:-80px;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%, #ffe3a3, #f2b544 55%, rgba(242,181,68,0) 72%);
+    opacity:.75;filter:blur(1px);
+  }
+  .hero__glow{
+    position:absolute;left:-120px;bottom:-160px;width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle, rgba(21,154,144,.55), rgba(21,154,144,0) 68%);
+  }
+  .hero__inner{position:relative;z-index:2;max-width:var(--wrap);margin:0 auto}
   .eyebrow{
-    display:inline-flex;align-items:center;gap:.4rem;
-    background:#fff;border:1px solid var(--line);border-radius:999px;
-    padding:.3rem .8rem;font-size:.78rem;font-weight:700;color:var(--sea);
-    box-shadow:var(--shadow);
+    display:inline-flex;align-items:center;gap:.45rem;
+    font-size:.72rem;font-weight:800;letter-spacing:.14em;
+    color:#ffd98a;text-transform:uppercase;
   }
+  .eyebrow::before{content:"";width:1.6rem;height:1px;background:rgba(255,217,138,.7)}
   .hero h1{
-    margin:.9rem 0 .4rem;font-size:clamp(1.9rem,6vw,3.1rem);
-    line-height:1.2;letter-spacing:-.02em;
+    margin:.75rem 0 .35rem;font-family:var(--serif);font-weight:800;
+    font-size:clamp(2rem,6.4vw,3.35rem);line-height:1.18;letter-spacing:-.02em;
   }
-  .hero h1 .wave{color:var(--coral)}
-  .hero p.lead{
-    margin:.2rem 0 0;max-width:34rem;color:var(--ink-soft);
-    font-size:clamp(.95rem,2.4vw,1.06rem);
+  .hero h1 em{font-style:normal;color:#ffd98a}
+  .hero__sub{
+    margin:.35rem 0 0;font-size:clamp(.95rem,2.5vw,1.08rem);
+    color:rgba(255,255,255,.86);max-width:36rem;
   }
-  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
-  .chip{
-    background:rgba(255,255,255,.85);border:1px solid var(--line);
-    border-radius:12px;padding:.5rem .8rem;font-size:.85rem;
-    display:flex;align-items:center;gap:.45rem;box-shadow:0 4px 14px rgba(60,45,25,.05);
+  .hero__chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+  .hchip{
+    display:inline-flex;align-items:center;gap:.4rem;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);
+    color:#fff;border-radius:999px;padding:.42rem .85rem;font-size:.83rem;
+    backdrop-filter:blur(4px);
   }
-  .chip b{color:var(--sea)}
-  .chip span.dot{width:.45rem;height:.45rem;border-radius:50%;background:var(--sun);display:inline-block}
-  .hero-sun{
-    position:absolute;right:-40px;top:-40px;width:260px;height:260px;border-radius:50%;
-    background:radial-gradient(circle at 35% 35%, #ffd98a, #f2b544 65%, rgba(242,181,68,0));
-    opacity:.5;filter:blur(2px);z-index:1;
+  .hchip b{font-weight:800}
+  .hchip--accent{background:#ffd98a;border-color:#ffd98a;color:#5a3d05;font-weight:800}
+  .hero__actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+  .hbtn{
+    display:inline-flex;align-items:center;gap:.45rem;
+    background:#fff;color:var(--sea-ink);font-weight:800;font-size:.9rem;
+    padding:.68rem 1.05rem;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.16);
   }
-  .hero-waves{
-    position:absolute;left:0;right:0;bottom:-1px;height:60px;z-index:1;
+  .hbtn:hover{text-decoration:none;transform:translateY(-1px)}
+  .hbtn--ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+  .hero__wave{position:absolute;left:0;right:0;bottom:-1px;height:46px;z-index:1;display:block;width:100%}
+  .hero__note{
+    position:relative;z-index:2;max-width:var(--wrap);margin:1.5rem auto 0;
+    font-size:.78rem;color:rgba(255,255,255,.62);
   }
 
-  /* ---------- 공통 섹션 ---------- */
-  section{padding:3rem 1.1rem}
-  section:nth-of-type(even){background:linear-gradient(180deg,#fffaf3,#fdf8f0)}
-  .wrap{max-width:1080px;margin:0 auto}
-  .sec-head{margin-bottom:1.6rem}
+  /* ---------------- 공통 섹션 ---------------- */
+  section{padding:3.2rem 1.1rem;scroll-margin-top:66px}
+  section.alt{background:linear-gradient(180deg,#fffaf3,#fdf8f0)}
+  .wrap{max-width:var(--wrap);margin:0 auto}
+  .wrap--wide{max-width:1160px;margin:0 auto}
+  .sec-head{margin-bottom:1.5rem}
   .sec-head .kicker{
-    display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.08em;
+    display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.14em;
     color:var(--coral);text-transform:uppercase;
   }
   .sec-head h2{
-    margin:.25rem 0 .45rem;font-size:clamp(1.35rem,4.4vw,1.85rem);letter-spacing:-.01em;
+    margin:.25rem 0 .45rem;font-family:var(--serif);font-weight:700;
+    font-size:clamp(1.4rem,4.4vw,1.95rem);letter-spacing:-.01em;line-height:1.3;
   }
-  .sec-head p{margin:0;color:var(--ink-soft);font-size:.95rem;max-width:46rem}
-
+  .sec-head p{margin:0;color:var(--ink-soft);font-size:.94rem;max-width:48rem}
   .card{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     box-shadow:var(--shadow);
   }
-
-  /* ---------- 개요 ---------- */
-  .overview-grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-  .ov{
-    padding:1.1rem 1.1rem 1.15rem;border-radius:var(--radius);
-    background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);
-  }
-  .ov .ico{font-size:1.35rem;line-height:1}
-  .ov h3{margin:.5rem 0 .1rem;font-size:1rem}
-  .ov .val{margin:.1rem 0 .35rem;font-size:.95rem;color:var(--sea);font-weight:700}
-  .ov p{margin:0;font-size:.86rem;color:var(--ink-soft)}
   .note{
-    margin-top:1rem;padding:.9rem 1rem;border-radius:14px;
-    background:#fff8ea;border:1px dashed #e8c98a;font-size:.86rem;color:#7a5a20;
+    margin-top:1.1rem;padding:.95rem 1.05rem;border-radius:14px;
+    background:#fff8ea;border:1px dashed #e8c98a;font-size:.85rem;color:#7a5a20;line-height:1.6;
   }
   .note b{color:#6b4a0f}
+  .btn{
+    appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+    padding:.5rem .8rem;border-radius:10px;font-size:.82rem;font-weight:700;cursor:pointer;
+    font-family:inherit;line-height:1.3;
+  }
+  .btn:hover{border-color:var(--sea-2);color:var(--sea)}
+  .btn:active{transform:translateY(1px)}
+  .btn--solid{background:var(--sea);border-color:var(--sea);color:#fff}
+  .btn--solid:hover{background:var(--sea-ink);border-color:var(--sea-ink);color:#fff}
 
-  /* ---------- 도시 비교 ---------- */
+  /* ---------------- 지도 ---------------- */
+  .city-tabs{
+    display:flex;gap:.45rem;overflow-x:auto;padding:.15rem .1rem .7rem;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .city-tabs::-webkit-scrollbar{display:none}
+  .ctab{
+    appearance:none;cursor:pointer;font-family:inherit;
+    display:inline-flex;align-items:center;gap:.42rem;white-space:nowrap;
+    background:#fff;border:1px solid var(--line);color:var(--ink-soft);
+    border-radius:999px;padding:.52rem .95rem;font-size:.86rem;font-weight:700;
+    box-shadow:var(--shadow-sm);transition:all .16s;
+  }
+  .ctab:hover{border-color:var(--sea-2);color:var(--sea)}
+  .ctab .flag{font-size:1rem;line-height:1}
+  .ctab[aria-selected="true"]{background:var(--sea);border-color:var(--sea);color:#fff;box-shadow:0 8px 18px rgba(15,111,106,.25)}
+  .map-layout{display:grid;gap:1rem;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:start}
+  .map-card{
+    position:relative;isolation:isolate;z-index:0;
+    background:#dfe9e2;border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  #tripMap{height:clamp(380px,54vh,560px);width:100%;background:#e8efe9}
+  .map-fallback{padding:2rem 1.2rem;text-align:center;color:var(--ink-soft);font-size:.9rem}
+  .map-note{
+    margin:0;padding:.5rem .8rem .55rem;background:#fff;border-top:1px solid var(--linesoft);
+    font-size:.7rem;color:var(--ink-faint);
+  }
+  .map-side{display:grid;gap:.8rem}
+  .map-blurb{padding:.9rem 1rem;font-size:.84rem;color:var(--ink-soft)}
+  .map-blurb b{color:var(--sea);display:block;font-size:.95rem;margin-bottom:.15rem}
+  .spot-list{list-style:none;margin:0;padding:.4rem;display:grid;gap:.25rem;max-height:430px;overflow:auto}
+  .spot-list button{
+    width:100%;text-align:left;font-family:inherit;cursor:pointer;background:transparent;border:0;
+    padding:.55rem .6rem;border-radius:10px;display:grid;grid-template-columns:auto 1fr;gap:.55rem;align-items:start;
+  }
+  .spot-list button:hover{background:#fffaf1}
+  .spot-list .dot{
+    width:.7rem;height:.7rem;border-radius:50%;background:var(--pin);margin-top:.45rem;
+    box-shadow:0 0 0 3px rgba(0,0,0,.05);
+  }
+  .spot-list .nm{display:block;font-size:.87rem;font-weight:700;color:var(--ink);line-height:1.35}
+  .spot-list .cat{display:block;font-size:.73rem;color:var(--ink-faint);margin-top:.05rem}
+  .legend{display:flex;flex-wrap:wrap;gap:.5rem .95rem;margin-top:.9rem;font-size:.78rem;color:var(--ink-soft)}
+  .legend span{display:inline-flex;align-items:center;gap:.35rem}
+  .legend i{width:.62rem;height:.62rem;border-radius:50%;display:inline-block}
+  .map-tip{
+    margin:.9rem 0 0;font-size:.8rem;color:var(--ink-faint);
+    background:#f7fbf9;border:1px solid #d9ebe5;border-radius:12px;padding:.6rem .8rem;
+  }
+  .map-tip b{color:var(--sea)}
+
+  /* Leaflet */
+  .leaflet-container{font-family:inherit!important;background:#e8efe9}
+  .leaflet-popup-content-wrapper{border-radius:14px;box-shadow:0 14px 34px rgba(30,25,18,.22);padding:0}
+  .leaflet-popup-content{margin:0;width:248px!important;line-height:1.5}
+  .leaflet-popup-tip{box-shadow:0 14px 34px rgba(30,25,18,.22)}
+  .leaflet-bar a{border-radius:6px!important}
+  .pop{padding:.8rem .9rem .85rem;border-top:4px solid var(--pin);border-radius:13px;background:#fff}
+  .pop__cat{
+    display:inline-flex;align-items:center;gap:.3rem;
+    font-size:.68rem;font-weight:800;letter-spacing:.02em;color:var(--pin);
+    background:#f3f6f5;background:color-mix(in srgb,var(--pin) 11%,#fff);border-radius:999px;padding:.12rem .5rem;
+  }
+  .pop__title{display:block;font-size:.95rem;font-weight:800;margin:.3rem 0 .25rem;color:var(--ink);letter-spacing:-.01em}
+  .pop__desc{margin:0 0 .45rem;font-size:.78rem;color:var(--ink-soft)}
+  .pop__when{margin:0 0 .55rem;font-size:.75rem;color:#7a6e60;background:#fbf6ec;border-radius:8px;padding:.3rem .5rem}
+  .pop__when b{color:#6b4a0f;font-weight:800}
+  .pop__link{
+    display:inline-flex;align-items:center;gap:.25rem;font-size:.78rem;font-weight:800;
+    color:var(--pin);border-bottom:1px solid #e3d9cb;border-bottom-color:color-mix(in srgb,var(--pin) 35%,#fff);padding-bottom:1px;
+  }
+  .pop__link:hover{text-decoration:none;border-bottom-color:var(--pin)}
+  .pin{
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:var(--pin);border:2.5px solid #fff;
+    box-shadow:0 4px 12px rgba(20,15,10,.3),0 0 0 1px rgba(0,0,0,.04);
+    transform:translateY(-2px);font-size:15px;line-height:1;
+  }
+  .pin span{display:block;transform:translateY(-.5px)}
+
+  /* ---------------- 환율 계산기 ---------------- */
+  .fx-grid{display:grid;gap:1rem;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+  .fx-card{padding:1.15rem 1.15rem 1.25rem}
+  .fx-row{display:grid;gap:.3rem}
+  .fx-row label{font-size:.78rem;font-weight:800;color:var(--ink-faint);letter-spacing:.02em}
+  .fx-field{
+    display:flex;align-items:center;gap:.5rem;
+    border:1.5px solid var(--line);border-radius:13px;background:#fffefb;padding:.15rem .85rem;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .fx-field:focus-within{border-color:var(--sea-2);box-shadow:0 0 0 3px rgba(21,154,144,.12)}
+  .fx-field input{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;
+    font-family:inherit;font-size:1.45rem;font-weight:800;color:var(--ink);
+    padding:.55rem 0;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+  }
+  .fx-field .unit{font-size:.86rem;font-weight:800;color:var(--ink-faint);flex:0 0 auto}
+  .fx-swap{
+    display:flex;align-items:center;gap:.6rem;margin:.55rem 0;
+    color:var(--ink-faint);font-size:.76rem;
+  }
+  .fx-swap::before,.fx-swap::after{content:"";flex:1;height:1px;background:var(--linesoft)}
+  .fx-swap span{
+    width:1.8rem;height:1.8rem;border-radius:50%;border:1px solid var(--line);background:#fff;
+    display:grid;place-items:center;font-size:.85rem;color:var(--sea);
+  }
+  .quick{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+  .qbtn{
+    appearance:none;cursor:pointer;font-family:inherit;
+    background:#f7fbf9;border:1px solid #d9ebe5;color:var(--sea);
+    border-radius:999px;padding:.42rem .8rem;font-size:.8rem;font-weight:800;
+  }
+  .qbtn:hover{background:#eef8f6;border-color:var(--sea-2)}
+  .qbtn.is-on{background:var(--sea);border-color:var(--sea);color:#fff}
+  .fx-rate{margin:.95rem 0 0;font-size:.83rem;color:var(--ink-soft)}
+  .fx-rate b{color:var(--sea);font-size:.92rem}
+  .fx-source{margin:.15rem 0 0;font-size:.72rem;color:var(--ink-faint);display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+  .fx-source .dotlive{width:.45rem;height:.45rem;border-radius:50%;background:#2fa36b;display:inline-block}
+  .fx-source .dotlive.offline{background:#c9a227}
+  .fx-refresh{
+    appearance:none;background:none;border:0;color:var(--sea);font-family:inherit;
+    font-size:.72rem;font-weight:800;cursor:pointer;padding:.1rem .2rem;text-decoration:underline;
+  }
+  .fx-tip{
+    margin:1rem 0 0;padding:.8rem .9rem;border-radius:12px;
+    background:linear-gradient(135deg,#eef8f6,#f8fbf4);border:1px solid #cfe7e1;
+    font-size:.82rem;color:#22605a;line-height:1.55;
+  }
+  .fx-tip b{color:var(--sea)}
+  .fx-tip code{
+    font-family:inherit;background:#fff;border:1px solid #cfe7e1;border-radius:6px;
+    padding:.05rem .35rem;font-weight:800;color:var(--sea-ink);
+  }
+  .fx-table{padding:1.15rem 1.15rem 1.25rem}
+  .fx-table h3{margin:0 0 .15rem;font-size:1rem;font-family:var(--serif)}
+  .fx-table .lead{margin:0 0 .8rem;font-size:.78rem;color:var(--ink-faint)}
+  .price-list{list-style:none;margin:0;padding:0;display:grid;gap:.1rem}
+  .price-list li{
+    display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;
+    padding:.5rem .2rem;border-bottom:1px dashed var(--linesoft);font-size:.85rem;
+  }
+  .price-list li:last-child{border-bottom:0}
+  .price-list .what{color:var(--ink-soft)}
+  .price-list .vnd{color:var(--ink-faint);font-size:.75rem;margin-left:.1rem}
+  .price-list .krw{font-weight:800;color:var(--sea);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .fx-disclaimer{margin:.8rem 0 0;font-size:.72rem;color:var(--ink-faint);line-height:1.5}
+
+  /* ---------------- 예약 현황 & 타임라인 ---------------- */
+  .status-grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:1.5rem}
+  .stat{padding:.95rem 1rem 1rem;position:relative;overflow:hidden}
+  .stat .ico{font-size:1.25rem;line-height:1}
+  .stat h3{margin:.45rem 0 .05rem;font-size:.95rem}
+  .stat .val{font-size:.82rem;font-weight:800;color:var(--coral);margin-bottom:.3rem}
+  .stat p{margin:0;font-size:.78rem;color:var(--ink-soft)}
+  .stat .badge{
+    position:absolute;right:.8rem;top:.85rem;font-size:.66rem;font-weight:800;
+    background:#fdf1ec;color:#b4502d;border:1px solid #f3cdbc;border-radius:999px;padding:.1rem .5rem;
+  }
+  .stat .badge.ok{background:#eef8f6;color:var(--sea);border-color:#cfe7e1}
+  .timeline{position:relative;margin:0;padding:0 0 0 1.6rem;list-style:none}
+  .timeline::before{
+    content:"";position:absolute;left:.42rem;top:.5rem;bottom:.9rem;width:2px;
+    background:linear-gradient(180deg,var(--sea-2),#d8e7df 85%,rgba(216,231,223,0));
+    border-radius:2px;
+  }
+  .tl{position:relative;padding:0 0 1.15rem}
+  .tl::before{
+    content:"";position:absolute;left:-1.6rem;top:.42rem;width:.9rem;height:.9rem;border-radius:50%;
+    background:#fff;border:2px solid var(--sea-2);box-shadow:0 0 0 3px #fdf8f0;
+  }
+  .tl--now::before{background:var(--sea);border-color:var(--sea);box-shadow:0 0 0 3px #dcefeb}
+  .tl__d{
+    display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.05em;
+    color:var(--sea);background:#eef8f6;border-radius:6px;padding:.08rem .42rem;margin-bottom:.15rem;
+  }
+  .tl--now .tl__d{background:var(--sea);color:#fff}
+  .tl h3{margin:0 0 .1rem;font-size:.95rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .tl p{margin:0;font-size:.83rem;color:var(--ink-soft)}
+  .tl .pill{
+    font-size:.63rem;font-weight:800;color:#9a7b3a;background:#fdf6e6;border:1px solid #eeddb4;
+    border-radius:999px;padding:.05rem .45rem;
+  }
+  .tl--now .pill{color:#b4502d;background:#fdf1ec;border-color:#f3cdbc}
+
+  /* ---------------- 도시 비교 ---------------- */
   .city-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
-  .city{
-    overflow:hidden;display:flex;flex-direction:column;
-  }
-  .city-top{
-    padding:1rem 1.1rem;color:#fff;position:relative;
-  }
+  .city{overflow:hidden;display:flex;flex-direction:column}
+  .city-top{padding:1rem 1.1rem;color:#fff;position:relative}
   .city:nth-child(1) .city-top{background:linear-gradient(135deg,#159a90,#0f6f6a)}
   .city:nth-child(2) .city-top{background:linear-gradient(135deg,#3aa0c9,#1f6f90)}
   .city:nth-child(3) .city-top{background:linear-gradient(135deg,#f0a14a,#e5714a)}
   .city:nth-child(4) .city-top{background:linear-gradient(135deg,#8b9d5b,#5f7340)}
-  .city-top .tag{
-    font-size:.7rem;font-weight:800;letter-spacing:.06em;opacity:.9;
-  }
-  .city-top h3{margin:.15rem 0 0;font-size:1.18rem;letter-spacing:-.01em}
-  .city-top .sub{font-size:.8rem;opacity:.9;margin-top:.1rem}
-  .city-body{padding:.9rem 1.1rem 1.1rem;display:grid;gap:.7rem}
-  .row{display:grid;grid-template-columns:5.4rem 1fr;gap:.55rem;font-size:.87rem;align-items:start}
-  .row dt{font-weight:800;color:var(--sea);font-size:.78rem;padding-top:.12rem}
+  .city-top .tag{font-size:.68rem;font-weight:800;letter-spacing:.06em;opacity:.92}
+  .city-top h3{margin:.15rem 0 0;font-size:1.16rem;letter-spacing:-.01em}
+  .city-top .sub{font-size:.78rem;opacity:.9;margin-top:.05rem}
+  .city-body{padding:.9rem 1.1rem 1.05rem;display:grid;gap:.55rem;align-content:start}
+  .row{display:grid;grid-template-columns:5.2rem 1fr;gap:.55rem;font-size:.86rem;align-items:start}
+  .row dt{font-weight:800;color:var(--sea);font-size:.74rem;padding-top:.14rem;margin:0}
   .row dd{margin:0;color:var(--ink-soft)}
-  .best{
-    display:inline-block;background:var(--sand-2);border-radius:8px;
-    padding:.15rem .45rem;font-size:.78rem;color:#6a5326;font-weight:700;
+  .best{display:inline-block;background:var(--sand-2);border-radius:8px;padding:.1rem .4rem;font-size:.75rem;color:#6a5326;font-weight:700}
+  .city-map-link{
+    margin-top:.25rem;display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;font-weight:800;
+    color:var(--sea);background:none;border:0;padding:.25rem 0;cursor:pointer;font-family:inherit;
   }
-
+  .city-map-link:hover{text-decoration:underline}
   .table-scroll{margin-top:1.2rem;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--line);background:#fff}
   table{border-collapse:collapse;width:100%;min-width:640px;font-size:.85rem}
   th,td{padding:.65rem .8rem;text-align:left;border-bottom:1px solid #f1e7d8;vertical-align:top}
-  thead th{background:#f9f1e4;font-size:.78rem;color:#6a5326;white-space:nowrap}
+  thead th{background:#f9f1e4;font-size:.76rem;color:#6a5326;white-space:nowrap}
   tbody tr:last-child td{border-bottom:0}
   td.cityname{font-weight:800;color:var(--ink)}
-  .scroll-hint{font-size:.75rem;color:#a1917d;margin:.4rem 0 0}
+  .scroll-hint{font-size:.74rem;color:var(--ink-faint);margin:.4rem 0 0}
 
-  /* ---------- 일정 ---------- */
+  /* ---------------- 일정 ---------------- */
   .days{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
   .day{padding:1rem 1.05rem 1.1rem}
-  .day h3{
-    margin:0 0 .15rem;font-size:1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
-  }
-  .day h3 .n{
-    background:var(--sea);color:#fff;font-size:.72rem;font-weight:800;
-    padding:.15rem .5rem;border-radius:999px;letter-spacing:.04em;
-  }
-  .day .theme{font-size:.8rem;color:var(--coral);font-weight:700;margin-bottom:.6rem}
+  .day h3{margin:0 0 .15rem;font-size:1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .day h3 .n{background:var(--sea);color:#fff;font-size:.7rem;font-weight:800;padding:.15rem .5rem;border-radius:999px;letter-spacing:.04em}
+  .day .theme{font-size:.78rem;color:var(--coral);font-weight:700;margin-bottom:.6rem}
   ul.time{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
-  ul.time li{display:grid;grid-template-columns:3.5rem 1fr;gap:.6rem;font-size:.86rem}
-  ul.time .t{
-    font-variant-numeric:tabular-nums;font-weight:800;color:var(--sea);font-size:.78rem;padding-top:.1rem;
-  }
-  ul.time .what b{display:block;font-size:.88rem}
-  ul.time .what span{color:var(--ink-soft);font-size:.8rem}
-  .draft{
-    margin-top:.7rem;border:1px dashed #d8c6a8;border-radius:10px;
-    padding:.5rem .6rem;font-size:.78rem;color:#9a8b73;background:#fffdf8;
-  }
-  .sr-only{
-    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
-    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
-  }
+  ul.time li{display:grid;grid-template-columns:3.4rem 1fr;gap:.55rem;font-size:.85rem}
+  ul.time .t{font-variant-numeric:tabular-nums;font-weight:800;color:var(--sea);font-size:.74rem;padding-top:.1rem}
+  ul.time .what b{display:block;font-size:.87rem}
+  ul.time .what span{color:var(--ink-soft);font-size:.78rem}
+  .draft{margin-top:.75rem;border:1px dashed #d8c6a8;border-radius:10px;padding:.5rem .6rem;font-size:.75rem;color:var(--ink-faint);background:#fffdf8}
   .itinerary-note{margin-top:1rem}
 
-  /* ---------- 체크리스트 ---------- */
-  .check-head{
-    display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;justify-content:space-between;
-    margin-bottom:.4rem;
-  }
+  /* ---------------- 체크리스트 ---------------- */
+  .check-head{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;justify-content:space-between;margin-bottom:.4rem}
   .progress-wrap{flex:1 1 240px;min-width:200px}
-  .progress{
-    height:10px;border-radius:999px;background:#eadfcd;overflow:hidden;
-  }
-  .progress span{
-    display:block;height:100%;width:0%;border-radius:999px;
-    background:linear-gradient(90deg,var(--sea-2),var(--sea));
-    transition:width .3s ease;
-  }
+  .progress{height:10px;border-radius:999px;background:#eadfcd;overflow:hidden}
+  .progress span{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--sea-2),var(--sea));transition:width .3s ease}
   .progress-label{font-size:.82rem;color:var(--ink-soft);margin-top:.35rem;font-weight:700}
-  .btn{
-    appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink-soft);
-    padding:.5rem .8rem;border-radius:10px;font-size:.82rem;font-weight:700;cursor:pointer;
-    font-family:inherit;
-  }
-  .btn:hover{border-color:var(--sea-2);color:var(--sea)}
-  .btn:active{transform:translateY(1px)}
   .groups{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));margin-top:1.1rem}
   .group{padding:1rem 1.05rem 1.1rem}
-  .group h3{margin:0 0 .6rem;font-size:.98rem;display:flex;align-items:center;gap:.45rem}
-  .group h3 .count{margin-left:auto;font-size:.74rem;color:#a1917d;font-weight:700}
-  label.item{
-    display:flex;gap:.6rem;align-items:flex-start;padding:.4rem .35rem;border-radius:10px;
-    font-size:.88rem;cursor:pointer;line-height:1.5;
-  }
+  .group h3{margin:0 0 .6rem;font-size:.96rem;display:flex;align-items:center;gap:.45rem}
+  .group h3 .count{margin-left:auto;font-size:.72rem;color:var(--ink-faint);font-weight:700}
+  label.item{display:flex;gap:.6rem;align-items:flex-start;padding:.4rem .35rem;border-radius:10px;font-size:.87rem;cursor:pointer;line-height:1.5}
   label.item:hover{background:#fffaf1}
-  label.item input{
-    margin:.2rem 0 0;width:1.15rem;height:1.15rem;accent-color:var(--sea);flex:0 0 auto;cursor:pointer;
-  }
-  label.item small{display:block;font-size:.76rem;color:#9a8b73}
-  label.item input:checked + .txt{color:#a1917d;text-decoration:line-through}
+  label.item input{margin:.2rem 0 0;width:1.15rem;height:1.15rem;accent-color:var(--sea);flex:0 0 auto;cursor:pointer}
+  label.item small{display:block;font-size:.74rem;color:var(--ink-faint)}
+  label.item input:checked + .txt{color:var(--ink-faint);text-decoration:line-through}
   label.item input:checked + .txt small{text-decoration:none;color:#b8ab96}
-  .save-note{font-size:.76rem;color:#a1917d;margin:.7rem 0 0}
+  .save-note{font-size:.74rem;color:var(--ink-faint);margin:.7rem 0 0}
 
-  /* ---------- 의견 ---------- */
+  /* ---------------- 의견 ---------------- */
   .vote{padding:1.2rem 1.15rem 1.3rem}
-  .vote h3{margin:0 0 .3rem;font-size:1.05rem}
-  .vote > p{margin:0 0 .9rem;color:var(--ink-soft);font-size:.88rem}
+  .vote h3{margin:0 0 .3rem;font-size:1.05rem;font-family:var(--serif)}
+  .vote > p{margin:0 0 .9rem;color:var(--ink-soft);font-size:.87rem}
   .pick{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-  .pick label{
-    display:flex;align-items:center;gap:.55rem;border:1px solid var(--line);border-radius:12px;
-    padding:.65rem .75rem;font-size:.88rem;cursor:pointer;background:#fffdf9;
-  }
+  .pick label{display:flex;align-items:center;gap:.55rem;border:1px solid var(--line);border-radius:12px;padding:.65rem .75rem;font-size:.87rem;cursor:pointer;background:#fffdf9}
   .pick label:has(input:checked){border-color:var(--sea);background:#eef8f6;box-shadow:0 0 0 2px rgba(21,154,144,.15)}
   .pick input{accent-color:var(--sea);width:1.05rem;height:1.05rem;margin:0;cursor:pointer}
   .vote-result{margin-top:.8rem;font-size:.85rem;color:var(--sea);font-weight:700;min-height:1.3em}
-  .vote-help{font-size:.78rem;color:#a1917d;margin-top:.5rem}
-  .ask{
-    margin-top:1rem;padding:.95rem 1rem;border-radius:14px;
-    background:linear-gradient(135deg,#eef8f6,#f7fbf3);border:1px solid #cfe7e1;font-size:.88rem;color:#22605a;
-  }
+  .vote-help{font-size:.76rem;color:var(--ink-faint);margin-top:.5rem}
+  .ask{margin-top:1rem;padding:.95rem 1rem;border-radius:14px;background:linear-gradient(135deg,#eef8f6,#f7fbf3);border:1px solid #cfe7e1;font-size:.87rem;color:#22605a}
   .ask b{color:var(--sea)}
 
-  /* ---------- 푸터 ---------- */
-  footer{
-    padding:2rem 1.1rem 2.6rem;text-align:center;color:#9a8b73;font-size:.78rem;
-    border-top:1px solid var(--line);background:#fbf5ea;
-  }
+  /* ---------------- 푸터 ---------------- */
+  footer{padding:2rem 1.1rem 2.6rem;text-align:center;color:var(--ink-faint);font-size:.76rem;border-top:1px solid var(--line);background:#fbf5ea}
   footer p{margin:.3rem 0}
 
+  @media (max-width:860px){
+    .map-layout{grid-template-columns:1fr}
+    .spot-list{max-height:none;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+    .fx-grid{grid-template-columns:1fr}
+  }
   @media (max-width:520px){
     section{padding:2.4rem .9rem}
-    .hero{padding:2.4rem .9rem 3rem}
-    .row{grid-template-columns:4.8rem 1fr}
+    .hero{padding:2.6rem .9rem 3.2rem}
+    .row{grid-template-columns:4.7rem 1fr}
+    .fx-field input{font-size:1.25rem}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .progress span{transition:none}
+    .hbtn:hover{transform:none}
+  }
+  @media print{
+    .tabs,.hero__actions,.map-card,.fx-refresh{display:none}
+    body{background:#fff}
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">본문으로 바로가기</a>
 
-<nav class="nav" aria-label="페이지 목차">
-  <div class="nav-inner">
-    <span class="nav-brand">🌴 2027 베트남</span>
-    <a href="#overview">여행 개요</a>
-    <a href="#cities">도시 비교</a>
-    <a href="#itinerary">일정 초안</a>
-    <a href="#checklist">준비물</a>
-    <a href="#vote">의견 모으기</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="hero-sun" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <span class="eyebrow">✈️ 2027 가족여행 준비 페이지</span>
-    <h1>2027 베트남 <span class="wave">가족여행</span></h1>
-    <p class="lead">어디로 갈지, 언제 갈지 아직 정하지 않았어요. 이 페이지에 후보 도시와 준비물을 모아 두었으니, 가족들이 각자 폰으로 열어 보고 의견을 모아 주세요. 정해지는 대로 이 페이지를 채워 나가면 됩니다.</p>
-    <div class="chips">
-      <span class="chip"><span class="dot"></span> 시기 <b>조율 중</b></span>
-      <span class="chip"><span class="dot"></span> 도시 <b>후보 4곳</b></span>
-      <span class="chip"><span class="dot"></span> 인원 <b>조율 중</b></span>
-      <span class="chip"><span class="dot"></span> 출발 <b>부산(김해)</b></span>
+<!-- ================= 히어로 ================= -->
+<header class="hero" id="top">
+  <div class="hero__sun" aria-hidden="true"></div>
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <p class="eyebrow">Vietnam · 2027 Family Trip</p>
+    <h1>2027 베트남 <em>가족여행</em></h1>
+    <p class="hero__sub">부산(김해)에서 4시간 30분~5시간 20분. 바다와 골목, 야시장까지 — 가족이 같이 보는 준비 페이지입니다.</p>
+    <div class="hero__chips">
+      <span class="hchip" id="ddayChip">🗓 <b id="ddayText">시기 조율 중</b></span>
+      <span class="hchip">🛫 <b>부산(김해) 출발</b></span>
+      <span class="hchip">👨‍👩‍👧‍👦 <b>가족여행</b></span>
+      <span class="hchip hchip--accent">후보 도시 4곳</span>
+    </div>
+    <div class="hero__actions">
+      <a class="hbtn" href="#map">🗺️ 동선 지도 보기</a>
+      <a class="hbtn hbtn--ghost" href="#money">💱 환율 계산기</a>
     </div>
   </div>
-  <svg class="hero-waves" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#fdf8f0" d="M0,32 C240,68 480,0 720,20 C960,40 1200,64 1440,28 L1440,60 L0,60 Z"></path>
+  <p class="hero__note">도시·시기는 아직 미정입니다. 정해지는 대로 이 페이지가 실제 계획으로 바뀝니다.</p>
+  <svg class="hero__wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#fdf8f0" d="M0,26 C220,48 430,2 720,16 C1010,30 1220,50 1440,20 L1440,46 L0,46 Z"></path>
   </svg>
 </header>
 
-<main>
+<!-- ================= 메뉴 ================= -->
+<nav class="tabs" aria-label="페이지 목차">
+  <div class="tabs__inner">
+    <span class="brand">🌴 2027 베트남</span>
+    <a class="tablink" href="#map"><span class="ico">🗺</span>지도</a>
+    <a class="tablink" href="#money"><span class="ico">💱</span>환율</a>
+    <a class="tablink" href="#booking"><span class="ico">✈️</span>예약</a>
+    <a class="tablink" href="#cities"><span class="ico">📍</span>도시 비교</a>
+    <a class="tablink" href="#itinerary"><span class="ico">🗓</span>일정 초안</a>
+    <a class="tablink" href="#checklist"><span class="ico">🧳</span>준비물</a>
+    <a class="tablink" href="#vote"><span class="ico">💬</span>의견</a>
+  </div>
+</nav>
 
-<!-- ============ 여행 개요 ============ -->
-<section id="overview">
+<main id="main">
+
+<!-- ================= 지도 ================= -->
+<section id="map">
+  <div class="wrap--wide">
+    <div class="sec-head">
+      <span class="kicker">Map</span>
+      <h2>한눈에 보는 동선 지도</h2>
+      <p>아직 도시가 정해지지 않아 네 후보를 모두 담았습니다. 아래 탭으로 도시를 바꾸고, 핀을 누르면 장소 설명·추천 시간·Google 지도 길찾기가 뜹니다.</p>
+    </div>
+
+    <div class="city-tabs" id="cityTabs" role="tablist" aria-label="도시 선택"></div>
+
+    <div class="map-layout">
+      <div class="map-card">
+        <div id="tripMap" role="application" aria-label="베트남 후보 도시 여행 지도"></div>
+        <p class="map-note">지도 타일 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · 핀 위치는 OpenStreetMap 좌표 기준입니다.</p>
+      </div>
+
+      <div class="map-side">
+        <div class="card map-blurb" id="mapBlurb"></div>
+        <div class="card">
+          <ul class="spot-list" id="spotList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend" id="mapLegend" aria-label="카테고리 색상 안내"></div>
+    <p class="map-tip">💡 <b>핀 색은 종류</b>를 뜻합니다. 도시가 정해지고 숙소·식당이 예약되면, 이 지도 핀을 실제 예약한 곳으로 바꿔 드릴게요.</p>
+  </div>
+</section>
+
+<!-- ================= 환율 ================= -->
+<section id="money" class="alt">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker">Overview</span>
-      <h2>여행 개요</h2>
-      <p>2027년, 가족끼리 베트남으로. 아래 네 가지만 정해지면 나머지는 저절로 따라옵니다.</p>
+      <span class="kicker">Money</span>
+      <h2>베트남 동 ↔ 원화 계산기</h2>
+      <p>동 금액을 넣으면 원화로, 원화를 넣으면 동으로 바로 바뀝니다. 아래 물가표도 같은 환율로 계산됩니다.</p>
     </div>
 
-    <div class="overview-grid">
-      <div class="ov">
-        <div class="ico">🗓️</div>
-        <h3>시기</h3>
-        <div class="val">2027년 · 조율 중</div>
-        <p>아이들 방학(여름)·연휴·짧은 3박 4일 중에서 정하면 좋아요. 도시마다 비 오는 철이 달라서, 도시를 먼저 정하면 시기가 자연스럽게 좁혀집니다.</p>
-      </div>
-      <div class="ov">
-        <div class="ico">📍</div>
-        <h3>도시</h3>
-        <div class="val">미정 · 후보 4곳</div>
-        <p>다낭·호이안 / 나트랑 / 푸꾸옥 / 하노이·하롱베이. 아래 비교표를 보고 한 곳(또는 두 곳)으로 좁혀 주세요.</p>
-      </div>
-      <div class="ov">
-        <div class="ico">👨‍👩‍👧‍👦</div>
-        <h3>인원</h3>
-        <div class="val">조율 중</div>
-        <p>어른·아이·어르신이 각각 몇 분인지에 따라 숙소(패밀리룸·풀빌라)와 이동 수단이 달라집니다.</p>
-      </div>
-      <div class="ov">
-        <div class="ico">🛫</div>
-        <h3>가는 길</h3>
-        <div class="val">부산(김해) 직항</div>
-        <p>김해공항에서 다낭·나트랑·하노이·푸꾸옥 모두 직항이 있어요. 비행시간은 4시간 30분~5시간 20분 정도입니다.</p>
-      </div>
-    </div>
+    <div class="fx-grid">
+      <div class="card fx-card">
+        <div class="fx-row">
+          <label for="vndInput">베트남 동 (VND)</label>
+          <div class="fx-field">
+            <input id="vndInput" type="text" inputmode="numeric" autocomplete="off" placeholder="100,000" aria-describedby="fxRateLine">
+            <span class="unit">동</span>
+          </div>
+        </div>
 
-    <div class="note">
-      <b>출입국 요약 (2026년 확인 기준)</b><br>
-      대한민국 국적자는 여권 유효기간이 <b>6개월 이상</b> 남아 있으면 베트남에 <b>무비자로 45일</b>까지 체류할 수 있습니다(2028년 3월 14일까지 유효한 조치). 45일을 넘길 계획이면 전자비자(e-visa, 최대 90일)를 미리 받아야 합니다. 규정은 바뀔 수 있으니 항공권 예매 전에 외교부 해외안전여행과 주베트남 대사관 공지를 한 번 더 확인하세요.
+        <div class="fx-swap" aria-hidden="true"><span>⇅</span></div>
+
+        <div class="fx-row">
+          <label for="krwInput">원화 (KRW)</label>
+          <div class="fx-field">
+            <input id="krwInput" type="text" inputmode="numeric" autocomplete="off" placeholder="5,000" aria-describedby="fxRateLine">
+            <span class="unit">원</span>
+          </div>
+        </div>
+
+        <div class="quick" role="group" aria-label="빠른 금액">
+          <button class="qbtn" type="button" data-vnd="100000">10만 동</button>
+          <button class="qbtn" type="button" data-vnd="500000">50만 동</button>
+          <button class="qbtn" type="button" data-vnd="1000000">100만 동</button>
+          <button class="qbtn" type="button" data-vnd="20000">2만 동</button>
+        </div>
+
+        <p class="fx-rate" id="fxRateLine">환율을 불러오는 중…</p>
+        <p class="fx-source">
+          <span><span class="dotlive offline" id="fxDot"></span> <span id="fxSource">기본 환율로 계산 중</span></span>
+          <button class="fx-refresh" type="button" id="fxRefresh">환율 새로고침</button>
+        </p>
+
+        <p class="fx-tip">
+          <b>암산 팁</b> — 동에서 <code>0 하나 떼고</code> <code>2로 나누면</code> 원화!<br>
+          예) 100,000동 → 10,000 → ÷2 = <b>약 5,000원</b> · 50,000동 → 5,000 → ÷2 = <b>약 2,500원</b>
+        </p>
+      </div>
+
+      <div class="card fx-table">
+        <h3>현지 물가 감각</h3>
+        <p class="lead">2026년 기준 대략적인 값 · 환율에 맞춰 자동 계산</p>
+        <ul class="price-list" id="priceList">
+          <li><span class="what">쌀국수 한 그릇 <span class="vnd">50,000동</span></span><span class="krw" data-vnd="50000">—</span></li>
+          <li><span class="what">카페 스어(연유 커피) <span class="vnd">35,000동</span></span><span class="krw" data-vnd="35000">—</span></li>
+          <li><span class="what">생맥주 한 잔 <span class="vnd">25,000동</span></span><span class="krw" data-vnd="25000">—</span></li>
+          <li><span class="what">야시장 간식 하나 <span class="vnd">30,000동</span></span><span class="krw" data-vnd="30000">—</span></li>
+          <li><span class="what">그랩 20분 <span class="vnd">120,000동</span></span><span class="krw" data-vnd="120000">—</span></li>
+          <li><span class="what">마사지 60분 <span class="vnd">350,000동</span></span><span class="krw" data-vnd="350000">—</span></li>
+          <li><span class="what">편의점 생수 1병 <span class="vnd">10,000동</span></span><span class="krw" data-vnd="10000">—</span></li>
+        </ul>
+        <p class="fx-disclaimer">환율은 참고용입니다. 실제 환전·카드 결제 금액은 수수료와 적용 시점에 따라 다를 수 있어요.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 도시 비교 ============ -->
-<section id="cities">
+<!-- ================= 예약 현황 ================= -->
+<section id="booking">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Booking</span>
+      <h2>항공 &amp; 숙소 · 예약 알림</h2>
+      <p>아직 예약 전이라 현황과 순서만 정리해 두었습니다. 도시와 시기가 정해지면 실제 예약 정보로 채웁니다.</p>
+    </div>
+
+    <div class="status-grid">
+      <div class="card stat">
+        <span class="badge">준비 중</span>
+        <div class="ico">✈️</div>
+        <h3>항공권</h3>
+        <div class="val">미정 · 김해 직항 후보</div>
+        <p>다낭·나트랑·하노이·푸꾸옥 모두 직항이 있습니다. 도시가 정해지면 최저가부터 비교합니다.</p>
+      </div>
+      <div class="card stat">
+        <span class="badge">준비 중</span>
+        <div class="ico">🏨</div>
+        <h3>숙소</h3>
+        <div class="val">미정 · 해변 패밀리룸</div>
+        <p>수영장·조식·무료 취소 조건을 먼저 보고, 가족 인원에 맞는 방을 고릅니다.</p>
+      </div>
+      <div class="card stat">
+        <span class="badge">확인 필요</span>
+        <div class="ico">🛂</div>
+        <h3>여권</h3>
+        <div class="val">가족 전원 점검</div>
+        <p>베트남 입국은 여권 유효기간이 <b>6개월 이상</b> 남아 있어야 합니다. 부족하면 미리 재발급하세요.</p>
+      </div>
+      <div class="card stat">
+        <span class="badge ok">해당 없음(예상)</span>
+        <div class="ico">📄</div>
+        <h3>비자</h3>
+        <div class="val">45일 이내 무비자</div>
+        <p>3박 4일이면 비자 없이 갑니다. 45일을 넘기면 e-visa(최대 90일)를 미리 받아야 해요.</p>
+      </div>
+    </div>
+
+    <div class="card" style="padding:1.15rem 1.1rem 1.25rem">
+      <h3 style="margin:0 0 .2rem;font-size:1rem;font-family:var(--serif)">출국 전 챙길 일정</h3>
+      <p style="margin:0 0 1.1rem;font-size:.8rem;color:var(--ink-faint)">출발일 기준으로 거꾸로 정리했습니다. 항공권은 보통 출발 6~12개월 전에 열립니다(항공사별 차이).</p>
+      <ol class="timeline">
+        <li class="tl tl--now">
+          <span class="tl__d">지금 ~ D-8개월</span>
+          <h3>가족 의견 모으기 <span class="pill">진행 중</span></h3>
+          <p>도시·시기·인원을 정합니다. 아래 ‘후보 도시 비교’와 ‘가족 의견’을 같이 보세요.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">D-8 ~ D-6개월</span>
+          <h3>항공권 오픈 모니터링 <span class="pill">대기</span></h3>
+          <p>김해 직항은 편수가 적어 성수기 좌석이 빨리 닳습니다. 가격 알림을 걸어 두면 좋아요.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">D-6 ~ D-5개월</span>
+          <h3>항공 + 숙소 예약 <span class="pill">대기</span></h3>
+          <p>가족 좌석 붙이기, 수하물 규정, 숙소 무료 취소 기한을 함께 확인합니다.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">D-4개월</span>
+          <h3>여권 점검 <span class="pill">대기</span></h3>
+          <p>유효기간 6개월 미만이면 재발급(2~4주). 아이·어르신 여권도 같이 확인하세요.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">D-3개월</span>
+          <h3>e-visa · 여행자 보험 <span class="pill">대기</span></h3>
+          <p>45일 초과 시 e-visa 신청(보통 3~5일 소요). 가족 전원 해외 의료비 포함 보험에 가입합니다.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">D-2개월</span>
+          <h3>픽업 차량 · 액티비티 <span class="pill">대기</span></h3>
+          <p>공항 픽업(인원·캐리어 수 알려 주기), 아이 체험·크루즈는 미리 예약하면 편합니다.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">D-1개월</span>
+          <h3>돈 · 통신 준비 <span class="pill">대기</span></h3>
+          <p>트래블카드 해외 사용 등록, 유심·eSIM, 소액 동 환전. 환율은 위 계산기로 확인하세요.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">D-2주</span>
+          <h3>온라인 체크인 <span class="pill">대기</span></h3>
+          <p>출발 24시간 전부터 체크인. 항공·숙소·픽업·보험 확인서를 오프라인으로 저장해 둡니다.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">D-3일</span>
+          <h3>짐 최종 확인 <span class="pill">대기</span></h3>
+          <p>액체류·보조배터리 기내/위탁 규정, 상비약, 아이 간식을 마지막으로 챙깁니다.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="note">
+      <b>참고</b> — 무비자 45일 조치는 2028년 3월 14일까지 유효한 것으로 안내되고 있습니다(2026년 확인 기준). 규정은 바뀔 수 있으니 항공권 예매 전에 외교부 해외안전여행과 주베트남 대사관 공지를 한 번 더 확인하세요.
+    </div>
+  </div>
+</section>
+
+<!-- ================= 도시 비교 ================= -->
+<section id="cities" class="alt">
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Destinations</span>
       <h2>후보 도시 비교</h2>
-      <p>비행시간은 부산(김해) 출발 직항 기준, 대략적인 값입니다. 항공편과 계절에 따라 달라질 수 있어요.</p>
+      <p>비행시간은 부산(김해) 출발 직항 기준, 대략적인 값입니다. 카드의 ‘지도에서 보기’를 누르면 위 지도가 그 도시로 바뀝니다.</p>
     </div>
 
     <div class="city-grid">
@@ -368,6 +718,7 @@
           <dl class="row"><dt>추천 시기</dt><dd><span class="best">2~5월</span> 맑고 건조. 9~11월은 우기·태풍철</dd></dl>
           <dl class="row"><dt>가족 장점</dt><dd>미케비치 해변 + 호이안 옛거리까지 차로 40분. 리조트 수영장·키즈클럽이 많고, 바구니배·오행산·야시장처럼 아이와 걷기 좋은 코스가 몰려 있어요.</dd></dl>
           <dl class="row"><dt>숙소 스타일</dt><dd>해변가 패밀리 리조트, 3~4인실 또는 풀빌라 / 호이안 쪽은 강변 부티크 호텔 1박</dd></dl>
+          <button class="city-map-link" type="button" data-goto="danang">🗺️ 지도에서 보기 →</button>
         </div>
       </article>
 
@@ -382,6 +733,7 @@
           <dl class="row"><dt>추천 시기</dt><dd><span class="best">1~8월</span> 건기. 9~12월은 비가 잦음</dd></dl>
           <dl class="row"><dt>가족 장점</dt><dd>긴 해변이 시내 바로 앞. 섬 케이블카·워터파크·온천·머드 스파가 한곳에 있어 아이들이 지루할 틈이 없어요. 물가가 부담 없고 한국어 안내도 많은 편.</dd></dl>
           <dl class="row"><dt>숙소 스타일</dt><dd>해변 앞 대형 호텔(패밀리룸) 또는 섬 리조트 올인클루시브</dd></dl>
+          <button class="city-map-link" type="button" data-goto="nhatrang">🗺️ 지도에서 보기 →</button>
         </div>
       </article>
 
@@ -396,6 +748,7 @@
           <dl class="row"><dt>추천 시기</dt><dd><span class="best">11~3월</span> 건기. 5~10월은 우기</dd></dl>
           <dl class="row"><dt>가족 장점</dt><dd>섬 전체가 리조트 섬. 사파리·테마파크·케이블카가 붙어 있어 "숙소에서 다 해결"하는 여행에 좋아요. 다만 시내 관광·문화 쪽은 다른 도시보다 적습니다.</dd></dl>
           <dl class="row"><dt>숙소 스타일</dt><dd>롱비치 대형 리조트, 올인클루시브(식사 포함) 패밀리룸</dd></dl>
+          <button class="city-map-link" type="button" data-goto="phuquoc">🗺️ 지도에서 보기 →</button>
         </div>
       </article>
 
@@ -410,6 +763,7 @@
           <dl class="row"><dt>추천 시기</dt><dd><span class="best">10~4월</span> 선선하고 건조. 6~8월은 덥고 비가 많고 태풍 변수</dd></dl>
           <dl class="row"><dt>가족 장점</dt><dd>옛거리·호안끼엠 호수 구경과 하롱베이 크루즈 1박을 함께. 사진이 잘 나오고 볼거리가 다양하지만, 도시 이동이 많고 차로 오래 앉아 있어야 하는 구간이 있어요.</dd></dl>
           <dl class="row"><dt>숙소 스타일</dt><dd>호안끼엠 근처 패밀리 호텔 + 하롱베이 1박 크루즈(가족용 선실)</dd></dl>
+          <button class="city-map-link" type="button" data-goto="hanoi">🗺️ 지도에서 보기 →</button>
         </div>
       </article>
     </div>
@@ -462,7 +816,7 @@
   </div>
 </section>
 
-<!-- ============ 일정 초안 ============ -->
+<!-- ================= 일정 초안 ================= -->
 <section id="itinerary">
   <div class="wrap">
     <div class="sec-head">
@@ -532,8 +886,8 @@
   </div>
 </section>
 
-<!-- ============ 체크리스트 ============ -->
-<section id="checklist">
+<!-- ================= 체크리스트 ================= -->
+<section id="checklist" class="alt">
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Checklist</span>
@@ -621,7 +975,7 @@
   </div>
 </section>
 
-<!-- ============ 의견 모으기 ============ -->
+<!-- ================= 의견 ================= -->
 <section id="vote">
   <div class="wrap">
     <div class="sec-head">
@@ -645,7 +999,7 @@
 
       <div class="ask">
         <b>정해지면 알려 주세요 🙌</b><br>
-        도시·시기·인원 중 하나라도 정해지면 가족 단톡이나 여행 준비 담당자에게 알려 주세요. 그때마다 이 페이지의 일정표와 비교표를 실제 계획으로 바꿔 두겠습니다.
+        도시·시기·인원 중 하나라도 정해지면 알려 주세요. 그때마다 이 페이지의 지도 핀·일정표·비교표를 실제 계획으로 바꿔 두겠습니다.
       </div>
     </div>
   </div>
@@ -655,111 +1009,552 @@
 
 <footer>
   <p>🌴 2027 베트남 가족여행 준비 페이지</p>
-  <p>비행시간·요금·입국 규정은 시점에 따라 달라질 수 있습니다. 예약 전에 항공사와 공식 안내를 다시 확인해 주세요.</p>
-  <p>개인정보(이름·연락처)는 이 페이지에 담지 않았습니다.</p>
+  <p>지도 타일 © OpenStreetMap contributors · 환율은 참고용입니다. 비행시간·요금·입국 규정은 시점에 따라 달라질 수 있으니 예약 전에 항공사와 공식 안내를 다시 확인해 주세요.</p>
+  <p>개인정보(이름·연락처·생일)는 이 페이지에 담지 않았습니다.</p>
   <p>마지막 정리: 2026년 11월 27일</p>
 </footer>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function () {
   'use strict';
 
-  var STORE_KEY = 'vn2027.checklist.v1';
-  var VOTE_KEY = 'vn2027.vote.v1';
+  /* ============================================================
+     여행 설정 — 날짜가 정해지면 TRIP_START에 '2027-07-20'처럼 넣으면
+     히어로의 배지가 자동으로 D-Day로 바뀝니다.
+     ============================================================ */
+  var TRIP_START = null;
 
-  function safeGet(key) {
-    try { return localStorage.getItem(key); } catch (e) { return null; }
-  }
-  function safeSet(key, val) {
-    try { localStorage.setItem(key, val); } catch (e) { /* 저장 불가 환경 */ }
-  }
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-  /* ---------- 체크리스트 ---------- */
-  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-ck]'));
-  var bar = document.getElementById('bar');
-  var label = document.getElementById('progressLabel');
-  var progressEl = document.querySelector('.progress');
-  var state = {};
-
-  try {
-    state = JSON.parse(safeGet(STORE_KEY) || '{}') || {};
-  } catch (e) { state = {}; }
-
-  boxes.forEach(function (box) {
-    if (state[box.getAttribute('data-ck')]) box.checked = true;
-  });
-
-  function updateCounts() {
-    var groups = {};
-    var done = 0;
-
-    boxes.forEach(function (box) {
-      var g = box.closest('[data-group]');
-      var name = g ? g.getAttribute('data-group') : 'etc';
-      if (!groups[name]) groups[name] = { total: 0, done: 0 };
-      groups[name].total += 1;
-      if (box.checked) {
-        groups[name].done += 1;
-        done += 1;
-      }
-    });
-
-    Object.keys(groups).forEach(function (name) {
-      var el = document.querySelector('.count[data-count-for="' + name + '"]');
-      if (el) el.textContent = groups[name].done + '/' + groups[name].total;
-    });
-
-    var total = boxes.length;
-    var pct = total ? Math.round((done / total) * 100) : 0;
-    if (bar) bar.style.width = pct + '%';
-    if (label) label.textContent = done + ' / ' + total + ' 완료' + (done === total && total ? ' 🎉 다 챙겼어요!' : '');
-    if (progressEl) progressEl.setAttribute('aria-valuenow', String(pct));
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  boxes.forEach(function (box) {
-    box.addEventListener('change', function () {
-      state[box.getAttribute('data-ck')] = box.checked;
-      safeSet(STORE_KEY, JSON.stringify(state));
-      updateCounts();
-    });
-  });
+  /* ============================================================
+     1. D-Day 배지
+     ============================================================ */
+  (function paintDday() {
+    var text = $('#ddayText');
+    if (!text) return;
+    if (!TRIP_START) { text.textContent = '시기 조율 중'; return; }
+    var start = new Date(TRIP_START + 'T00:00:00+09:00');
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var target = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    var days = Math.round((target - today) / 86400000);
+    text.textContent = days > 0 ? 'D-' + days : (days === 0 ? 'D-DAY' : 'D+' + Math.abs(days));
+  }());
 
-  var resetBtn = document.getElementById('resetBtn');
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function () {
-      boxes.forEach(function (box) { box.checked = false; });
-      state = {};
-      safeSet(STORE_KEY, '{}');
-      updateCounts();
+  /* ============================================================
+     2. 지도 데이터 (좌표는 OpenStreetMap 기준)
+     ============================================================ */
+  var CATS = {
+    airport: { label: '공항',    color: '#2f74c0' },
+    stay:    { label: '숙소 구역', color: '#7c5cc4' },
+    sight:   { label: '명소',    color: '#0f8f83' },
+    food:    { label: '맛집·시장', color: '#e5714a' }
+  };
+  var CAT_ICON = { airport: '✈️', stay: '🏨', sight: '📸', food: '🍜' };
+
+  function gmapDir(lat, lng) {
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng +
+      '&travelmode=driving&dir_action=navigate';
+  }
+
+  var CITIES = [
+    {
+      id: 'danang', tab: '다낭·호이안', flag: '🏖️',
+      title: '다낭 · 호이안',
+      blurb: '미케비치 해변에 리조트를 잡고, 하루는 호이안 옛거리로. 공항에서 해변까지 차로 10~15분이라 첫날·마지막 날이 편합니다.',
+      spots: [
+        { n: '다낭 국제공항', c: 'airport', lat: 16.0426, lng: 108.1972,
+          d: '김해에서 직항으로 도착하는 공항. 시내·미케비치까지 차로 10~15분입니다.',
+          w: '도착 후 30분 내 이동' },
+        { n: '미케비치 호텔 지구', c: 'stay', lat: 16.0397, lng: 108.2513,
+          d: '보 응우옌 지압 거리 연선에 패밀리 리조트가 몰려 있어요. 수영장·키즈클럽이 있는 곳을 고르면 편합니다.',
+          w: '체크인 15:00 · 체크아웃 12:00' },
+        { n: '용다리 (한강)', c: 'sight', lat: 16.0612, lng: 108.2279,
+          d: '주말 밤에 불과 물을 뿜는 쇼를 합니다. 강변 산책과 야경이 좋아요.',
+          w: '토·일 저녁 21:00 전후' },
+        { n: '오행산', c: 'sight', lat: 16.0040, lng: 108.2628,
+          d: '동굴 사원과 전망대. 계단이 많으니 어르신은 엘리베이터를 이용하세요.',
+          w: '오전 7~9시 (더위 피하기)' },
+        { n: '호이안 옛거리', c: 'sight', lat: 15.8780, lng: 108.3240,
+          d: '등불이 켜지는 저녁이 가장 예쁩니다. 다낭에서 차로 40분.',
+          w: '17:00~20:00' },
+        { n: '호이안 야시장', c: 'food', lat: 15.8758, lng: 108.3259,
+          d: '안호이 섬 야시장. 등불 배 띄우기와 길거리 간식이 있어요.',
+          w: '18:00~21:00' },
+        { n: '한시장', c: 'food', lat: 16.0684, lng: 108.2243,
+          d: '커피·기념품·건과일 쇼핑. 흥정은 필수입니다.',
+          w: '오전 8~10시 (덜 붐빔)' },
+        { n: '바나힐 · 골든브리지', c: 'sight', lat: 15.9959, lng: 107.9891,
+          d: '케이블카를 타고 올라가는 산 위 테마파크. 골든브리지가 대표 사진 명소입니다.',
+          w: '오전 일찍 (케이블카 대기 적음)' }
+      ]
+    },
+    {
+      id: 'nhatrang', tab: '나트랑', flag: '🌊',
+      title: '나트랑',
+      blurb: '해변 바로 앞에 호텔이 늘어서 있고, 섬 케이블카·워터파크·머드온천이 한곳에 모여 있어 아이와 어르신 모두 지루할 틈이 없습니다.',
+      spots: [
+        { n: '깜란 국제공항', c: 'airport', lat: 11.9983, lng: 109.2174,
+          d: '시내까지 차로 40~50분. 픽업 차량을 미리 예약해 두는 게 편합니다.',
+          w: '도착 후 1시간 내 이동' },
+        { n: '나트랑 해변 호텔 지구', c: 'stay', lat: 12.2334, lng: 109.1972,
+          d: '쩐푸 거리 해변 앞 호텔 지구. 바다까지 걸어서 2분 거리입니다.',
+          w: '체크인 14:00 · 일몰 17:30 전후' },
+        { n: '포나가르 사원', c: 'sight', lat: 12.2654, lng: 109.1952,
+          d: '참파 왕국의 힌두 사원. 언덕 위에서 강과 시내가 내려다보입니다.',
+          w: '오전 7~9시 (햇빛 강함)' },
+        { n: '빈원더스 나트랑', c: 'sight', lat: 12.2174, lng: 109.2412,
+          d: '혼째 섬 전체가 테마파크·워터파크·아쿠아리움. 케이블카로 들어갑니다.',
+          w: '개장 9시, 하루 종일' },
+        { n: '아이리조트 머드온천', c: 'sight', lat: 12.2718, lng: 109.1748,
+          d: '머드온천과 온천풀. 아이도 즐기는 온천 워터파크입니다.',
+          w: '오후 15~17시' },
+        { n: '롱선 사원', c: 'sight', lat: 12.2513, lng: 109.1806,
+          d: '큰 흰 불상이 있는 사원. 시내에서 가까워 잠깐 들르기 좋습니다.',
+          w: '오전 8~10시' },
+        { n: '나트랑 야시장', c: 'food', lat: 12.2396, lng: 109.1958,
+          d: '해산물과 기념품이 모인 저녁 시장. 숯불 해산물이 인기입니다.',
+          w: '18:00~22:00' }
+      ]
+    },
+    {
+      id: 'phuquoc', tab: '푸꾸옥', flag: '🏝️',
+      title: '푸꾸옥',
+      blurb: '섬 전체가 리조트 섬. 서쪽 롱비치에 숙소를 잡으면 일몰을 매일 보고, 테마파크·사파리는 북쪽에 모여 있습니다.',
+      spots: [
+        { n: '푸꾸옥 국제공항', c: 'airport', lat: 10.1727, lng: 103.9922,
+          d: '섬 북쪽 공항. 롱비치까지 차로 15분 정도입니다.',
+          w: '도착 후 30분 내 이동' },
+        { n: '롱비치 리조트 지구', c: 'stay', lat: 10.1288, lng: 103.9805,
+          d: '바이쯔엉(롱비치) 해변 연선에 패밀리 리조트가 이어집니다. 일몰이 유명합니다.',
+          w: '체크인 15:00 · 일몰 18:00 전후' },
+        { n: '딘꺼우 야시장', c: 'food', lat: 10.2163, lng: 103.9606,
+          d: '저녁 해산물·야시장. 듀엉동 시내 중심이라 숙소에서 가깝습니다.',
+          w: '18:00~22:00' },
+        { n: '딘꺼우 사원', c: 'sight', lat: 10.2172, lng: 103.9564,
+          d: '바다 위 바위에 앉은 작은 사원. 일몰 포인트로도 좋습니다.',
+          w: '일몰 30분 전' },
+        { n: '빈원더스 푸꾸옥', c: 'sight', lat: 10.3384, lng: 103.8547,
+          d: '대형 테마파크·워터파크·수족관. 하루를 통째로 씁니다.',
+          w: '개장 9시~' },
+        { n: '빈펄 사파리', c: 'sight', lat: 10.3394, lng: 103.8950,
+          d: '반나절 사파리. 아이들이 가장 좋아하는 코스입니다.',
+          w: '오전 9~12시' },
+        { n: '혼똔 케이블카', c: 'sight', lat: 9.9920, lng: 104.0124,
+          d: '바다 위를 가로지르는 긴 케이블카. 반대편 혼똔 섬 워터파크와 연결됩니다. 안토이역에서 출발.',
+          w: '오전 9~10시 (덜 붐빔)' },
+        { n: '선셋 사나토', c: 'sight', lat: 10.1540, lng: 103.9794,
+          d: '일몰 포토스팟과 비치클럽. 아이와 모래놀이 하기 좋습니다.',
+          w: '일몰 1시간 전' }
+      ]
+    },
+    {
+      id: 'hanoi', tab: '하노이·하롱베이', flag: '⛵',
+      title: '하노이 · 하롱베이',
+      blurb: '호안끼엠 호수 주변에 숙소를 잡고 옛거리를 걷다가, 하루는 차로 2시간 30분 이동해 하롱베이 크루즈로 1박. 도시와 자연을 함께 보는 코스입니다.',
+      spots: [
+        { n: '노이바이 국제공항', c: 'airport', lat: 21.2189, lng: 105.8045,
+          d: '시내까지 차로 40~50분. 공항버스 86번도 있습니다.',
+          w: '도착 후 1시간 내 이동' },
+        { n: '호안끼엠 호수 호텔 지구', c: 'stay', lat: 21.0288, lng: 105.8525,
+          d: '호수 주변 호텔 지구. 옛거리까지 걸어서 10분 거리입니다.',
+          w: '체크인 14:00 · 호수 야경 20:00' },
+        { n: '하노이 옛거리', c: 'sight', lat: 21.0353, lng: 105.8500,
+          d: '36거리 골목과 길거리 음식, 맥주 거리. 저녁에 가장 활기찹니다.',
+          w: '18:00~21:00' },
+        { n: '성요셉 성당', c: 'sight', lat: 21.0286, lng: 105.8489,
+          d: '하노이 대성당. 앞 카페 골목에서 커피 한 잔 하기 좋습니다.',
+          w: '오전 8~10시' },
+        { n: '문묘', c: 'sight', lat: 21.0288, lng: 105.8360,
+          d: '베트남 최초의 대학. 정원이 넓어 아이와 산책하기 좋습니다.',
+          w: '오전 8~10시' },
+        { n: '호찌민 묘소', c: 'sight', lat: 21.0368, lng: 105.8347,
+          d: '묘소·주석궁·원필라탑. 오전에만 개방하니 시간을 맞춰 가세요(월·금 휴무).',
+          w: '오전 8~11시' },
+        { n: '기찻길 마을', c: 'sight', lat: 21.0309, lng: 105.8448,
+          d: '기차가 지나가는 카페 골목. 기차 시간 확인이 필수이고 출입이 제한될 때가 있습니다.',
+          w: '기차 통과 30분 전' },
+        { n: '동쑤언 시장', c: 'food', lat: 21.0383, lng: 105.8497,
+          d: '하노이 최대 재래시장. 기념품·건과일·커피를 여기서 많이 삽니다.',
+          w: '오전 8~10시' },
+        { n: '뚜안쩌우 선착장', c: 'sight', lat: 20.9226, lng: 106.9907,
+          d: '하롱베이 크루즈 출발지. 하노이에서 차로 2시간 30분 걸립니다.',
+          w: '크루즈 탑승 30분 전' },
+        { n: '하롱베이', c: 'sight', lat: 20.9084, lng: 107.0683,
+          d: '유네스코 세계유산. 1박 크루즈로 일몰과 일출을 배 위에서 봅니다.',
+          w: '1박 2일 크루즈' }
+      ]
+    }
+  ];
+
+  /* ============================================================
+     3. 지도 렌더
+     ============================================================ */
+  var map = null;
+  var markerLayer = null;
+  var markers = [];
+  var currentCity = CITIES[0].id;
+
+  function buildLegend() {
+    var el = $('#mapLegend');
+    if (!el) return;
+    el.innerHTML = Object.keys(CATS).map(function (k) {
+      return '<span><i style="background:' + CATS[k].color + '"></i>' + esc(CATS[k].label) + '</span>';
+    }).join('');
+  }
+
+  function buildTabs() {
+    var host = $('#cityTabs');
+    if (!host) return;
+    host.innerHTML = CITIES.map(function (c) {
+      return '<button class="ctab" type="button" role="tab" data-city="' + c.id + '"' +
+        ' aria-selected="' + (c.id === currentCity) + '" aria-controls="tripMap">' +
+        '<span class="flag" aria-hidden="true">' + c.flag + '</span>' + esc(c.tab) + '</button>';
+    }).join('');
+    host.addEventListener('click', function (e) {
+      var b = e.target.closest('.ctab');
+      if (!b) return;
+      selectCity(b.getAttribute('data-city'), true);
     });
   }
 
-  updateCounts();
+  function spotPopup(city, s) {
+    var color = CATS[s.c].color;
+    return '<div class="pop" style="--pin:' + color + '">' +
+      '<span class="pop__cat">' + CAT_ICON[s.c] + ' ' + esc(CATS[s.c].label) + '</span>' +
+      '<strong class="pop__title">' + esc(s.n) + '</strong>' +
+      '<p class="pop__desc">' + esc(s.d) + '</p>' +
+      '<p class="pop__when"><b>추천 시간</b> · ' + esc(s.w) + '</p>' +
+      '<a class="pop__link" href="' + gmapDir(s.lat, s.lng) + '" target="_blank" rel="noopener">Google 지도 길찾기 ↗</a>' +
+      '</div>';
+  }
 
-  /* ---------- 도시 선택 ---------- */
-  var radios = Array.prototype.slice.call(document.querySelectorAll('input[name="city"]'));
-  var result = document.getElementById('voteResult');
-  var saved = safeGet(VOTE_KEY);
+  function buildSpotList(city) {
+    var host = $('#spotList');
+    if (!host) return;
+    host.innerHTML = city.spots.map(function (s, i) {
+      return '<li><button type="button" data-i="' + i + '">' +
+        '<span class="dot" style="--pin:' + CATS[s.c].color + '"></span>' +
+        '<span><span class="nm">' + esc(s.n) + '</span>' +
+        '<span class="cat">' + CATS[s.c].label + ' · ' + esc(s.w) + '</span></span>' +
+        '</button></li>';
+    }).join('');
 
-  radios.forEach(function (r) {
-    if (saved && r.value === saved) r.checked = true;
-  });
+    host.onclick = function (e) {
+      var b = e.target.closest('button[data-i]');
+      if (!b) return;
+      var idx = Number(b.getAttribute('data-i'));
+      var s = city.spots[idx];
+      if (!map) return;
+      map.flyTo([s.lat, s.lng], Math.max(map.getZoom(), 15), { duration: 0.8 });
+      map.once('moveend', function () {
+        if (markers[idx]) markers[idx].openPopup();
+      });
+    };
+  }
 
-  function showVote() {
-    var picked = radios.filter(function (r) { return r.checked; })[0];
-    if (result) {
-      result.textContent = picked ? '이 폰의 선택: ' + picked.value + ' ✓' : '';
+  function selectCity(id, animate) {
+    var city = CITIES.filter(function (c) { return c.id === id; })[0];
+    if (!city) city = CITIES[0];
+    currentCity = city.id;
+
+    $$('#cityTabs .ctab').forEach(function (b) {
+      b.setAttribute('aria-selected', String(b.getAttribute('data-city') === city.id));
+    });
+
+    var blurb = $('#mapBlurb');
+    if (blurb) {
+      blurb.innerHTML = '<b>' + city.flag + ' ' + esc(city.title) + '</b>' + esc(city.blurb) +
+        '<div style="margin-top:.5rem;font-size:.76rem;color:#9a8b73">핀 ' + city.spots.length + '곳 · 핀을 누르면 설명이 열립니다</div>';
+    }
+    buildSpotList(city);
+
+    if (!map) return;
+
+    markerLayer.clearLayers();
+    markers = [];
+    var pts = [];
+
+    city.spots.forEach(function (s) {
+      pts.push([s.lat, s.lng]);
+      var icon = L.divIcon({
+        className: '',
+        html: '<div class="pin" style="--pin:' + CATS[s.c].color + '"><span>' + CAT_ICON[s.c] + '</span></div>',
+        iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -17]
+      });
+      var m = L.marker([s.lat, s.lng], { icon: icon, title: s.n, alt: s.n })
+        .bindPopup(spotPopup(city, s), { maxWidth: 280, closeButton: true });
+      markerLayer.addLayer(m);
+      markers.push(m);
+    });
+
+    var bounds = L.latLngBounds(pts);
+    if (animate) {
+      map.flyToBounds(bounds, { padding: [45, 45], maxZoom: 14, duration: 1.0 });
+    } else {
+      map.fitBounds(bounds, { padding: [45, 45], maxZoom: 14 });
     }
   }
 
-  radios.forEach(function (r) {
-    r.addEventListener('change', function () {
-      safeSet(VOTE_KEY, r.value);
-      showVote();
-    });
-  });
+  function initMap() {
+    var el = $('#tripMap');
+    if (!el || map) return;
+    if (typeof L === 'undefined') {
+      el.innerHTML = '<p class="map-fallback">지도를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.<br>장소 목록은 오른쪽(모바일은 아래)에서 그대로 볼 수 있습니다.</p>';
+      return;
+    }
+    map = L.map(el, { scrollWheelZoom: true, zoomSnap: 0.5, worldCopyJump: false })
+      .setView([16.03, 108.23], 11);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+    markerLayer = L.layerGroup().addTo(map);
+    selectCity(currentCity, false);
+    setTimeout(function () { map.invalidateSize(); }, 220);
+  }
 
-  showVote();
+  /* ============================================================
+     4. 환율 계산기
+     ============================================================ */
+  var FX_KEY = 'vn2027.fx.v1';
+  var FX_FALLBACK = { krwPerVnd: 0.05209, updated: '2026-11-27', live: false };
+  var fx = FX_FALLBACK;
+
+  function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function digits(s) { return String(s == null ? '' : s).replace(/[^\d]/g, ''); }
+  function toNum(s) { var d = digits(s); return d ? Number(d) : 0; }
+
+  function paintRate() {
+    var line = $('#fxRateLine');
+    var src = $('#fxSource');
+    var dot = $('#fxDot');
+    if (line) {
+      line.innerHTML = '100,000동 ≈ <b>' + fmt(fx.krwPerVnd * 100000) + '원</b>' +
+        ' <span style="color:#b8ab96">·</span> 1원 ≈ ' + (1 / fx.krwPerVnd).toFixed(1) + '동';
+    }
+    if (src) {
+      src.textContent = fx.live
+        ? '자동 환율 · 기준 ' + fx.updated + ' (exchangerate-api)'
+        : '기본 환율 · 기준 ' + fx.updated + ' (오프라인 시 사용)';
+    }
+    if (dot) dot.className = 'dotlive' + (fx.live ? '' : ' offline');
+    paintPrices();
+  }
+
+  function paintPrices() {
+    $$('#priceList .krw').forEach(function (el) {
+      var v = Number(el.getAttribute('data-vnd')) || 0;
+      el.textContent = '약 ' + fmt(v * fx.krwPerVnd) + '원';
+    });
+  }
+
+  function fromVnd(skipSync) {
+    var input = $('#vndInput');
+    var out = $('#krwInput');
+    if (!input || !out) return;
+    var v = toNum(input.value);
+    if (!skipSync) out.value = v ? fmt(v * fx.krwPerVnd) : '';
+    $$('.qbtn').forEach(function (b) {
+      b.classList.toggle('is-on', Number(b.getAttribute('data-vnd')) === v && v > 0);
+    });
+  }
+
+  function fromKrw() {
+    var input = $('#krwInput');
+    var out = $('#vndInput');
+    if (!input || !out) return;
+    var k = toNum(input.value);
+    out.value = k ? fmt(Math.round(k / fx.krwPerVnd / 1000) * 1000) : '';
+    $$('.qbtn').forEach(function (b) { b.classList.remove('is-on'); });
+  }
+
+  function loadFx(force) {
+    var cached = null;
+    if (!force) {
+      try { cached = JSON.parse(localStorage.getItem(FX_KEY) || 'null'); } catch (e) { cached = null; }
+      if (cached && cached.krwPerVnd) { fx = cached; paintRate(); }
+    }
+    fetch('https://open.er-api.com/v6/latest/KRW', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.rates || !j.rates.VND) return;
+        var d = new Date(j.time_last_update_unix * 1000);
+        var upd = d.toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
+        fx = { krwPerVnd: 1 / j.rates.VND, updated: upd, live: true };
+        try { localStorage.setItem(FX_KEY, JSON.stringify(fx)); } catch (e) { /* 저장 불가 */ }
+        paintRate();
+        if (toNum($('#vndInput').value)) fromVnd(); else fromKrw();
+      })
+      .catch(function () { /* 기본/캐시 환율 유지 */ });
+  }
+
+  function initFx() {
+    var vnd = $('#vndInput');
+    var krw = $('#krwInput');
+    if (!vnd || !krw) return;
+
+    vnd.addEventListener('input', function () { fromVnd(); });
+    krw.addEventListener('input', function () { fromKrw(); });
+    vnd.addEventListener('blur', function () {
+      var v = toNum(vnd.value);
+      vnd.value = v ? fmt(v) : '';
+    });
+    krw.addEventListener('blur', function () {
+      var k = toNum(krw.value);
+      krw.value = k ? fmt(k) : '';
+    });
+
+    $$('.qbtn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = Number(b.getAttribute('data-vnd'));
+        vnd.value = String(v);
+        fromVnd();
+        vnd.focus();
+      });
+    });
+
+    var refresh = $('#fxRefresh');
+    if (refresh) refresh.addEventListener('click', function () { loadFx(true); });
+
+    vnd.value = '100000';
+    fromVnd();
+    loadFx(false);
+    paintRate();
+  }
+
+  /* ============================================================
+     5. 체크리스트 (localStorage)
+     ============================================================ */
+  function initChecklist() {
+    var STORE_KEY = 'vn2027.checklist.v1';
+    var boxes = $$('input[data-ck]');
+    var bar = $('#bar');
+    var label = $('#progressLabel');
+    var progressEl = $('.progress');
+    var state = {};
+
+    function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 저장 불가 */ } }
+
+    try { state = JSON.parse(safeGet(STORE_KEY) || '{}') || {}; } catch (e) { state = {}; }
+
+    boxes.forEach(function (box) {
+      if (state[box.getAttribute('data-ck')]) box.checked = true;
+    });
+
+    function updateCounts() {
+      var groups = {};
+      var done = 0;
+
+      boxes.forEach(function (box) {
+        var g = box.closest('[data-group]');
+        var name = g ? g.getAttribute('data-group') : 'etc';
+        if (!groups[name]) groups[name] = { total: 0, done: 0 };
+        groups[name].total += 1;
+        if (box.checked) { groups[name].done += 1; done += 1; }
+      });
+
+      Object.keys(groups).forEach(function (name) {
+        var el = document.querySelector('.count[data-count-for="' + name + '"]');
+        if (el) el.textContent = groups[name].done + '/' + groups[name].total;
+      });
+
+      var total = boxes.length;
+      var pct = total ? Math.round((done / total) * 100) : 0;
+      if (bar) bar.style.width = pct + '%';
+      if (label) label.textContent = done + ' / ' + total + ' 완료' + (done === total && total ? ' 🎉 다 챙겼어요!' : '');
+      if (progressEl) progressEl.setAttribute('aria-valuenow', String(pct));
+    }
+
+    boxes.forEach(function (box) {
+      box.addEventListener('change', function () {
+        state[box.getAttribute('data-ck')] = box.checked;
+        safeSet(STORE_KEY, JSON.stringify(state));
+        updateCounts();
+      });
+    });
+
+    var resetBtn = $('#resetBtn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        boxes.forEach(function (box) { box.checked = false; });
+        state = {};
+        safeSet(STORE_KEY, '{}');
+        updateCounts();
+      });
+    }
+
+    updateCounts();
+  }
+
+  /* ============================================================
+     6. 가족 의견
+     ============================================================ */
+  function initVote() {
+    var VOTE_KEY = 'vn2027.vote.v1';
+    var radios = $$('input[name="city"]');
+    var result = $('#voteResult');
+    var saved = null;
+    try { saved = localStorage.getItem(VOTE_KEY); } catch (e) { saved = null; }
+
+    radios.forEach(function (r) { if (saved && r.value === saved) r.checked = true; });
+
+    function show() {
+      var picked = radios.filter(function (r) { return r.checked; })[0];
+      if (result) result.textContent = picked ? '이 폰의 선택: ' + picked.value + ' ✓' : '';
+    }
+
+    radios.forEach(function (r) {
+      r.addEventListener('change', function () {
+        try { localStorage.setItem(VOTE_KEY, r.value); } catch (e) { /* 저장 불가 */ }
+        show();
+      });
+    });
+
+    show();
+  }
+
+  /* ============================================================
+     7. 도시 카드 → 지도 이동
+     ============================================================ */
+  function initCityLinks() {
+    $$('[data-goto]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-goto');
+        selectCity(id, true);
+        var target = $('#map');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
+  /* ============================================================
+     8. 실행
+     ============================================================ */
+  function boot() {
+    buildLegend();
+    buildTabs();
+    initMap();
+    initFx();
+    initChecklist();
+    initVote();
+    initCityLinks();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
 })();
 </script>
 </body>
