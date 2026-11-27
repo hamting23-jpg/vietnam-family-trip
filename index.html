@@ -595,7 +595,7 @@
   .btn--solid{background:var(--sea);border-color:var(--sea);color:#fff;padding:.62rem 1rem;font-size:.85rem}
   .btn--solid:hover{background:var(--sea-2);border-color:var(--sea-2);color:#fff}
   .toast{
-    position:fixed;left:50%;bottom:1.1rem;z-index:200;max-width:min(92vw,520px);
+    position:fixed;left:50%;bottom:calc(1.1rem + env(safe-area-inset-bottom, 0px));z-index:200;max-width:min(92vw,520px);
     display:flex;align-items:center;gap:.7rem;
     background:#243b36;color:#fff;border-radius:14px;padding:.7rem .9rem;
     font-size:.82rem;line-height:1.4;box-shadow:0 14px 34px rgba(20,30,25,.32);
@@ -646,9 +646,9 @@
   .leaflet-popup-content{max-width:min(252px,78vw)!important}
 
   @media (max-width:640px){
-    .tabs__inner{flex-wrap:wrap;overflow-x:visible;row-gap:.26rem;padding:.4rem .6rem}
+    .tabs__inner{flex-wrap:wrap;overflow-x:visible;row-gap:.22rem;padding:.36rem .55rem}
     .brand{display:none}
-    .tablink{font-size:.79rem;padding:.4rem .6rem;min-height:36px}
+    .tablink{font-size:.78rem;padding:.34rem .58rem;min-height:34px}
     .tabs__inner .tablink{flex:0 0 auto}
     section{scroll-margin-top:calc(var(--navH, 84px) + 10px)}
     .day-tabs{scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding-bottom:.6rem}
@@ -1717,6 +1717,17 @@
     }
 
     buildSpotList(items, isAll);
+
+    var tabsHost = $('#dayTabs');
+    var activeTab = tabsHost ? $('.ctab[data-day="' + id + '"]', tabsHost) : null;
+    if (tabsHost && activeTab && tabsHost.scrollWidth > tabsHost.clientWidth + 4) {
+      var tr = activeTab.getBoundingClientRect();
+      var hr = tabsHost.getBoundingClientRect();
+      if (tr.left < hr.left + 8 || tr.right > hr.right - 8) {
+        tabsHost.scrollLeft += tr.left - hr.left - 12;
+      }
+    }
+
     if (!map) return;
 
     pinLayer.clearLayers();
