@@ -5,14 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>2027 하노이 가족여행 · 7.24–7.31 · 부산 출발</title>
-<meta name="description" content="2027년 7월 24일~31일, 7박 8일 하노이·하롱베이 가족여행(3명·초등 아이 동반). 전체·일자별 동선 지도와 이동 경로, 숙소 후보 비교, 3인 예상 경비 계산기, 동↔원화 환율, 8일 일정, 준비물 체크리스트.">
+<meta name="description" content="2027년 7월 24일~31일, 7박 8일 하노이·하롱베이 가족여행(3명·초등 아이 동반). 전체·일자별 동선 지도와 이동 경로, 숙소 후보 비교, 3인 예상 경비 계산기, 동↔원화 환율, 8일 일정, 준비물 체크리스트, 현지인에게 바로 보여 주는 베트남 회화까지 한 페이지에.">
 <meta name="theme-color" content="#0b4f4a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="2027 하노이 가족여행 · 7.24–7.31">
 <meta property="og:description" content="7박 8일, 3명·초등 아이 동반. 전체·일자별 동선 지도, 숙소 비교, 3인 예상 경비 계산기까지 한 페이지에.">
 <meta property="og:url" content="https://hamting23-jpg.github.io/vietnam-family-trip/">
-<link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="하노이여행">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -677,6 +684,143 @@
     .tabs,.hero__actions,.map-card,.fx-refresh{display:none}
     body{background:#fff}
   }
+
+  /* ============================================================
+     베트남 배경 (논라·아오자이·호안끼엠·연꽃·하롱베이)
+     ============================================================ */
+  html{background:var(--sand)}
+  body{
+    background-color:var(--sand);
+    background-image:linear-gradient(rgba(253,248,240,.42),rgba(253,248,240,.58)),url("assets/bg-pattern.jpg");
+    background-size:auto,cover;
+    background-position:center,center top;
+    background-repeat:no-repeat,no-repeat;
+    background-attachment:fixed,fixed;
+  }
+  section.alt{background:linear-gradient(180deg,rgba(255,250,243,.93),rgba(253,248,240,.93))}
+
+  .hero{
+    background-color:#0b4f4a;
+    background-image:
+      linear-gradient(100deg,rgba(5,32,29,.9) 0%,rgba(5,32,29,.7) 42%,rgba(5,32,29,.18) 76%,rgba(5,32,29,.42) 100%),
+      linear-gradient(180deg,rgba(5,32,29,.34) 0%,rgba(5,32,29,.04) 40%,rgba(5,32,29,.62) 100%),
+      url("assets/hero-vietnam.jpg");
+    background-size:auto,auto,cover;
+    background-position:center,center,right 46%;
+    background-repeat:no-repeat,no-repeat,no-repeat;
+  }
+  .hero__sun{opacity:.4}
+  .hero__glow{opacity:.55}
+  .hero h1,.hero__sub,.hero__note,.hero .eyebrow{text-shadow:0 2px 18px rgba(0,0,0,.42)}
+
+  /* ============================================================
+     회화 (🗣️)
+     ============================================================ */
+  #phrase{
+    background:linear-gradient(168deg,#eaf6f1 0%,#fdf8f0 46%,#fff4e3 100%);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .ph-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.15rem}
+  .ph-chip{
+    appearance:none;cursor:pointer;font-family:inherit;font-size:.82rem;font-weight:800;
+    color:var(--ink-soft);background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:.45rem .85rem;box-shadow:var(--shadow-sm);
+    display:inline-flex;align-items:center;gap:.35rem;line-height:1.3;min-height:38px;
+  }
+  .ph-chip span{font-size:.7rem;font-weight:800;color:var(--ink-faint)}
+  .ph-chip:hover{border-color:var(--sea-2);color:var(--sea)}
+  .ph-chip.is-on{background:var(--sea);border-color:var(--sea);color:#fff}
+  .ph-chip.is-on span{color:rgba(255,255,255,.72)}
+  .ph-group{margin:0 0 1.5rem}
+  .ph-group:last-child{margin-bottom:0}
+  .ph-group__head{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap;margin:0 0 .7rem}
+  .ph-group__head h3{margin:0;font-family:var(--serif);font-size:1.06rem;color:var(--sea-ink);letter-spacing:-.01em}
+  .ph-group__head p{margin:0;font-size:.78rem;color:var(--ink-faint)}
+  .ph-grid{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,248px),1fr))}
+  .ph-card{
+    appearance:none;font-family:inherit;cursor:pointer;text-align:left;min-width:0;
+    display:grid;gap:.12rem;align-content:start;
+    background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:14px;
+    padding:.78rem .9rem .82rem;box-shadow:var(--shadow-sm);
+    transition:transform .14s,border-color .14s,box-shadow .14s;
+  }
+  .ph-card:hover{border-color:var(--sea-2);box-shadow:var(--shadow);transform:translateY(-1px)}
+  .ph-card:active{transform:translateY(0)}
+  .ph-card .ko{font-size:.9rem;font-weight:800;color:var(--ink);line-height:1.4;overflow-wrap:anywhere}
+  .ph-card .vn{font-family:var(--serif);font-size:.98rem;font-weight:700;color:var(--sea-ink);line-height:1.4;overflow-wrap:anywhere}
+  .ph-card .ro{font-size:.78rem;color:var(--ink-faint);overflow-wrap:anywhere}
+  .ph-tip{
+    margin:1.25rem 0 0;padding:.9rem 1rem;border-radius:14px;
+    background:#fff8ea;border:1px dashed #e8c98a;font-size:.84rem;color:#7a5a20;line-height:1.65;
+  }
+  .ph-tip b{color:#6b4a0f}
+  body.no-scroll{overflow:hidden}
+
+  /* 큰 글씨 화면 / 안내 팝업 */
+  .ph-modal{position:fixed;inset:0;z-index:220;display:grid;place-items:center;padding:1rem}
+  .ph-modal[hidden]{display:none}
+  .ph-modal__backdrop{position:absolute;inset:0;background:rgba(5,28,26,.84);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .ph-modal__card{
+    position:relative;width:min(560px,100%);max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);
+    overflow:auto;background:#fffdf8;border-radius:22px;padding:1.5rem 1.2rem 1.15rem;
+    box-shadow:0 30px 70px rgba(0,0,0,.42);text-align:center;
+    animation:phmIn .18s ease both;
+  }
+  @keyframes phmIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .ph-modal__x{
+    position:absolute;right:.6rem;top:.6rem;appearance:none;cursor:pointer;
+    width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--line);
+    background:#fff;color:var(--ink-soft);font-size:.95rem;line-height:1;display:grid;place-items:center;
+  }
+  .ph-modal__x:hover{border-color:var(--sea-2);color:var(--sea)}
+  .ph-modal__label{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin:0}
+  .ph-modal__vn{
+    font-family:var(--serif);font-weight:800;color:var(--sea-ink);
+    font-size:clamp(1.8rem,8vw,2.9rem);line-height:1.22;letter-spacing:-.01em;
+    margin:.55rem 0 .5rem;overflow-wrap:anywhere;
+  }
+  .ph-modal__ko{font-size:1.05rem;font-weight:800;color:var(--ink);margin:0 0 .15rem;line-height:1.4}
+  .ph-modal__ro{font-size:.92rem;color:var(--ink-faint);margin:0}
+  .ph-modal__tip{margin:.9rem 0 0;font-size:.84rem;color:#7a5a20;background:#fff8ea;border-radius:10px;padding:.6rem .75rem;text-align:left;line-height:1.55}
+  .ph-modal__acts{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.15rem}
+  .phm-btn{
+    appearance:none;font-family:inherit;cursor:pointer;font-size:.9rem;font-weight:800;
+    border-radius:12px;padding:.7rem 1.05rem;border:1px solid var(--line);
+    background:#fff;color:var(--ink-soft);min-height:46px;line-height:1.2;
+  }
+  .phm-btn:hover{border-color:var(--sea-2);color:var(--sea)}
+  .phm-btn--speak{background:var(--sea);border-color:var(--sea);color:#fff;box-shadow:0 8px 20px rgba(15,111,106,.25)}
+  .phm-btn--speak:hover{background:var(--sea-2);color:#fff}
+
+  .inst-lead{margin:.4rem 0 0;font-size:.9rem;color:var(--ink-soft);text-align:left}
+  .inst-steps{margin:.85rem 0 0;padding:0;list-style:none;display:grid;gap:.55rem;counter-reset:s}
+  .inst-steps li{counter-increment:s;display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.6rem;align-items:start;font-size:.9rem;color:var(--ink);text-align:left;line-height:1.5}
+  .inst-steps li::before{content:counter(s);width:1.75rem;height:1.75rem;border-radius:50%;background:#eef8f4;color:var(--sea);font-weight:800;display:grid;place-items:center;font-size:.8rem}
+  .inst-steps b{font-weight:800}
+  .inst-note{margin:.9rem 0 0;font-size:.8rem;color:var(--ink-faint);text-align:left;line-height:1.6}
+
+  /* 상단 앱 추가 버튼 */
+  .install-pill{
+    appearance:none;cursor:pointer;font-family:inherit;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:.35rem;
+    font-size:.8rem;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,#e5714a,#d9552f);border:1px solid rgba(255,255,255,.35);
+    border-radius:999px;padding:.44rem .85rem;margin-left:auto;min-height:36px;
+    box-shadow:0 6px 16px rgba(229,113,74,.3);line-height:1.2;
+  }
+  .install-pill:hover{filter:brightness(1.04)}
+  .install-pill:active{transform:translateY(1px)}
+
+  @media (max-width:640px){
+    .hero{background-position:center,center,64% 34%}
+    .install-pill{font-size:.76rem;padding:.4rem .7rem;min-height:34px}
+  }
+  @media (max-width:520px){
+    .ph-grid{grid-template-columns:minmax(0,1fr)}
+    .ph-modal{padding:.55rem}
+    .ph-modal__card{padding:1.35rem .9rem 1rem;border-radius:18px}
+    .ph-modal__vn{font-size:clamp(1.9rem,9.5vw,2.7rem)}
+  }
 </style>
 </head>
 <body>
@@ -699,6 +843,7 @@
     </div>
     <div class="hero__actions">
       <a class="hbtn" href="#map">동선 지도 보기</a>
+      <a class="hbtn hbtn--ghost" href="#phrase">🗣️ 현지 회화</a>
       <a class="hbtn hbtn--ghost" href="#money">환율 계산기</a>
       <button class="hbtn hbtn--ghost" type="button" data-share>가족에게 요약 복사</button>
     </div>
@@ -719,9 +864,11 @@
     <a class="tablink" href="#stay">숙소</a>
     <a class="tablink" href="#budget">경비</a>
     <a class="tablink" href="#about">현지 정보</a>
+    <a class="tablink" href="#phrase">🗣️ 회화</a>
     <a class="tablink" href="#itinerary">일정</a>
     <a class="tablink" href="#checklist">준비물</a>
     <a class="tablink" href="#vote">의견</a>
+    <button class="install-pill" type="button" id="installBtn" aria-label="폰 바탕화면에 앱 추가">📱 폰 바탕화면에 앱 추가</button>
   </div>
 </nav>
 
@@ -1097,6 +1244,26 @@
   </div>
 </section>
 
+<!-- ================= 회화 ================= -->
+<section id="phrase">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Vietnamese Phrases</span>
+      <h2>현지에서 바로 쓰는 베트남 회화 🗣️</h2>
+      <p>문장을 <b>누르면 큰 글씨 화면</b>이 떠서, 말이 안 풀릴 때 현지인에게 그대로 보여 줄 수 있어요. 지원 기기에서는 <b>🔊 음성 듣기</b>로 베트남어 발음도 들려줍니다.</p>
+    </div>
+
+    <div class="ph-chips" id="phChips" role="tablist" aria-label="회화 카테고리"></div>
+    <div id="phraseGroups"></div>
+
+    <div class="ph-tip">
+      <b>발음 팁</b> — 문장 끝에 <b>ạ(아)</b>를 붙이면 정중한 말투가 됩니다(윗사람·가게 직원에게).
+      베트남어는 성조가 있어서 한국어 표기는 어디까지나 <b>가까운 소리</b>예요. 숫자는 <b>1 mốt / 2 hai / 3 ba</b>처럼 짧게 말해도 통합니다.
+      <b>고수 빼주세요(Không rau mùi nhé)</b>와 <b>덜 맵게 해주세요(Không cay nhé)</b>는 아이와 함께 먹을 때 꼭 기억해 두세요.
+    </div>
+  </div>
+</section>
+
 <!-- ================= 일정 ================= -->
 <section id="itinerary">
   <div class="wrap">
@@ -1301,13 +1468,50 @@
 
 </main>
 
+<!-- 회화 큰 글씨 화면 -->
+<div class="ph-modal" id="phraseModal" role="dialog" aria-modal="true" aria-labelledby="phmVn" hidden>
+  <div class="ph-modal__backdrop" data-phclose></div>
+  <div class="ph-modal__card">
+    <button class="ph-modal__x" type="button" data-phclose aria-label="닫기">✕</button>
+    <p class="ph-modal__label">이 화면을 보여 주세요</p>
+    <p class="ph-modal__vn" id="phmVn" lang="vi">Xin chào</p>
+    <p class="ph-modal__ko" id="phmKo">안녕하세요</p>
+    <p class="ph-modal__ro" id="phmRo">씬 짜오</p>
+    <p class="ph-modal__tip" id="phmTip" hidden></p>
+    <div class="ph-modal__acts">
+      <button class="phm-btn phm-btn--speak" type="button" id="phmSpeak">🔊 음성 듣기</button>
+      <button class="phm-btn" type="button" data-phclose>닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 앱 추가 안내 -->
+<div class="ph-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="instTitle" hidden>
+  <div class="ph-modal__backdrop" data-instclose></div>
+  <div class="ph-modal__card" style="text-align:left">
+    <button class="ph-modal__x" type="button" data-instclose aria-label="닫기">✕</button>
+    <p class="ph-modal__label">Add to Home screen</p>
+    <h3 id="instTitle" style="margin:.45rem 0 0;font-family:var(--serif);font-size:1.2rem;color:var(--sea-ink)">📱 폰 바탕화면에 앱으로 추가</h3>
+    <p class="inst-lead">주소를 매번 찾지 않고, 아이콘만 누르면 여행 페이지가 앱처럼 열립니다.</p>
+    <ol class="inst-steps">
+      <li><span>Chrome 오른쪽 위 <b>⋮</b> (점 세 개) 누르기</span></li>
+      <li><span><b>홈 화면에 추가</b> 선택</span></li>
+      <li><span><b>설치 / 추가</b> 누르면 끝 — 바탕화면에 논라 아이콘이 생깁니다</span></li>
+    </ol>
+    <p class="inst-note">아이폰은 <b>Safari</b>에서 <b>공유(□↑) → 홈 화면에 추가</b>를 눌러 주세요. 이미 앱으로 열려 있다면 이 안내는 필요 없습니다.</p>
+    <div class="ph-modal__acts" style="justify-content:flex-start">
+      <button class="phm-btn" type="button" data-instclose>알겠어요</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <footer>
   <p>2027 하노이 · 하롱베이 가족여행 준비 페이지 · 7.24(토)–7.31(토), 7박 8일</p>
   <p>지도 타일 © OpenStreetMap contributors · 환율은 참고용입니다. 비행시간·요금·운영시간·입국 규정은 시점에 따라 달라질 수 있으니 예약 전에 공식 안내를 다시 확인해 주세요.</p>
   <p>개인정보(이름·연락처·생일)는 이 페이지에 담지 않았습니다.</p>
-  <p>마지막 정리: 2026년 11월 27일</p>
+  <p>마지막 정리: 2026년 11월 30일</p>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -2389,6 +2593,272 @@
   }
 
   /* ============================================================
+     9-b. 현지 회화 — 카테고리 카드 + 큰 글씨 화면 + 베트남어 음성
+     ============================================================ */
+  var PHRASE_GROUPS = [
+    {
+      id: 'greet', title: '인사·예절', hint: '만날 때 · 헤어질 때',
+      items: [
+        { ko: '안녕하세요', vn: 'Xin chào', ro: '씬 짜오' },
+        { ko: '감사합니다', vn: 'Cảm ơn', ro: '깜 언' },
+        { ko: '정말 감사합니다', vn: 'Cảm ơn rất nhiều', ro: '깜 언 쟛 니에우' },
+        { ko: '죄송합니다', vn: 'Xin lỗi', ro: '씬 로이' },
+        { ko: '안녕히 계세요 (헤어질 때)', vn: 'Tạm biệt', ro: '땀 비엣' },
+        { ko: '만나서 반가워요', vn: 'Rất vui được gặp bạn', ro: '쟛 부이 드억 갑 반' }
+      ]
+    },
+    {
+      id: 'food', title: '식당·카페', hint: '주문 · 아이와 함께 먹을 때',
+      items: [
+        { ko: '3명이에요', vn: 'Ba người ạ', ro: '바 응어이 아', tip: '어른 둘 + 아이 하나는 “Hai người lớn, một trẻ em”(하이 응어이 런, 못 째 엠)라고 하면 더 정확해요.' },
+        { ko: '메뉴판 주세요', vn: 'Cho tôi xem thực đơn', ro: '쪼 또이 셈 특 던' },
+        { ko: '추천 메뉴 뭐예요?', vn: 'Món nào ngon nhất ạ?', ro: '몬 나오 응온 녓 아' },
+        { ko: '이거 주세요', vn: 'Cho tôi món này', ro: '쪼 또이 몬 나이', tip: '메뉴판을 손가락으로 가리키며 같이 말하면 훨씬 빨리 통해요.' },
+        { ko: '고수 빼주세요', vn: 'Không rau mùi nhé', ro: '컴 자우 무이 녜', tip: 'rau mùi(자우 무이)가 베트남 고수예요. 쌀국수·반미에 기본으로 들어갑니다.' },
+        { ko: '덜 맵게 해주세요', vn: 'Không cay nhé', ro: '컴 까이 녜' },
+        { ko: '얼음 빼주세요', vn: 'Không đá', ro: '컴 다', tip: '한국어 “다”처럼 들리니 또렷하게 말해 주세요.' },
+        { ko: '정말 맛있어요!', vn: 'Ngon quá!', ro: '응온 꽈!' },
+        { ko: '계산해 주세요', vn: 'Tính tiền ạ', ro: '띤 띠엔 아', tip: '계산서는 “hóa đơn”(호아 던). 카드가 되는지 먼저 물어보세요.' }
+      ]
+    },
+    {
+      id: 'move', title: '이동·쇼핑·도움', hint: '시장 · 택시 · 급할 때',
+      items: [
+        { ko: '얼마예요?', vn: 'Bao nhiêu tiền ạ?', ro: '바오 니에우 띠엔 아?' },
+        { ko: '카드 돼요?', vn: 'Có quẹt thẻ được không?', ro: '꼬 꿧 테 드억 컴?', tip: '시장·골목 가게는 현금만 받는 곳도 많아요.' },
+        { ko: '화장실 어디예요?', vn: 'Nhà vệ sinh ở đâu ạ?', ro: '냐 베 씬 어 더우 아?' },
+        { ko: '아이가 있어요', vn: 'Có trẻ em ạ', ro: '꼬 째 엠 아', tip: '3명이라고 말할 때 같이 쓰면 좋아요.' },
+        { ko: '도와주세요', vn: 'Giúp tôi với', ro: '줍 또이 버이' }
+      ]
+    }
+  ];
+
+  var speechSupported = ('speechSynthesis' in window) && (typeof window.SpeechSynthesisUtterance === 'function');
+  var viVoice = null;
+
+  function pickViVoice() {
+    if (!speechSupported) return;
+    var vs = [];
+    try { vs = window.speechSynthesis.getVoices() || []; } catch (e) { vs = []; }
+    for (var i = 0; i < vs.length; i++) {
+      if (/^vi([-_]|$)/i.test(vs[i].lang || '')) { viVoice = vs[i]; return; }
+    }
+  }
+
+  function speakVn(text) {
+    if (!speechSupported) return false;
+    try {
+      pickViVoice();
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = 'vi-VN';
+      if (viVoice) u.voice = viVoice;
+      u.rate = 0.85;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  var phCurrent = null;
+  var phLastFocus = null;
+
+  function lockScroll(on) {
+    document.body.classList.toggle('no-scroll', !!on);
+  }
+
+  function openPhrase(gid, idx) {
+    var g = PHRASE_GROUPS.filter(function (x) { return x.id === gid; })[0];
+    if (!g) return;
+    var it = g.items[idx];
+    if (!it) return;
+    var modal = $('#phraseModal');
+    if (!modal) return;
+    phCurrent = it;
+    $('#phmVn').textContent = it.vn;
+    $('#phmKo').textContent = it.ko;
+    $('#phmRo').textContent = it.ro || '';
+    var tip = $('#phmTip');
+    if (it.tip) { tip.textContent = it.tip; tip.hidden = false; } else { tip.textContent = ''; tip.hidden = true; }
+    var sp = $('#phmSpeak');
+    if (sp) sp.hidden = !speechSupported;
+    phLastFocus = document.activeElement;
+    modal.hidden = false;
+    lockScroll(true);
+    var x = modal.querySelector('.ph-modal__x');
+    if (x) x.focus();
+  }
+
+  function closePhrase() {
+    var modal = $('#phraseModal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    phCurrent = null;
+    lockScroll(false);
+    if (speechSupported) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    if (phLastFocus && phLastFocus.focus) phLastFocus.focus();
+  }
+
+  var instLastFocus = null;
+
+  function openInstallGuide() {
+    var modal = $('#installModal');
+    if (!modal) return;
+    instLastFocus = document.activeElement;
+    modal.hidden = false;
+    lockScroll(true);
+    var x = modal.querySelector('.ph-modal__x');
+    if (x) x.focus();
+  }
+
+  function closeInstallGuide() {
+    var modal = $('#installModal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    lockScroll(false);
+    if (instLastFocus && instLastFocus.focus) instLastFocus.focus();
+  }
+
+  function renderPhChips() {
+    var box = $('#phChips');
+    if (!box) return;
+    var total = 0;
+    PHRASE_GROUPS.forEach(function (g) { total += g.items.length; });
+    var html = '<button class="ph-chip is-on" type="button" data-cat="all" aria-selected="true">전체 <span>' + total + '</span></button>';
+    PHRASE_GROUPS.forEach(function (g) {
+      html += '<button class="ph-chip" type="button" data-cat="' + g.id + '" aria-selected="false">' + esc(g.title) + ' <span>' + g.items.length + '</span></button>';
+    });
+    box.innerHTML = html;
+  }
+
+  function renderPhrases(cat) {
+    var box = $('#phraseGroups');
+    if (!box) return;
+    var html = '';
+    PHRASE_GROUPS.forEach(function (g) {
+      if (cat && cat !== 'all' && g.id !== cat) return;
+      html += '<div class="ph-group"><div class="ph-group__head"><h3>' + esc(g.title) + '</h3><p>' + esc(g.hint) + '</p></div><div class="ph-grid">';
+      g.items.forEach(function (it, i) {
+        html += '<button class="ph-card" type="button" data-g="' + g.id + '" data-i="' + i + '" aria-label="' + esc(it.ko + ' (' + it.vn + ') 크게 보기') + '">' +
+          '<span class="ko">' + esc(it.ko) + '</span>' +
+          '<span class="vn" lang="vi">' + esc(it.vn) + '</span>' +
+          '<span class="ro">' + esc(it.ro || '') + '</span>' +
+          '</button>';
+      });
+      html += '</div></div>';
+    });
+    box.innerHTML = html;
+  }
+
+  function initPhrase() {
+    if (!$('#phraseGroups')) return;
+    renderPhChips();
+    renderPhrases('all');
+
+    var chips = $('#phChips');
+    if (chips) {
+      chips.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.ph-chip') : null;
+        if (!btn) return;
+        var cat = btn.getAttribute('data-cat') || 'all';
+        $$('.ph-chip', chips).forEach(function (c) {
+          var on = c === btn;
+          c.classList.toggle('is-on', on);
+          c.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        renderPhrases(cat);
+      });
+    }
+
+    var grid = $('#phraseGroups');
+    if (grid) {
+      grid.addEventListener('click', function (e) {
+        var card = e.target.closest ? e.target.closest('.ph-card') : null;
+        if (!card) return;
+        openPhrase(card.getAttribute('data-g'), Number(card.getAttribute('data-i')));
+      });
+    }
+
+    $$('[data-phclose]').forEach(function (el) { el.addEventListener('click', closePhrase); });
+    $$('[data-instclose]').forEach(function (el) { el.addEventListener('click', closeInstallGuide); });
+
+    var speakBtn = $('#phmSpeak');
+    if (speakBtn) {
+      if (!speechSupported) speakBtn.hidden = true;
+      speakBtn.addEventListener('click', function () {
+        if (!phCurrent) return;
+        var voices = [];
+        try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; }
+        pickViVoice();
+        if (!viVoice && voices.length) {
+          showToast('이 기기엔 베트남어 음성이 없어요 — 큰 글씨를 보여 주세요');
+          return;
+        }
+        if (!speakVn(phCurrent.vn)) showToast('이 브라우저에서는 음성을 쓸 수 없어요');
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' && e.key !== 'Esc') return;
+      closePhrase();
+      closeInstallGuide();
+    });
+
+    if (speechSupported) {
+      pickViVoice();
+      try { window.speechSynthesis.addEventListener('voiceschanged', pickViVoice); } catch (e) {}
+    }
+  }
+
+  /* ============================================================
+     9-c. PWA — 홈 화면에 추가 + 서비스워커
+     ============================================================ */
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  }
+
+  function initInstall() {
+    var btn = $('#installBtn');
+    var deferred = null;
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferred = e;
+      if (btn) btn.classList.add('is-ready');
+    });
+
+    if (btn) {
+      btn.addEventListener('click', function () {
+        if (isStandalone()) { showToast('이미 앱으로 열려 있어요 ✓'); return; }
+        if (deferred && typeof deferred.prompt === 'function') {
+          var d = deferred;
+          deferred = null;
+          try { d.prompt(); } catch (err) { openInstallGuide(); return; }
+          if (d.userChoice && d.userChoice.then) {
+            d.userChoice.then(function (res) {
+              showToast(res && res.outcome === 'accepted' ? '홈 화면에 추가했어요 🎉' : '설치를 취소했어요');
+            }).catch(function () {});
+          }
+          return;
+        }
+        openInstallGuide();
+      });
+    }
+
+    window.addEventListener('appinstalled', function () {
+      deferred = null;
+      showToast('폰 바탕화면에 추가했어요 🎉');
+    });
+  }
+
+  function initPwa() {
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  }
+
+  /* ============================================================
      10. 상단 메뉴 — 현재 위치 표시 + 자동 스크롤
      ============================================================ */
   function initNav() {
@@ -2458,6 +2928,9 @@
     initChecklist();
     initShare();
     initVote();
+    initPhrase();
+    initInstall();
+    initPwa();
     initNav();
   }
 

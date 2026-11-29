@@ -1,0 +1,46 @@
+{
+  "name": "하노이 가족여행 2027",
+  "short_name": "하노이여행",
+  "description": "2027년 7월 24일~31일 7박 8일 하노이·하롱베이 가족여행 준비 페이지. 동선 지도, 숙소 비교, 경비 계산기, 현지 회화.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/vietnam-family-trip/",
+  "start_url": "/vietnam-family-trip/",
+  "scope": "/vietnam-family-trip/",
+  "display": "standalone",
+  "background_color": "#fdf8f0",
+  "theme_color": "#0b4f4a",
+  "categories": ["travel", "lifestyle"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "동선 지도",
+      "short_name": "지도",
+      "url": "/vietnam-family-trip/#map"
+    },
+    {
+      "name": "현지 회화",
+      "short_name": "회화",
+      "url": "/vietnam-family-trip/#phrase"
+    }
+  ]
+}
