@@ -810,10 +810,19 @@
   }
   .install-pill:hover{filter:brightness(1.04)}
   .install-pill:active{transform:translateY(1px)}
+  .ip-short{display:none}
 
   @media (max-width:640px){
-    .hero{background-position:center,center,64% 34%}
+    .hero{
+      background-image:
+        linear-gradient(180deg,rgba(5,30,28,.66) 0%,rgba(5,30,28,.44) 28%,rgba(5,30,28,.28) 50%,rgba(5,30,28,.74) 100%),
+        url("assets/hero-vietnam-mobile.jpg");
+      background-size:auto,cover;
+      background-position:center,center 24%;
+    }
     .install-pill{font-size:.76rem;padding:.4rem .7rem;min-height:34px}
+    .ip-long{display:none}
+    .ip-short{display:inline}
   }
   @media (max-width:520px){
     .ph-grid{grid-template-columns:minmax(0,1fr)}
@@ -868,7 +877,7 @@
     <a class="tablink" href="#itinerary">일정</a>
     <a class="tablink" href="#checklist">준비물</a>
     <a class="tablink" href="#vote">의견</a>
-    <button class="install-pill" type="button" id="installBtn" aria-label="폰 바탕화면에 앱 추가">📱 폰 바탕화면에 앱 추가</button>
+    <button class="install-pill" type="button" id="installBtn" aria-label="폰 바탕화면에 앱 추가"><span aria-hidden="true">📱</span><span class="ip-long">폰 바탕화면에 앱 추가</span><span class="ip-short" aria-hidden="true">앱 추가</span></button>
   </div>
 </nav>
 

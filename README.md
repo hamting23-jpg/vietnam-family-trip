@@ -17,7 +17,11 @@
 7. **7월의 하노이 정보 (#about)** — 7월 말 날씨(33~36℃ 우기), 공항 이동, 숙소 위치, 하롱베이 1박 vs 당일, 아이 코스, 안전.
 8. **7박 8일 일정표 (#itinerary)** — 하노이 4박 + 하롱베이 1박 + 하노이 2박, 날짜·요일별. 아래 **일정 요약 복사** 버튼으로 날짜·일정·링크를 클립보드에 한 번에 복사합니다.
 9. **준비물 체크리스트 (#checklist)** — 3명·초등 아이·7월 더위 기준 38개 항목. 체크 상태 저장에 더해 **항목 직접 추가/삭제(되돌리기 포함)** 가 가능하고 모두 localStorage에 저장됩니다.
-10. **가족 의견 (#vote)** — 하롱베이 1박/데이 크루즈, 닌빈 짱안 보트 여부.
+10. **현지 회화 (#phrase)** — 인사·예절 6, 식당·카페 9, 이동·쇼핑·도움 5문장을 한국어 뜻 · 베트남어 · 한글 발음으로 정리했습니다. 문장을 누르면 **현지인에게 보여 주는 큰 글씨 화면**이 뜨고, 지원 기기에서는 `speechSynthesis`(vi-VN) **음성 듣기**도 됩니다. 고수 빼기·덜 맵게·얼음 빼기처럼 아이와 함께 먹을 때 필요한 표현을 따로 넣었습니다.
+11. **가족 의견 (#vote)** — 하롱베이 1박/데이 크루즈, 닌빈 짱안 보트 여부.
+12. **폰 바탕화면 앱(PWA)** — `manifest.json` + `sw.js`로 Android Chrome에서 설치하면 주소창 없이 앱처럼 열립니다. 상단 **📱 폰 바탕화면에 앱 추가** 버튼은 설치 창이 가능하면 바로 띄우고, 아니면 Chrome `⋮ → 홈 화면에 추가 → 설치/추가` 안내를 보여줍니다.
+
+배경 그림은 `assets/hero-vietnam.jpg`(넓은 화면)·`assets/hero-vietnam-mobile.jpg`(휴대폰 세로)와 `assets/bg-pattern.jpg`(은은한 페이지 배경)입니다.
 
 ## 고치거나 채우는 방법
 
@@ -32,6 +36,14 @@
 
 GitHub Pages: `Settings → Pages → Source: Deploy from a branch → main / (root)`.
 주소: <https://hamting23-jpg.github.io/vietnam-family-trip/>
+
+## 폰 바탕화면 앱(PWA)
+
+- `manifest.json`: `name` 하노이 가족여행 2027 · `short_name` 하노이여행 · `start_url`/`scope` `/vietnam-family-trip/` · `display: standalone`.
+- 아이콘: `assets/icon-192.png`, `assets/icon-512.png`, `assets/icon-maskable-512.png`(Android 마스크용), `assets/apple-touch-icon.png`.
+- `sw.js`: 페이지·배경·아이콘을 캐시해 비행기모드·지하에서도 열립니다(지도 타일·CDN은 네트워크).
+- Android Chrome: 상단 **📱 폰 바탕화면에 앱 추가** → 설치. 아이폰 Safari: 공유 → 홈 화면에 추가.
+- 파일을 고칠 때 `sw.js`의 `CACHE` 이름(`hanoi2027-v1`)을 올리면 폰이 새 버전을 받습니다.
 
 ## 주의
 

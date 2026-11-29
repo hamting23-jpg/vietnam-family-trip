@@ -5,6 +5,7 @@ var CORE = [
   './index.html',
   './manifest.json',
   './assets/hero-vietnam.jpg',
+  './assets/hero-vietnam-mobile.jpg',
   './assets/bg-pattern.jpg',
   './assets/icon-192.png',
   './assets/icon-512.png',
