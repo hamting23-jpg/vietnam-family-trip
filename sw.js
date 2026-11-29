@@ -1,5 +1,5 @@
 /* 하노이 가족여행 2027 — 최소 서비스워커 (오프라인에서도 여행 페이지·회화 열기) */
-var CACHE = 'hanoi2027-v1';
+var CACHE = 'hanoi2027-v2';
 var CORE = [
   './',
   './index.html',
