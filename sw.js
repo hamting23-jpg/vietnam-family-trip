@@ -1,5 +1,5 @@
 /* 하노이 가족여행 2027 — 최소 서비스워커 (오프라인에서도 여행 페이지·회화 열기) */
-var CACHE = 'hanoi2027-v2';
+var CACHE = 'hanoi2027-v3';
 var CORE = [
   './',
   './index.html',
@@ -9,7 +9,19 @@ var CORE = [
   './assets/bg-pattern.jpg',
   './assets/icon-192.png',
   './assets/icon-512.png',
-  './assets/favicon-32.png'
+  './assets/favicon-32.png',
+  './assets/spots/hoan-khiem-lake.jpg',
+  './assets/spots/ngoc-son-temple.jpg',
+  './assets/spots/st-joseph-cathedral.jpg',
+  './assets/spots/train-street.jpg',
+  './assets/spots/water-puppet.jpg',
+  './assets/spots/lotte-sky.jpg',
+  './assets/spots/temple-of-literature.jpg',
+  './assets/spots/ho-chi-minh-mausoleum.jpg',
+  './assets/spots/thang-long-citadel.jpg',
+  './assets/spots/halong-bay.jpg',
+  './assets/spots/trang-an.jpg',
+  './assets/spots/tran-quoc-pagoda.jpg'
 ];
 
 self.addEventListener('install', function (event) {

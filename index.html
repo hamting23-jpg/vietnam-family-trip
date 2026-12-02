@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>2027 여행 가이드</title>
-<meta name="description" content="2027년 7월 24일~31일, 7박 8일 하노이·하롱베이 가족여행(3명·초등 아이 동반). 전체·일자별 동선 지도와 이동 경로, 숙소 후보 비교, 3인 예상 경비 계산기, 동↔원화 환율, 8일 일정, 준비물 체크리스트, 현지인에게 바로 보여 주는 베트남 회화까지 한 페이지에.">
+<meta name="description" content="2027년 7월 24일~31일, 7박 8일 하노이·하롱베이 가족여행(3명·초등 아이 동반). 일정 요약표와 폰 저장용 요약 이미지, 2026년 10~12월 기준 하노이 명소 사진·입장료·최신 팁, 전체·일자별 동선 지도, 숙소 비교, 3인 예상 경비 계산기, 동↔원화 환율, 8일 일정, 준비물 체크리스트, 현지인에게 보여 주는 베트남 회화까지 한 페이지에.">
 <meta name="theme-color" content="#0b4f4a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -667,6 +667,12 @@
     .item{font-size:.84rem}
   }
 
+  @media (max-width:420px){
+    .tabs__inner{gap:.18rem;row-gap:.16rem;padding:.3rem .5rem}
+    .tablink{font-size:.73rem;padding:.3rem .48rem;min-height:32px}
+    .install-pill{font-size:.7rem;padding:.32rem .6rem;min-height:32px}
+  }
+
   @media (max-width:520px){
     section{padding:2.2rem .85rem}
     .hero{padding:2.3rem .85rem 3rem}
@@ -830,6 +836,133 @@
     .ph-modal__card{padding:1.5rem .95rem 1.1rem;border-radius:18px}
     .ph-modal__vn{font-size:clamp(2.05rem,10.2vw,3rem)}
   }
+  /* ---------------- 요약(At a glance) ---------------- */
+  .sum-top{
+    display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;justify-content:space-between;
+    margin-bottom:1rem;
+  }
+  .sum-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+  .sum-actions .btn{display:inline-flex;align-items:center;gap:.4rem}
+  .sum-save{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:800}
+  .sum-save:hover{background:var(--sea-2);border-color:var(--sea-2);color:#fff}
+  .sum-save[disabled]{opacity:.6;cursor:progress}
+  .sum-hint{font-size:.8rem;color:var(--ink-faint);margin:0}
+  .sum-legend{
+    display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin:.9rem 0 1.1rem;
+    font-size:.76rem;color:var(--ink-soft);
+  }
+  .sum-legend span{display:inline-flex;align-items:center;gap:.32rem}
+  .sum-legend i{width:.55rem;height:.55rem;border-radius:50%;background:var(--sea);display:inline-block}
+  .sum-day{
+    background:var(--card);border:1px solid var(--line);border-left:6px solid var(--day);
+    border-radius:var(--radius);box-shadow:var(--shadow-sm);
+    margin-bottom:.9rem;overflow:hidden;
+  }
+  .sum-day__head{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:.45rem .6rem;
+    padding:.8rem .95rem .65rem;background:linear-gradient(100deg,rgba(0,0,0,.035),rgba(0,0,0,0));
+  }
+  .sum-day__n{font-weight:800;font-size:.92rem;color:var(--day);letter-spacing:.02em}
+  .sum-day__date{font-size:.8rem;font-weight:700;color:var(--ink-faint)}
+  .sum-day__title{font-family:var(--serif);font-weight:700;font-size:1rem;margin-left:auto;text-align:right}
+  .sum-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.85rem}
+  .sum-table thead th{
+    padding:.4rem .7rem;text-align:left;font-size:.72rem;font-weight:800;letter-spacing:.05em;
+    color:var(--ink-faint);background:var(--sand);border-top:1px solid var(--linesoft);
+  }
+  .sum-table thead th:nth-child(1){width:31%}
+  .sum-table thead th:nth-child(2){width:16%}
+  .sum-table thead th:nth-child(3){width:19%}
+  .sum-table thead th:nth-child(4){width:34%}
+  .sum-table th,.sum-table td{
+    padding:.55rem .7rem;text-align:left;vertical-align:top;
+    border-top:1px solid var(--linesoft);word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .sum-place{font-weight:700;color:var(--ink)}
+  .sum-idx{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:1.3rem;height:1.3rem;border-radius:50%;background:var(--day);color:#fff;
+    font-size:.7rem;font-weight:800;margin-right:.4rem;vertical-align:.08em;
+  }
+  .sum-table td{color:var(--ink-soft)}
+  .sum-table td:last-child{color:var(--ink-ink,var(--ink-soft))}
+  .sum-foot{
+    margin-top:.4rem;font-size:.78rem;color:var(--ink-faint);line-height:1.7;
+  }
+  @media (max-width:720px){
+    .sum-table thead{display:none}
+    .sum-table,.sum-table tbody,.sum-table tr,.sum-table th,.sum-table td{display:block;width:100%}
+    .sum-table tr{padding:.55rem .85rem .65rem;border-top:1px solid var(--linesoft)}
+    .sum-table th,.sum-table td{border:0;padding:.1rem 0;font-size:.82rem}
+    .sum-table td::before{
+      content:attr(data-label);display:inline-block;min-width:3.1rem;
+      color:var(--sea);font-weight:800;font-size:.74rem;
+    }
+    .sum-place{font-size:.92rem;margin-bottom:.2rem}
+    .sum-day__title{margin-left:0;text-align:left;flex-basis:100%;font-size:.98rem}
+    .sum-actions{width:100%}
+    .sum-actions .btn{width:100%;justify-content:center}
+  }
+
+  /* ---------------- 명소 카드 ---------------- */
+  .spot-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));
+    gap:1.05rem;
+  }
+  .spot{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;
+  }
+  .spot__media{position:relative;aspect-ratio:16/10;background:var(--sand-2);overflow:hidden}
+  .spot__media img{width:100%;height:100%;object-fit:cover;display:block}
+  .spot__badge{
+    position:absolute;left:.55rem;top:.55rem;z-index:1;
+    background:rgba(11,79,74,.82);color:#fff;font-size:.66rem;font-weight:800;
+    padding:.22rem .5rem;border-radius:999px;letter-spacing:.02em;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  .spot__body{padding:.9rem .95rem 1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .spot h3{margin:0;font-family:var(--serif);font-weight:700;font-size:1.03rem;line-height:1.4;letter-spacing:-.01em}
+  .spot__vn{margin:-.32rem 0 0;font-size:.74rem;color:var(--ink-faint)}
+  .spot__meta{display:flex;flex-wrap:wrap;gap:.3rem}
+  .spot__chip{
+    font-size:.72rem;background:var(--sand);border:1px solid var(--line);color:var(--ink-soft);
+    border-radius:999px;padding:.18rem .52rem;white-space:nowrap;
+  }
+  .spot__label{
+    margin:.35rem 0 -.2rem;font-size:.7rem;font-weight:800;letter-spacing:.06em;
+    color:var(--coral);text-transform:uppercase;
+  }
+  .spot ul{margin:0;padding-left:1rem;font-size:.84rem;color:var(--ink-soft);line-height:1.6}
+  .spot ul li{margin:.16rem 0}
+  .spot ul li b{color:var(--ink)}
+  .spot__now{
+    font-size:.8rem;color:var(--ink-soft);background:#fff8ec;border:1px solid #f0dcbb;
+    border-radius:12px;padding:.5rem .6rem;line-height:1.55;
+  }
+  .spot__now b{color:#a8651f}
+  .spot__credit{
+    margin-top:auto;padding-top:.5rem;border-top:1px dashed var(--linesoft);
+    font-size:.66rem;color:var(--ink-faint);line-height:1.5;
+  }
+  .spot__credit a{color:var(--ink-faint);text-decoration:underline}
+  .spot-src{
+    margin-top:1.3rem;font-size:.76rem;color:var(--ink-faint);line-height:1.75;
+    border-top:1px solid var(--line);padding-top:.8rem;
+  }
+  @media (max-width:720px){
+    .spot-grid{gap:.9rem}
+  }
+
+  /* ---------------- 요약 이미지 미리보기 ---------------- */
+  .sum-modal__scroll{
+    max-height:56vh;max-height:56dvh;overflow:auto;border:1px solid var(--line);
+    border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch;
+  }
+  .sum-modal__img{display:block;width:100%;height:auto;max-height:none}
+  .sum-modal__lead{margin:.55rem 0 .2rem;font-size:.84rem;color:var(--ink-soft);text-align:center}
+  .sum-modal__lead b{color:var(--sea-ink)}
+
 </style>
 </head>
 <body>
@@ -851,7 +984,8 @@
       <span class="hchip">시차 <b>2시간</b></span>
     </div>
     <div class="hero__actions">
-      <a class="hbtn" href="#map">동선 지도 보기</a>
+      <a class="hbtn" href="#summary">📊 일정 요약</a>
+      <a class="hbtn hbtn--ghost" href="#map">동선 지도 보기</a>
       <a class="hbtn hbtn--ghost" href="#phrase">🗣️ 현지 회화</a>
       <a class="hbtn hbtn--ghost" href="#money">환율 계산기</a>
       <button class="hbtn hbtn--ghost" type="button" data-share>가족에게 요약 복사</button>
@@ -867,12 +1001,14 @@
 <nav class="tabs" aria-label="페이지 목차">
   <div class="tabs__inner">
     <span class="brand">하노이 2027</span>
+    <a class="tablink" href="#summary">📊 요약</a>
     <a class="tablink" href="#map">지도</a>
     <a class="tablink" href="#money">환율</a>
     <a class="tablink" href="#booking">예약</a>
     <a class="tablink" href="#stay">숙소</a>
     <a class="tablink" href="#budget">경비</a>
     <a class="tablink" href="#about">현지 정보</a>
+    <a class="tablink" href="#spots">🏛️ 명소</a>
     <a class="tablink" href="#phrase">🗣️ 회화</a>
     <a class="tablink" href="#itinerary">일정</a>
     <a class="tablink" href="#checklist">준비물</a>
@@ -884,6 +1020,35 @@
 <main id="main">
 
 <!-- ================= 지도 ================= -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">At a glance</span>
+      <h2>7박 8일, 표 하나로</h2>
+      <p>Day 1부터 Day 8까지 <b>장소 · 소요시간 · 이동수단 · 참고사항</b>만 모았습니다. 이 표와 아래 <b>저장 이미지</b>는 일정 데이터 하나에서 자동으로 만들어지기 때문에, 일정을 고치면 표와 이미지도 함께 바뀝니다.</p>
+    </div>
+
+    <div class="sum-top">
+      <div>
+        <p class="sum-hint">2027.7.24(토)–7.31(토) · 3인 가족(초등 아이 동반) · 하롱베이 1박</p>
+        <div class="sum-legend">
+          <span><i></i>Day 색 = 지도 동선 색</span>
+          <span>🕒 소요시간은 이동 포함</span>
+          <span>💸 요금·시간은 2026.10~12 확인 기준</span>
+        </div>
+      </div>
+      <div class="sum-actions">
+        <button class="btn sum-save" type="button" id="saveSummaryPng">📥 요약 일정 이미지 저장</button>
+        <a class="btn" href="#spots">🏛️ 명소 정보 보기</a>
+      </div>
+    </div>
+
+    <div id="sumBody" aria-live="polite"></div>
+
+    <p class="sum-foot">이미지는 폰 세로 화면(폭 1080px)에 맞춰 만들어집니다. 저장이 막히는 앱(카카오톡 인앱 브라우저 등)에서는 미리보기 창이 뜨니, 사진을 <b>길게 눌러 ‘이미지 저장’</b>을 골라 주세요.</p>
+  </div>
+</section>
+
 <section id="map">
   <div class="wrap--wide">
     <div class="sec-head">
@@ -1253,6 +1418,407 @@
   </div>
 </section>
 
+<section id="spots" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Hanoi Sights</span>
+      <h2>하노이, 아이와 꼭 가 볼 곳</h2>
+      <p>2026년 10~12월에 발행·갱신된 현지 보도와 공식 요금표를 대조해 정리했습니다. 카드마다 <b>아이 동반 장점</b>과 <b>요즘 달라진 점</b>을 같이 적었으니, 그날 아침 날씨와 컨디션을 보고 골라 쓰세요.</p>
+    </div>
+
+    <div class="spot-grid">
+
+      <!-- 1 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.10~12 확인</span>
+          <img src="assets/spots/hoan-khiem-lake.jpg" alt="호안끼엠 호수와 거북탑, 뒤로 하노이 우체국 건물" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>호안끼엠 호수 &amp; 주말 차 없는 거리</h3>
+          <p class="spot__vn">Hồ Hoàn Kiếm · 금 19:00 ~ 일 24:00 보행자 구역</p>
+          <div class="spot__meta">
+            <span class="spot__chip">입장 무료</span>
+            <span class="spot__chip">1시간</span>
+            <span class="spot__chip">저녁·새벽 추천</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=21.0288,105.8525" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>호수 한 바퀴가 <b>약 2km</b>. 벤치와 그늘이 많아 아이가 뛰어놀기 좋습니다.</li>
+            <li>금·토·일 저녁은 차가 없어 손잡고 걸을 수 있고, 거리 공연·전동차·간식 노점이 늘어납니다.</li>
+            <li>응옥선 사원(성인 50,000동, <b>16세 미만 무료</b>)까지 붉은 다리로 이어져 한 코스로 묶입니다.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 7월 1일부터 호수 일대가 하노이 첫 <b>저배출구역</b>에 포함돼, 금 19:00~일 24:00에는 차량이 전면 통제됩니다. 같은 시기 동쪽 딘띠엔호앙 호숫가에 새 광장을 만드는 공사가 진행 중이라 가림막이 있어요.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>통제 시간에는 <b>그랩이 호수까지 못 들어옵니다.</b> 항카이·항봉 거리에서 내려 5~10분 걸으세요.</li>
+            <li>응옥선 사원은 월~금 07:00~18:00, 토·일 21:00까지. <b>7시 개장 직후</b>가 가장 한산합니다.</li>
+            <li>주말 저녁은 사람이 아주 많아 아이 손을 꼭 잡고, 22시가 넘으면 택시 잡기가 어려우니 일찍 돌아오세요.</li>
+          </ul>
+          <p class="spot__credit">사진: P. Hughes / Wikimedia Commons, CC BY 4.0</p>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.10~12 확인</span>
+          <img src="assets/spots/ngoc-son-temple.jpg" alt="호안끼엠 호수와 응옥선 사원" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>응옥선 사원 &amp; 테훅 다리</h3>
+          <p class="spot__vn">Đền Ngọc Sơn · 호수 위 붉은 다리</p>
+          <div class="spot__meta">
+            <span class="spot__chip">성인 50,000동</span>
+            <span class="spot__chip">16세 미만 무료</span>
+            <span class="spot__chip">30분</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=21.0307,105.8524" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>다리 위에서 찍는 사진이 이 여행의 대표 컷. 다리까지는 <b>표 없이 무료</b>입니다.</li>
+            <li>사당 안 유리장에 <b>거북 표본</b>이 있어 호수 전설을 아이에게 이야기해 주기 좋아요.</li>
+            <li>호수 한가운데라 바람이 시원해 한낮에도 잠깐 쉬기 좋습니다.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 성인 입장료가 <b>50,000동</b>입니다(하노이시 요금표, 2025년 재보도). 오래된 블로그의 30,000동은 옛 가격이에요. 월~금 07:00~18:00, 토·일은 21:00까지 엽니다.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>표는 다리 건너 <b>사당 입구</b>에서 삽니다. 다리 중간에서 돈을 받지는 않아요.</li>
+            <li>어깨와 무릎을 가리는 옷이 필요합니다. 아이는 반바지도 괜찮지만 어른은 긴 옷을 챙기세요.</li>
+            <li>음력 1일·15일은 참배객으로 붐비니 다른 날이 편합니다.</li>
+          </ul>
+          <p class="spot__credit">사진: P. Hughes / Wikimedia Commons, CC BY 4.0</p>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.10~12 확인</span>
+          <img src="assets/spots/st-joseph-cathedral.jpg" alt="성요셉 대성당 정면" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>성요셉 대성당 &amp; 냐토 카페 골목</h3>
+          <p class="spot__vn">Nhà thờ Lớn Hà Nội · 1886년 네오고딕</p>
+          <div class="spot__meta">
+            <span class="spot__chip">입장 무료</span>
+            <span class="spot__chip">30~45분</span>
+            <span class="spot__chip">해질녘 추천</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=21.0286,105.8489" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>광장이 넓고 평평해 유모차·아이와 머물기 편합니다.</li>
+            <li>앞 골목 카페에서 <b>레몬차(짜짜인) 15,000~20,000동</b>, 아이는 아이스크림·반고이(튀김만두)로 간식.</li>
+            <li>해가 지면 조명이 들어와 낮보다 훨씬 예쁩니다.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 내부는 <b>월~토 08:00~11:00, 14:00~17:00</b>에 옆문으로 들어갑니다. <b>일요일은 신자 예배만</b> 하고 관광객 입장을 받지 않아요. 정문은 미사 때만 열립니다.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>어깨·무릎을 가리고 모자를 벗어야 합니다. 미사 중에는 사진과 플래시 금지.</li>
+            <li>정문이 잠겨 보이면 <b>정면에서 왼쪽 옆문</b>으로 돌아가 보세요. 문 앞에서 물어봐도 됩니다.</li>
+            <li>오토바이 주차는 5,000~10,000동. 그랩은 골목이 막히니 냐토 거리 입구에서 내리는 편이 빠릅니다.</li>
+          </ul>
+          <p class="spot__credit">사진: Christophe95 / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.10~12 확인</span>
+          <img src="assets/spots/train-street.jpg" alt="집 사이로 난 하노이 기찻길" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>기찻길 마을 (트레인 스트리트)</h3>
+          <p class="spot__vn">Phố cà phê đường tàu · 출입은 그날 상황에 따라</p>
+          <div class="spot__meta">
+            <span class="spot__chip">무료 (카페 음료 45,000동)</span>
+            <span class="spot__chip">30~50분</span>
+            <span class="spot__chip">아이는 안전한 곳에서</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=21.0309,105.8448" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>기차가 팔을 뻗으면 닿을 거리로 지나가는 장면은 다른 곳에서 볼 수 없는 경험입니다.</li>
+            <li>대신 <b>안전한 대안</b>이 있어요. 풍흥 거리 벽돌 고가교(벽화 아치) 아래나 건널목 차단기 뒤에서 보면 무료이고 위험도 없습니다.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 쩐푸~풍흥 구간은 2022년 9월부터 펜스로 막혀 있고, 2025년 3월 하노이 관광국이 여행사에 이 구간 투어를 팔지 말라고 공문을 보냈습니다. 이후에도 단속과 재개가 반복돼 <b>2026년 10월 기준으로도 “그날 경비원에 따라 다름”</b> 상태입니다. 2026년 1월 1일 새 철도법, 5월 15일부터 개정 벌칙이 적용돼 <b>선로에 서거나 앉으면 300,000~500,000동 과태료</b> 대상입니다.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>기차 시간은 공식표가 없습니다. 주민들이 꼽는 때는 <b>15:15·21:15 무렵</b>, 저녁 19:30~22:00에도 지나갑니다. 20분 일찍 도착하세요.</li>
+            <li>카페에 앉으려면 음료를 주문해야 하고, 값은 근처 카페보다 20~30% 비쌉니다. 가방은 무릎 위에.</li>
+            <li>경비원이나 주인이 나가라고 하면 바로 나오세요. 출입이 막혔으면 미련 두지 말고 성당·호수 쪽으로 돌리면 됩니다.</li>
+          </ul>
+          <p class="spot__credit">사진: Radek Kucharski / Wikimedia Commons, CC BY 2.0</p>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.10~12 확인</span>
+          <img src="assets/spots/water-puppet.jpg" alt="탕롱 수상인형극 물 위 무대" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>탕롱 수상인형극장</h3>
+          <p class="spot__vn">Nhà hát Múa rối nước Thăng Long · 57B Đinh Tiên Hoàng</p>
+          <div class="spot__meta">
+            <span class="spot__chip">100,000~200,000동</span>
+            <span class="spot__chip">50분</span>
+            <span class="spot__chip">실내·비 오는 날 최적</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=21.0317,105.8535" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>대사 없이 2~4분짜리 장면 15~17개로 이어져 말을 몰라도 재미있습니다. <b>아이가 가장 좋아하는 코스</b>.</li>
+            <li>냉방이 되는 실내라 한낮 더위·소나기 때 일정을 살립니다. 365일 공연해요.</li>
+            <li>50분이라 지루해지기 전에 끝납니다.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 회차는 월~토 <b>16:10 / 17:20 / 18:30 / 20:00</b>(성수기엔 15:00 추가), 일요일은 09:30부터 여러 회차. 좌석은 뒤 100,000동 / 중간 150,000동 / 앞 200,000동이고, <b>사진 촬영 20,000동·영상 50,000동</b>이 따로 있습니다.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>값이 조금 더 들더라도 <b>3~6열 중앙(150,000동)</b>이 물이 안 튀고 잘 보입니다. 앞 1~2열은 물이 튑니다.</li>
+            <li>공연 <b>20분 전</b>에 도착해 영어 안내지를 받으세요. 늦으면 장면 사이에만 들어갈 수 있어요.</li>
+            <li>7~8월은 비수기라 당일 표도 잡히지만, 11~3월 성수기는 3~7일 전 예매가 안전합니다. 매진이면 쯔엉찐 거리의 국립 인형극장이 대안.</li>
+          </ul>
+          <p class="spot__credit">사진: Ian Sewell / Wikimedia Commons, CC BY-SA 3.0</p>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.10~12 확인</span>
+          <img src="assets/spots/lotte-sky.jpg" alt="롯데센터 하노이 빌딩" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>롯데월드 아쿠아리움 &amp; 롯데센터 스카이</h3>
+          <p class="spot__vn">Lotte World Aquarium (롯데몰 웨스트레이크) · Lotte Hanoi Sky (롯데센터 65층)</p>
+          <div class="spot__meta">
+            <span class="spot__chip">아쿠아리움 450,000동</span>
+            <span class="spot__chip">스카이 230,000동</span>
+            <span class="spot__chip">실내</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=21.0323,105.8126" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li><b>한낮 더위와 소나기를 통째로 피하는 코스.</b> 둘 다 실내라 7월 오후 일정으로 안성맞춤입니다.</li>
+            <li>아쿠아리움은 지하 1~2층, <b>인어쇼 10:30·15:00</b>. 스카이는 65층 유리 바닥 스카이워크에서 아이가 좋아합니다.</li>
+            <li>스카이는 <b>성인 2명 이상 가족이면 아이 요금 50%</b>(170,000 → 85,000동).</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 두 곳은 <b>다른 건물</b>입니다. 아쿠아리움은 서호의 롯데몰 웨스트레이크(272 Võ Chí Công) 지하, 스카이는 바딘의 롯데센터(54 Liễu Giai) 65층으로 차로 15~20분. 아쿠아리움은 외국인 성인 450,000동·아이(80~140cm) 300,000동, 주말은 50,000동 더 비쌉니다.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>아쿠아리움 09:30~22:00(<b>입장 마감 21:00</b>), 스카이 09:30~22:30. 스카이 표는 B1 롯데마트 옆 매표소에서.</li>
+            <li>어린이 요금은 나이가 아니라 <b>키</b> 기준입니다. 140cm를 넘으면 성인 요금이니 미리 재 보세요.</li>
+            <li>3인 예상: 아쿠아리움 평일 <b>1,200,000동(약 6.5만원)</b>, 스카이 가족할인 <b>545,000동</b>. 음식 반입은 안 됩니다.</li>
+          </ul>
+          <p class="spot__credit">사진: Ltn12345 / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.10~12 확인</span>
+          <img src="assets/spots/temple-of-literature.jpg" alt="문묘 정문과 정원" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>문묘 (반미에우)</h3>
+          <p class="spot__vn">Văn Miếu – Quốc Tử Giám · 베트남 최초의 대학</p>
+          <div class="spot__meta">
+            <span class="spot__chip">70,000동</span>
+            <span class="spot__chip">16세 미만 무료</span>
+            <span class="spot__chip">1시간</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=21.0288,105.8360" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>마당·연못·정원이 넓어 아이가 걸어 다니기 좋고, <b>그늘이 많아</b> 오전 야외 일정으로 딱입니다.</li>
+            <li>거북 등에 새긴 과거 합격자 비석 82개를 <b>찾아보는 놀이</b>를 하면 아이가 지루해하지 않아요.</li>
+            <li>입장료가 저렴하고(<b>16세 미만 무료</b>) 한 시간이면 충분합니다.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 매일 08:00~17:00(휴무 없음), 성인 70,000동. <b>수·토·일 저녁 야간 투어</b>(18:30~21:30)가 새로 생겼습니다. 야간은 성인 299,000동, 1~1.3m 아이 149,000동으로 낮 표와 별개예요.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>들어가는 문은 <b>58 Quốc Tử Giám</b>, 나오는 문은 <b>19~21 Văn Miếu</b>로 다릅니다. 그랩 픽업 지점을 나오는 문 쪽으로 미리 찍어 두세요.</li>
+            <li>오전 8시 직후가 가장 한산하고 사진도 잘 나옵니다.</li>
+            <li>비석·제단은 만지지 않기, 일부 전시관은 사진 금지 표지가 있습니다.</li>
+          </ul>
+          <p class="spot__credit">사진: Jakub Hałun / Wikimedia Commons, CC BY 4.0</p>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.10~12 확인</span>
+          <img src="assets/spots/ho-chi-minh-mausoleum.jpg" alt="호찌민 묘소와 바딘 광장" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>호찌민 묘소 &amp; 바딘 광장</h3>
+          <p class="spot__vn">Lăng Chủ tịch Hồ Chí Minh · 오전만 개방</p>
+          <div class="spot__meta">
+            <span class="spot__chip">무료</span>
+            <span class="spot__chip">1시간 30분 (대기 포함)</span>
+            <span class="spot__chip">월·금 휴무</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=21.0368,105.8347" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>광장이 아주 넓고 웅장해 아이가 뛰어도 됩니다. <b>06:00경 깃발 게양식</b>도 볼 만해요.</li>
+            <li>줄이 길면 무리하지 말고 <b>주석궁 정원·고상 가옥·일주탑</b>만 둘러봐도 좋습니다.</li>
+            <li>입장이 무료라 일정이 틀어져도 부담이 없습니다.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 <b>9월 4일~11월 2일 정기 보수로 휴관</b>했다가 11월 3일 재개했습니다. 관람은 <b>화·수·목·토·일 오전</b>만, 월·금은 휴무. 여름(4~10월) 07:30~10:30, 주말은 11:00까지입니다. 2027년 여름에도 6~8월에 보수 휴관할 수 있으니 <b>2~3주 전 공지 확인</b>이 필요합니다.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>복장 규정이 엄격합니다. <b>어깨·무릎을 가리고</b> 반바지·민소매·비치는 옷은 안 됩니다. 빌려주지 않아요.</li>
+            <li>큰 가방과 전문 카메라는 보관소에 맡기고, 안에서는 사진 금지. 휴대폰은 무음.</li>
+            <li>대기가 30~90분이고 대부분 햇볕 아래입니다. <b>모자·물·양산</b>을 챙기고 8시 전에 도착하세요.</li>
+          </ul>
+          <p class="spot__credit">사진: CEphoto, Uwe Aranas / Wikimedia Commons, CC BY-SA 3.0</p>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.10~12 확인</span>
+          <img src="assets/spots/thang-long-citadel.jpg" alt="탕롱 황성 성문" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>탕롱 황성</h3>
+          <p class="spot__vn">Hoàng thành Thăng Long · 유네스코 세계유산</p>
+          <div class="spot__meta">
+            <span class="spot__chip">100,000동</span>
+            <span class="spot__chip">16세 미만 무료</span>
+            <span class="spot__chip">1시간</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=21.0363,105.8403" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>문묘에서 걸어서 <b>950m</b>. 두 유적을 한 오전에 묶을 수 있습니다.</li>
+            <li>발굴터와 성문, 전시관이 있어 “옛날 왕이 사는 성” 이야기로 아이 흥미를 끌기 좋아요.</li>
+            <li>일부 전시관은 냉방이 되어 더울 때 쉬어 가기 좋습니다.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 9월 말부터 <b>경천전(Điện Kính Thiên) 복원 공사</b>가 시작돼 일부 구역이 가려질 수 있습니다. 관람은 매일 08:00~17:00, 성인 100,000동(2025년 1월부터), <b>16세 미만 무료</b>(증빙이 없으면 키 1.3m 미만).</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>그늘이 거의 없습니다. <b>오전 8~10시</b>에 보고, 우산·물을 꼭 챙기세요.</li>
+            <li>입구는 <b>19C Hoàng Diệu</b>. 문묘와는 입구가 달라 그랩을 따로 불러야 합니다.</li>
+            <li>복원 공사 구역은 출입 통제 표지를 따르세요.</li>
+          </ul>
+          <p class="spot__credit">사진: katiebordner / Wikimedia Commons, CC BY 2.0</p>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.10~12 확인</span>
+          <img src="assets/spots/halong-bay.jpg" alt="하롱베이 석회암 섬과 돛단배" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>하롱베이 1박 크루즈</h3>
+          <p class="spot__vn">Vịnh Hạ Long · 유네스코 세계자연유산</p>
+          <div class="spot__meta">
+            <span class="spot__chip">입장 250,000동</span>
+            <span class="spot__chip">1박 2일</span>
+            <span class="spot__chip">차 2시간 30분</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=20.9084,107.0683" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>일몰과 일출을 배 위에서 봅니다. <b>1박이면 아이 낮잠·식사 리듬</b>이 덜 깨져요.</li>
+            <li>루온 동굴 카약·대나무배, 티톱섬 전망대, 승솟 동굴까지 한 번에.</li>
+            <li>외국인 어린이는 <b>키 1.2m 미만 또는 7세 미만 무료</b>, 7~16세는 <b>입장료 20% 할인</b>(여권 지참).</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 입장료는 2번 코스(티톱·승솟·루온) <b>성인 250,000동</b>, 1박 하면 550,000동. 1박 2일 크루즈는 <b>객실당 330달러부터</b>이고, 뚜언쩌우에서 <b>12:00~12:30 체크인 → 다음 날 10:15~10:30 하선</b>이 표준입니다.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>회사마다 <b>출항 항구가 다릅니다</b>. 앰배서더는 바이짜이의 하롱 국제 크루즈 항구, 파라다이스는 뚜언쩌우. 픽업지와 하차지를 꼭 맞추세요.</li>
+            <li>하노이 왕복 차량·카약·음료·팁은 <b>보통 별도</b>입니다. 바우처의 포함 항목을 확인하세요.</li>
+            <li>7월은 태풍 시즌이라 운항이 취소될 수 있습니다. <b>예비일 하루</b>를 두고, 아이 구명조끼를 챙기세요.</li>
+          </ul>
+          <p class="spot__credit">사진: Romain Pontida / Wikimedia Commons, CC BY-SA 2.0</p>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.10~12 확인</span>
+          <img src="assets/spots/trang-an.jpg" alt="짱안 보트와 석회암 동굴" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>닌빈 짱안 보트</h3>
+          <p class="spot__vn">Tràng An · “육지의 하롱베이”</p>
+          <div class="spot__meta">
+            <span class="spot__chip">300,000동 (보트 포함)</span>
+            <span class="spot__chip">3시간</span>
+            <span class="spot__chip">차 2시간</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=20.2527,105.9181" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>손으로 노를 젓는 보트로 <b>동굴 9개</b>를 지나는 1번 코스가 가장 인기. 아이에겐 모험입니다.</li>
+            <li>1~1.3m 아이는 <b>150,000동</b>, 1m 미만은 무료. 보트 값이 표에 포함돼 있어요.</li>
+            <li>하노이에서 차로 2시간이라 <b>아이 낮잠 시간</b>으로 쓰기 좋습니다.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 1월 1일부터 성인 입장료가 250,000 → <b>300,000동</b>으로 올랐습니다(닌빈성 2026 요금표). 또 2026년 8월 말 태풍과 9월 17일 홍수로 <b>운영이 중단</b>된 적이 있습니다. 우기인 7월에 갈 때는 <b>당일 운영 여부를 숙소나 관광안내센터에 확인</b>하세요.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>매표는 <b>8시 전</b>에. 오전 중반부터 줄이 가장 깁니다. 마지막 표는 이른 오후에 끊기기도 해요.</li>
+            <li>구명조끼 필수, <b>젖어도 되는 신발</b>과 방수팩을 챙기세요. 우비는 현장에서도 팝니다.</li>
+            <li>뱃사공에게 소액 팁을 주는 관행이 있습니다. 사원에 들를 때는 반바지·민소매를 피하세요.</li>
+          </ul>
+          <p class="spot__credit">사진: Jakub Hałun / Wikimedia Commons, CC BY 4.0</p>
+        </div>
+      </article>
+
+      <!-- 12 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.10~12 확인</span>
+          <img src="assets/spots/tran-quoc-pagoda.jpg" alt="서호 위 쩐꾸옥 사원의 11층 보탑" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>쩐꾸옥 사원 &amp; 서호</h3>
+          <p class="spot__vn">Chùa Trấn Quốc · 하노이에서 가장 오래된 사찰</p>
+          <div class="spot__meta">
+            <span class="spot__chip">무료</span>
+            <span class="spot__chip">30~45분</span>
+            <span class="spot__chip">노을 추천</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=21.0476,105.8367" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>물 위로 솟은 <b>11층 보탑</b>이 하노이에서 가장 또렷한 실루엣. 사진 찍기 좋습니다.</li>
+            <li>입장이 무료이고 30분이면 충분해, 서호 산책·카페와 묶기 좋아요.</li>
+            <li>제방길이 평평해 유모차·아이와 걷기 편합니다.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 아침 7:30~11:30, 오후 13:30~18:00로 <b>정오에 문을 닫습니다.</b> 11:30~13:30에 가면 헛걸음이니 일정을 이 시간대 밖으로 잡으세요. 보탑은 1998년에 세운 것이라 사찰 역사(6세기)와는 다릅니다.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li><b>15:30~17:00</b>이 노을 빛이 가장 좋습니다. 현역 사찰이라 조용히, 어깨·무릎은 가려 주세요.</li>
+            <li>입구에서 향이나 방생용 새를 파는 상인은 무시하세요. 표는 없고 기부만 선택입니다.</li>
+            <li>음력 1일·15일은 이른 아침부터 붐빕니다. 아이와는 다른 날이 편해요.</li>
+          </ul>
+          <p class="spot__credit">사진: Jakub Hałun / Wikimedia Commons, CC BY 4.0</p>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="spot-src">
+      <b>확인 기준</b> — 2026년 10월~12월에 확인한 자료입니다. Vietnam Tourism(2026.10~11 갱신), 하노이시·닌빈성 2026년 요금표, 롯데 하노이 스카이·롯데월드 아쿠아리움 공식 요금표, Tuổi Trẻ·Dân Trí·Nhân Dân 보도(2025.11~2026.11), 현지 호텔 가이드(2026.10)를 대조해 정리했습니다. 요금·운영시간·통제 구간은 수시로 바뀌니 떠나기 전에 공식 안내를 한 번 더 확인하세요. 사진은 모두 Wikimedia Commons에서 내려받아 저장소에 넣었고, 출처와 라이선스를 카드에 적었습니다.
+    </p>
+  </div>
+</section>
+
 <!-- ================= 회화 ================= -->
 <section id="phrase">
   <div class="wrap">
@@ -1287,114 +1853,7 @@
       <span><b>7월 말은 한여름 우기.</b> 오전에 야외 유적·산책을 몰아넣고, 12~16시는 실내(아쿠아리움·전망대·카페)나 숙소 수영장에서 쉽니다. 소나기가 잦으니 접이식 우산과 여벌옷을 가방에 넣어 두세요.</span>
     </div>
 
-    <div class="days">
-      <article class="day card" style="--day:#0f8f83">
-        <h3><span class="n">DAY 1</span> 도착 &amp; 호안끼엠</h3>
-        <div class="theme">7/24 (토) · 이동하는 날, 무리하지 않기</div>
-        <ul class="time">
-          <li><span class="t">15:00</span><span class="what"><b>김해공항 집결</b><span>출발 2시간 30분 전, 수하물 부치기</span></span></li>
-          <li><span class="t">18:30</span><span class="what"><b>출발 → 노이바이 도착</b><span>비행 약 4시간 35분, 시차 -2시간 (예시 시각)</span></span></li>
-          <li><span class="t">22:00</span><span class="what"><b>숙소 체크인</b><span>호안끼엠 주변, 공항 픽업 차량 추천</span></span></li>
-          <li><span class="t">22:40</span><span class="what"><b>호수 야경 산책</b><span>가볍게 10분, 더우면 바로 숙소로</span></span></li>
-          <li><span class="t">23:10</span><span class="what"><b>첫 끼 · 포 한 그릇</b><span>숙소 근처 쌀국수·반미</span></span></li>
-        </ul>
-        <div class="draft">확정 후 채우기: 항공편명 / 픽업 차량 / 숙소 주소</div>
-      </article>
-
-      <article class="day card" style="--day:#e5714a">
-        <h3><span class="n">DAY 2</span> 호안끼엠 주말 거리</h3>
-        <div class="theme">7/25 (일) · 차 없는 호수 거리 &amp; 수상인형극</div>
-        <ul class="time">
-          <li><span class="t">08:30</span><span class="what"><b>호텔 조식</b><span>물·모자 챙기기</span></span></li>
-          <li><span class="t">09:30</span><span class="what"><b>호안끼엠 호수 보행거리</b><span>저녁에 차 없는 거리, 낮엔 그늘 산책</span></span></li>
-          <li><span class="t">10:30</span><span class="what"><b>응옥선 사원</b><span>호수 위 붉은 다리, 아이 사진 찍기 좋아요</span></span></li>
-          <li><span class="t">12:00</span><span class="what"><b>점심 · 쌀국수</b><span>분짜·반미 중 아이 입맛대로</span></span></li>
-          <li><span class="t">14:00</span><span class="what"><b>숙소 수영장 · 낮잠</b><span>한낮 더위 피하기</span></span></li>
-          <li><span class="t">17:30</span><span class="what"><b>탕롱 수상인형극</b><span>50분 공연, 미리 예매</span></span></li>
-          <li><span class="t">19:00</span><span class="what"><b>옛거리 저녁 · 타이벡</b><span>맥주거리 산책, 아이는 아이스크림</span></span></li>
-        </ul>
-        <div class="draft">확정 후 채우기: 수상인형극 시간 / 저녁 식당</div>
-      </article>
-
-      <article class="day card" style="--day:#b98a2e">
-        <h3><span class="n">DAY 3</span> 유적 &amp; 기찻길</h3>
-        <div class="theme">7/26 (월) · 오전 야외, 오후 휴식</div>
-        <ul class="time">
-          <li><span class="t">08:00</span><span class="what"><b>문묘</b><span>베트남 최초의 대학, 정원 산책</span></span></li>
-          <li><span class="t">10:00</span><span class="what"><b>탕롱 황성</b><span>세계유산, 그늘 적어 우산 챙기기</span></span></li>
-          <li><span class="t">12:00</span><span class="what"><b>점심 · 분짜 흐엉리엔</b><span>오바마 분짜, 조금 일찍 가기</span></span></li>
-          <li><span class="t">14:00</span><span class="what"><b>숙소 수영장 · 낮잠</b><span>가장 더운 시간</span></span></li>
-          <li><span class="t">16:30</span><span class="what"><b>기찻길 마을</b><span>기차 시간 확인, 출입 제한 주의</span></span></li>
-          <li><span class="t">18:00</span><span class="what"><b>성요셉 성당 · 카페</b><span>성당 앞 카페 골목</span></span></li>
-        </ul>
-        <div class="draft">확정 후 채우기: 기차 통과 시각 / 저녁 식당</div>
-      </article>
-
-      <article class="day card" style="--day:#2f74c0">
-        <h3><span class="n">DAY 4</span> 바딘 &amp; 전망대</h3>
-        <div class="theme">7/27 (화) · 묘소는 오전에, 한낮엔 실내</div>
-        <ul class="time">
-          <li><span class="t">08:30</span><span class="what"><b>호찌민 묘소 · 바딘 광장</b><span>오전만 개방, 월·금 휴무 (화요일 OK)</span></span></li>
-          <li><span class="t">11:00</span><span class="what"><b>점심</b><span>바딘 쪽 현지식 또는 숙소 근처</span></span></li>
-          <li><span class="t">13:30</span><span class="what"><b>롯데센터 하노이 전망대</b><span>65층, 한낮 더위 피해 시내 조망</span></span></li>
-          <li><span class="t">15:30</span><span class="what"><b>서호 카페</b><span>호수 바람, 아이 간식</span></span></li>
-          <li><span class="t">18:30</span><span class="what"><b>저녁 · 숙소 근처</b><span>일찍 자고 내일 하롱베이 준비</span></span></li>
-        </ul>
-        <div class="draft">확정 후 채우기: 전망대 티켓 / 저녁 식당</div>
-      </article>
-
-      <article class="day card" style="--day:#7c5cc4">
-        <h3><span class="n">DAY 5</span> 하롱베이 크루즈</h3>
-        <div class="theme">7/28 (수) · 차로 2시간 30분, 배 위에서 1박</div>
-        <ul class="time">
-          <li><span class="t">07:30</span><span class="what"><b>조식 후 출발</b><span>뚜안쩌우 선착장으로</span></span></li>
-          <li><span class="t">11:30</span><span class="what"><b>크루즈 탑승</b><span>여권·예약 확인, 가족 선실</span></span></li>
-          <li><span class="t">12:30</span><span class="what"><b>선상 점심</b><span>해산물 위주, 아이 메뉴 확인</span></span></li>
-          <li><span class="t">15:00</span><span class="what"><b>카약 · 동굴 탐방</b><span>구명조끼 필수, 아이는 보호자와</span></span></li>
-          <li><span class="t">18:00</span><span class="what"><b>선상 일몰 · 저녁</b><span>갑판에서 노을, 이른 취침</span></span></li>
-        </ul>
-        <div class="draft">확정 후 채우기: 크루즈 이름 / 선실 / 픽업 시간</div>
-      </article>
-
-      <article class="day card" style="--day:#d2649a">
-        <h3><span class="n">DAY 6</span> 복귀 &amp; 아쿠아리움</h3>
-        <div class="theme">7/29 (목) · 실내에서 더위 식히기</div>
-        <ul class="time">
-          <li><span class="t">07:00</span><span class="what"><b>크루즈 조식 · 일출</b><span>갑판에서 아침, 짐 정리</span></span></li>
-          <li><span class="t">10:30</span><span class="what"><b>하선 → 하노이로</b><span>차로 2시간 30분</span></span></li>
-          <li><span class="t">13:30</span><span class="what"><b>점심 · 숙소 체크인</b><span>짐 풀고 잠깐 쉬기</span></span></li>
-          <li><span class="t">15:00</span><span class="what"><b>롯데월드 아쿠아리움</b><span>지하 1~2층, 9:30~22:00</span></span></li>
-          <li><span class="t">18:30</span><span class="what"><b>저녁 · 서호 산책</b><span>해 진 뒤 선선해져요</span></span></li>
-        </ul>
-        <div class="draft">확정 후 채우기: 아쿠아리움 티켓 / 저녁 식당</div>
-      </article>
-
-      <article class="day card" style="--day:#5f8b3a">
-        <h3><span class="n">DAY 7</span> 닌빈 짱안 보트</h3>
-        <div class="theme">7/30 (금) · 오전 보트, 오후 휴식</div>
-        <ul class="time">
-          <li><span class="t">07:00</span><span class="what"><b>출발</b><span>닌빈까지 차로 2시간</span></span></li>
-          <li><span class="t">09:30</span><span class="what"><b>짱안 보트 투어</b><span>동굴·절경, 2~3시간 (아이 구명조끼)</span></span></li>
-          <li><span class="t">13:00</span><span class="what"><b>점심 · 하노이로</b><span>차로 2시간, 아이 낮잠</span></span></li>
-          <li><span class="t">16:00</span><span class="what"><b>숙소 수영장 · 휴식</b><span>여행 마지막 여유</span></span></li>
-          <li><span class="t">19:00</span><span class="what"><b>마지막 저녁</b><span>가족이 좋아한 메뉴로 한 번 더</span></span></li>
-        </ul>
-        <div class="draft">확정 후 채우기: 보트 투어 예약 / 점심 식당</div>
-      </article>
-
-      <article class="day card" style="--day:#8a6a4f">
-        <h3><span class="n">DAY 8</span> 쇼핑 &amp; 귀국</h3>
-        <div class="theme">7/31 (토) · 쇼핑은 짧게, 공항은 여유 있게</div>
-        <ul class="time">
-          <li><span class="t">08:30</span><span class="what"><b>조식 · 체크아웃</b><span>짐은 호텔에 맡기고 가볍게</span></span></li>
-          <li><span class="t">09:30</span><span class="what"><b>동쑤언 시장</b><span>커피·건과일·기념품, 흥정은 짧게</span></span></li>
-          <li><span class="t">12:00</span><span class="what"><b>점심 · 공항 이동</b><span>시내에서 40~50분</span></span></li>
-          <li><span class="t">15:30</span><span class="what"><b>노이바이 공항 도착</b><span>국제선 2시간 30분 전</span></span></li>
-          <li><span class="t">18:00</span><span class="what"><b>귀국편 탑승</b><span>김해 도착은 8/1(일) 새벽 (예시)</span></span></li>
-        </ul>
-        <div class="draft">확정 후 채우기: 귀국편 시각 / 공항 이동 수단</div>
-      </article>
-    </div>
+    <div class="days" id="dayCards"></div>
 
     <div class="note">
       <b>일정을 바꿀 때</b> — 하롱베이를 <b>데이 크루즈</b>로 바꾸면 Day 5 저녁에 하노이로 돌아와 7박 모두 하노이에서 자고, Day 6은 하노이 실내 휴식이 됩니다. 닌빈(짱안)이 부담되면 Day 7을 <b>롯데몰·수영장·키즈카페</b>로 바꿔도 좋아요. 7월 말은 소나기가 잦으니, 야외 일정은 그날 아침 날씨를 보고 순서를 바꾸는 게 안전합니다.
@@ -1514,13 +1973,29 @@
   </div>
 </div>
 
+<!-- 요약 이미지 미리보기 -->
+<div class="ph-modal" id="sumModal" role="dialog" aria-modal="true" aria-labelledby="sumModalTitle" hidden>
+  <div class="ph-modal__backdrop" data-sumclose></div>
+  <div class="ph-modal__card">
+    <button class="ph-modal__x" type="button" data-sumclose aria-label="닫기">✕</button>
+    <p class="ph-modal__label">Save image</p>
+    <h3 id="sumModalTitle" style="margin:.4rem 0 .6rem;font-family:var(--serif);font-size:1.12rem;color:var(--sea-ink)">일정 요약 이미지</h3>
+    <div class="sum-modal__scroll"><img class="sum-modal__img" id="sumModalImg" alt="하노이 7박 8일 일정 요약 이미지"></div>
+    <p class="sum-modal__lead">저장이 시작되지 않았다면 <b>사진을 길게 눌러 ‘이미지 저장’</b>을 골라 주세요.<br>미리보기는 손가락으로 밀어서 볼 수 있어요.</p>
+    <div class="ph-modal__acts">
+      <button class="phm-btn phm-btn--speak" type="button" id="sumModalShare" hidden>공유하기</button>
+      <button class="phm-btn" type="button" data-sumclose>닫기</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <footer>
   <p>2027 하노이 · 하롱베이 가족여행 준비 페이지 · 7.24(토)–7.31(토), 7박 8일</p>
   <p>지도 타일 © OpenStreetMap contributors · 환율은 참고용입니다. 비행시간·요금·운영시간·입국 규정은 시점에 따라 달라질 수 있으니 예약 전에 공식 안내를 다시 확인해 주세요.</p>
   <p>개인정보(이름·연락처·생일)는 이 페이지에 담지 않았습니다.</p>
-  <p>마지막 정리: 2026년 11월 30일</p>
+  <p>명소 정보·요금은 2026년 10~12월에 확인한 자료 기준입니다 · 마지막 정리: 2026년 12월 2일</p>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -1613,152 +2088,235 @@
     {
       id: 'd1', tab: 'Day 1', date: '7/24 (토)', color: '#0f8f83',
       title: 'Day 1 · 7/24 (토) 도착',
+      head: '도착 &amp; 호안끼엠',
+      theme: '7/24 (토) · 이동하는 날, 무리하지 않기',
       blurb: '노이바이 공항에서 호안끼엠으로. 첫날은 짐 풀고 호수 야경과 쌀국수 한 그릇이면 충분합니다.',
       center: [21.031, 105.850], zoom: 15,
+      draft: '확정 후 채우기: 항공편명 / 픽업 차량 / 숙소 주소',
+      time: [
+        { t: '15:00', b: '김해공항 집결', s: '출발 2시간 30분 전, 수하물 부치기' },
+        { t: '18:30', b: '출발 → 노이바이 도착', s: '비행 약 4시간 35분, 시차 -2시간 (예시 시각)' },
+        { t: '22:00', b: '숙소 체크인', s: '호안끼엠 주변, 공항 픽업 차량 추천' },
+        { t: '22:40', b: '호수 야경 산책', s: '가볍게 10분, 더우면 바로 숙소로' },
+        { t: '23:10', b: '첫 끼 · 포 한 그릇', s: '숙소 근처 쌀국수·반미' }
+      ],
       spots: [
         { n: '노이바이 국제공항', c: 'airport', lat: 21.2189, lng: 105.8045,
           d: '김해에서 직항으로 도착하는 공항. 시내(호안끼엠)까지 차로 40~50분입니다.',
-          w: '도착 후 1시간 내 이동' },
+          w: '도착 후 1시간 내 이동', dur: '40~50분 이동', mv: '그랩·픽업 차량' },
         { n: '호안끼엠 호수 & 숙소 지구', c: 'stay', lat: 21.0288, lng: 105.8525,
           d: '호수 주변에 패밀리 호텔이 많아요. 옛거리·성당·수상인형극장까지 걸어서 10분 거리입니다.',
-          w: '체크인 14:00 · 야경 20:00 이후' },
+          w: '체크인 14:00 · 야경 20:00 이후', dur: '1시간', mv: '도보' },
         { n: '포 자 쭈옌 (쌀국수)', c: 'food', lat: 21.0336, lng: 105.8464,
           d: '하노이에서 유명한 소고기 쌀국수집(49 Bát Đàn). 줄이 길어 조금 일찍 가세요.',
-          w: '오전 6~10시, 오후 18~20시' }
+          w: '오전 6~10시, 오후 18~20시', dur: '40분', mv: '도보 10분' }
       ]
     },
     {
       id: 'd2', tab: 'Day 2', date: '7/25 (일)', color: '#e5714a',
       title: 'Day 2 · 7/25 (일) 호안끼엠 주말',
+      head: '호안끼엠 주말 거리',
+      theme: '7/25 (일) · 차 없는 호수 거리 &amp; 수상인형극',
       blurb: '일요일 저녁 호안끼엠 호수 주변이 차 없는 거리로 바뀝니다. 낮에는 그늘 산책, 저녁에는 수상인형극과 옛거리.',
       center: [21.0305, 105.8515], zoom: 16,
+      draft: '확정 후 채우기: 수상인형극 시간 / 저녁 식당',
+      time: [
+        { t: '08:30', b: '호텔 조식', s: '물·모자 챙기기' },
+        { t: '09:30', b: '호안끼엠 호수 보행거리', s: '저녁에 차 없는 거리, 낮엔 그늘 산책' },
+        { t: '10:30', b: '응옥선 사원', s: '호수 위 붉은 다리, 아이 사진 찍기 좋아요' },
+        { t: '12:00', b: '점심 · 쌀국수', s: '분짜·반미 중 아이 입맛대로' },
+        { t: '14:00', b: '숙소 수영장 · 낮잠', s: '한낮 더위 피하기' },
+        { t: '17:30', b: '탕롱 수상인형극', s: '50분 공연, 미리 예매' },
+        { t: '19:00', b: '옛거리 저녁 · 타이벡', s: '맥주거리 산책, 아이는 아이스크림' }
+      ],
       spots: [
         { n: '호안끼엠 호수 보행거리', c: 'sight', lat: 21.0288, lng: 105.8525,
           d: '금·토·일 저녁 차 없는 거리. 자전거·공연·길거리 간식이 늘어나 아이가 좋아합니다.',
-          w: '일요일 19:00 이후 (낮엔 그늘 산책)' },
+          w: '금 19:00~일 24:00 통제 · 낮엔 그늘 산책', dur: '1시간', mv: '도보' },
         { n: '응옥선 사원', c: 'sight', lat: 21.0307, lng: 105.8524,
           d: '호수 위 붉은 다리로 들어가는 사원. 아이와 사진 찍기 좋아요.',
-          w: '07:00~18:00' },
+          w: '월~금 07:00~18:00, 토·일 07:00~21:00 · 성인 50,000동', dur: '30분', mv: '도보 5분' },
         { n: '탕롱 수상인형극장', c: 'sight', lat: 21.0317, lng: 105.8535,
           d: '물 위에서 하는 인형극. 50분 공연으로 아이들이 가장 좋아하는 코스입니다.',
-          w: '16:10~20:00 공연 · 미리 예매' },
+          w: '16:10·17:20·18:30·20:00 · 좌석 10~20만동', dur: '50분', mv: '도보 10분' },
         { n: '타이벡 맥주거리', c: 'food', lat: 21.0353, lng: 105.8520,
           d: '옛거리의 맥주 골목. 저녁에 활기가 넘치고 아이스크림 가게도 많아요.',
-          w: '19:00~22:00' }
+          w: '19:00~22:00', dur: '1시간', mv: '도보 5분' }
       ]
     },
     {
       id: 'd3', tab: 'Day 3', date: '7/26 (월)', color: '#b98a2e',
       title: 'Day 3 · 7/26 (월) 유적 & 기찻길',
+      head: '유적 &amp; 기찻길',
+      theme: '7/26 (월) · 오전 야외, 오후 휴식',
       blurb: '오전에 문묘와 탕롱 황성을 걷고, 가장 더운 시간엔 숙소 수영장. 해가 기울면 기찻길 마을과 성당.',
       center: [21.0325, 105.8420], zoom: 15,
+      draft: '확정 후 채우기: 기차 통과 시각 / 저녁 식당',
+      time: [
+        { t: '08:00', b: '문묘', s: '베트남 최초의 대학, 정원 산책' },
+        { t: '10:00', b: '탕롱 황성', s: '세계유산, 그늘 적어 우산 챙기기' },
+        { t: '12:00', b: '점심 · 분짜 흐엉리엔', s: '오바마 분짜, 조금 일찍 가기' },
+        { t: '14:00', b: '숙소 수영장 · 낮잠', s: '가장 더운 시간' },
+        { t: '16:30', b: '기찻길 마을', s: '기차 시간 확인, 출입 제한 주의' },
+        { t: '18:00', b: '성요셉 성당 · 카페', s: '성당 앞 카페 골목' }
+      ],
       spots: [
         { n: '문묘', c: 'sight', lat: 21.0288, lng: 105.8360,
           d: '베트남 최초의 대학. 정원이 넓어 아이와 산책하기 좋습니다.',
-          w: '08:00~17:00 · 오전 추천' },
+          w: '08:00~17:00 · 성인 70,000동, 16세 미만 무료', dur: '1시간', mv: '그랩 10분' },
         { n: '탕롱 황성', c: 'sight', lat: 21.0363, lng: 105.8403,
           d: '유네스코 세계유산. 발굴터와 성문이 남아 있고 그늘이 적습니다.',
-          w: '08:00~17:00 · 오전 추천' },
+          w: '08:00~17:00 · 성인 100,000동, 16세 미만 무료', dur: '1시간', mv: '그랩 8분' },
         { n: '분짜 흐엉리엔', c: 'food', lat: 21.0181, lng: 105.8539,
           d: '오바마 분짜로 유명한 집(24 Lê Văn Hưu). 웨이팅이 있어 조금 일찍 가세요.',
-          w: '점심 11:30~13:00' },
+          w: '점심 11:30~13:00', dur: '1시간', mv: '그랩 12분' },
         { n: '기찻길 마을', c: 'sight', lat: 21.0309, lng: 105.8448,
           d: '기차가 지나가는 카페 골목. 기차 시간 확인이 필수이고 출입이 제한될 때가 있습니다.',
-          w: '기차 통과 30분 전 · 카페 9:00~22:00' },
+          w: '기차 15:15·21:15 무렵 · 카페 음료 45,000동', dur: '40분', mv: '그랩 8분' },
         { n: '성요셉 성당', c: 'sight', lat: 21.0286, lng: 105.8489,
           d: '하노이 대성당. 앞 카페 골목에서 커피 한 잔 하기 좋습니다.',
-          w: '오전 8~10시 또는 저녁' }
+          w: '내부 월~토 08:00~11:00, 14:00~17:00 · 무료', dur: '40분', mv: '도보 8분' }
       ]
     },
     {
       id: 'd4', tab: 'Day 4', date: '7/27 (화)', color: '#2f74c0',
       title: 'Day 4 · 7/27 (화) 바딘 & 전망대',
+      head: '바딘 &amp; 전망대',
+      theme: '7/27 (화) · 묘소는 오전에, 한낮엔 실내',
       blurb: '호찌민 묘소는 오전에만 열고 월·금 휴무라 화요일인 오늘 넣었습니다. 한낮에는 롯데센터 전망대로.',
       center: [21.040, 105.825], zoom: 14,
+      draft: '확정 후 채우기: 전망대 티켓 / 저녁 식당',
+      time: [
+        { t: '08:30', b: '호찌민 묘소 · 바딘 광장', s: '오전만 개방, 월·금 휴무 (화요일 OK)' },
+        { t: '11:00', b: '점심', s: '바딘 쪽 현지식 또는 숙소 근처' },
+        { t: '13:30', b: '롯데센터 하노이 전망대', s: '65층, 한낮 더위 피해 시내 조망' },
+        { t: '15:30', b: '서호 카페', s: '호수 바람, 아이 간식' },
+        { t: '18:30', b: '저녁 · 숙소 근처', s: '일찍 자고 내일 하롱베이 준비' }
+      ],
       spots: [
         { n: '호찌민 묘소 · 바딘 광장', c: 'sight', lat: 21.0368, lng: 105.8347,
           d: '묘소·주석궁·원필라탑. 오전에만 개방하고 월·금은 휴무입니다.',
-          w: '08:00~11:00 (월·금 휴무)' },
+          w: '화~목·토·일 오전만 (여름 07:30~10:30) · 무료', dur: '1시간 30분 (대기 포함)', mv: '그랩 15분' },
         { n: '롯데센터 하노이 전망대', c: 'sight', lat: 21.0323, lng: 105.8126,
           d: '65층 전망대(하노이 스카이). 유리 바닥 스카이워크에서 시내·서호가 한눈에 보입니다. 어른 230,000동, 아이(3~12세) 170,000동.',
-          w: '09:30~22:30 · 한낮 더위 피하기' },
+          w: '09:30~22:30 · 가족 동반 시 아이 50% 할인', dur: '1시간 30분', mv: '그랩 15분' },
         { n: '서호', c: 'sight', lat: 21.0580, lng: 105.8140,
           d: '호수 둘레에 카페와 산책로가 이어집니다. 해 질 무렵 바람이 시원해요.',
-          w: '17:30~19:00' }
+          w: '17:30~19:00', dur: '1시간', mv: '그랩 10분' }
       ]
     },
     {
       id: 'd5', tab: 'Day 5', date: '7/28 (수)', color: '#7c5cc4',
       title: 'Day 5 · 7/28 (수) 하롱베이',
+      head: '하롱베이 크루즈',
+      theme: '7/28 (수) · 차로 2시간 30분, 배 위에서 1박',
       blurb: '하노이에서 차로 2시간 30분. 뚜안쩌우 선착장에서 크루즈에 올라 하루를 배 위에서 보냅니다.',
       center: [20.990, 106.930], zoom: 10,
+      draft: '확정 후 채우기: 크루즈 이름 / 선실 / 픽업 시간',
+      time: [
+        { t: '07:30', b: '조식 후 출발', s: '뚜안쩌우 선착장으로' },
+        { t: '11:30', b: '크루즈 탑승', s: '여권·예약 확인, 가족 선실' },
+        { t: '12:30', b: '선상 점심', s: '해산물 위주, 아이 메뉴 확인' },
+        { t: '15:00', b: '카약 · 동굴 탐방', s: '구명조끼 필수, 아이는 보호자와' },
+        { t: '18:00', b: '선상 일몰 · 저녁', s: '갑판에서 노을, 이른 취침' }
+      ],
       spots: [
         { n: '하노이 숙소 출발', c: 'move', lat: 21.0288, lng: 105.8524,
           d: '07:30 숙소에서 뚜안쩌우 선착장으로 출발. 차로 2시간 30분, 중간에 휴게소 한 번 들릅니다.',
-          w: '07:30 출발' },
+          w: '07:30 출발', dur: '2시간 30분', mv: '차(리무진 셔틀)' },
         { n: '뚜안쩌우 선착장', c: 'move', lat: 20.9226, lng: 106.9907,
           d: '하롱베이 크루즈 출발지. 하노이에서 차로 2시간 30분 걸립니다.',
-          w: '11:30 탑승 전 도착' },
+          w: '11:30 탑승 전 도착 · 12:00~12:30 체크인', dur: '1시간', mv: '셔틀 하차 후 도보' },
         { n: '하롱베이', c: 'sight', lat: 20.9084, lng: 107.0683,
           d: '유네스코 세계유산. 1박 크루즈로 일몰과 일출을 배 위에서 봅니다.',
-          w: '1박 2일 크루즈' }
+          w: '1박 2일 크루즈 · 입장료 2번 코스 250,000동', dur: '1박 2일', mv: '크루즈' }
       ]
     },
     {
       id: 'd6', tab: 'Day 6', date: '7/29 (목)', color: '#d2649a',
       title: 'Day 6 · 7/29 (목) 복귀 & 아쿠아리움',
+      head: '복귀 &amp; 아쿠아리움',
+      theme: '7/29 (목) · 실내에서 더위 식히기',
       blurb: '크루즈에서 내려 하노이로. 오후에는 롯데몰 웨스트레이크의 실내 아쿠아리움에서 더위를 피합니다.',
       center: [21.067, 105.813], zoom: 13,
+      draft: '확정 후 채우기: 아쿠아리움 티켓 / 저녁 식당',
+      time: [
+        { t: '07:00', b: '크루즈 조식 · 일출', s: '갑판에서 아침, 짐 정리' },
+        { t: '10:30', b: '하선 → 하노이로', s: '차로 2시간 30분' },
+        { t: '13:30', b: '점심 · 숙소 체크인', s: '짐 풀고 잠깐 쉬기' },
+        { t: '15:00', b: '롯데월드 아쿠아리움', s: '지하 1~2층, 9:30~22:00' },
+        { t: '18:30', b: '저녁 · 서호 산책', s: '해 진 뒤 선선해져요' }
+      ],
       spots: [
         { n: '크루즈 하선 · 하노이로', c: 'move', lat: 20.9226, lng: 106.9907,
           d: '07:00 조식 후 갑판에서 일출, 10:30 하선해 하노이로 돌아옵니다(2시간 30분).',
-          w: '07:00 조식 · 10:30 하선' },
+          w: '07:00 조식 · 10:30 하선', dur: '2시간 30분', mv: '차(셔틀)' },
         { n: '서호·롯데몰 숙소 구역', c: 'stay', lat: 21.0740, lng: 105.8112,
           d: '6~7일 차 2박은 서호·롯데몰 쪽. 아쿠아리움·마트·식당이 걸어서 5분이라 아이와 편합니다.',
-          w: '13:30 체크인' },
+          w: '13:30 체크인', dur: '1시간', mv: '도보 5분' },
         { n: '롯데월드 아쿠아리움 하노이', c: 'sight', lat: 21.0760, lng: 105.8125,
           d: '롯데몰 웨스트레이크 지하 1~2층. 수족관·해양생물 프로그램이 있고 실내라 더위 걱정이 없어요.',
-          w: '09:30~22:00 (입장 마감 21:00)' },
+          w: '09:30~22:00(입장 마감 21:00) · 외국인 어른 450,000동, 아이(80~140cm) 300,000동', dur: '2시간', mv: '도보 5분' },
         { n: '서호 산책', c: 'sight', lat: 21.0580, lng: 105.8140,
           d: '아쿠아리움에서 차로 10분. 저녁 바람 쐬며 호수 한 바퀴.',
-          w: '18:00~19:30' }
+          w: '18:00~19:30', dur: '1시간', mv: '도보·그랩 10분' }
       ]
     },
     {
       id: 'd7', tab: 'Day 7', date: '7/30 (금)', color: '#5f8b3a',
       title: 'Day 7 · 7/30 (금) 닌빈 짱안',
+      head: '닌빈 짱안 보트',
+      theme: '7/30 (금) · 오전 보트, 오후 휴식',
       blurb: '아침 일찍 닌빈으로 내려가 짱안 보트를 타고, 오후에는 하노이로 돌아와 쉬는 날입니다.',
       center: [20.620, 105.900], zoom: 9,
+      draft: '확정 후 채우기: 보트 투어 예약 / 점심 식당',
+      time: [
+        { t: '07:00', b: '출발', s: '닌빈까지 차로 2시간' },
+        { t: '09:30', b: '짱안 보트 투어', s: '동굴·절경, 2~3시간 (아이 구명조끼)' },
+        { t: '13:00', b: '점심 · 하노이로', s: '차로 2시간, 아이 낮잠' },
+        { t: '16:00', b: '숙소 수영장 · 휴식', s: '여행 마지막 여유' },
+        { t: '19:00', b: '마지막 저녁', s: '가족이 좋아한 메뉴로 한 번 더' }
+      ],
       spots: [
         { n: '하노이 숙소 출발', c: 'move', lat: 21.0740, lng: 105.8112,
           d: '07:00 닌빈으로 출발. 차로 2시간, 아이 낮잠 시간으로 쓰기 좋아요.',
-          w: '07:00 출발' },
+          w: '07:00 출발', dur: '2시간', mv: '차(그랩·투어 차량)' },
         { n: '짱안 보트 선착장', c: 'sight', lat: 20.2527, lng: 105.9181,
           d: '동굴과 물길을 배로 도는 코스. 2~3시간 걸리고 아이 구명조끼를 챙겨 주세요.',
-          w: '07:00~17:00 · 오전 추천' },
+          w: '07:00~17:00 · 어른 300,000동, 1~1.3m 150,000동', dur: '3시간', mv: '보트' },
         { n: '닌빈 시내', c: 'move', lat: 20.2506, lng: 105.9745,
           d: '점심을 먹고 하노이로 돌아가는 길. 차로 2시간입니다.',
-          w: '점심 12:30~13:30' },
+          w: '점심 12:30~13:30', dur: '1시간', mv: '차 2시간' },
         { n: '하노이 숙소 복귀', c: 'move', lat: 21.0740, lng: 105.8112,
           d: '16:00 숙소로 돌아와 수영장·휴식. 여행 마지막 여유 시간입니다.',
-          w: '16:00 복귀' }
+          w: '16:00 복귀', dur: '여유 시간', mv: '도보' }
       ]
     },
     {
       id: 'd8', tab: 'Day 8', date: '7/31 (토)', color: '#8a6a4f',
       title: 'Day 8 · 7/31 (토) 쇼핑 & 귀국',
+      head: '쇼핑 &amp; 귀국',
+      theme: '7/31 (토) · 쇼핑은 짧게, 공항은 여유 있게',
       blurb: '동쑤언 시장에서 기념품을 사고 공항으로. 국제선은 2시간 30분 전 도착이 안전합니다.',
       center: [21.060, 105.840], zoom: 12,
+      draft: '확정 후 채우기: 귀국편 시각 / 공항 이동 수단',
+      time: [
+        { t: '08:30', b: '조식 · 체크아웃', s: '짐은 호텔에 맡기고 가볍게' },
+        { t: '09:30', b: '동쑤언 시장', s: '커피·건과일·기념품, 흥정은 짧게' },
+        { t: '12:00', b: '점심 · 공항 이동', s: '시내에서 40~50분' },
+        { t: '15:30', b: '노이바이 공항 도착', s: '국제선 2시간 30분 전' },
+        { t: '18:00', b: '귀국편 탑승', s: '김해 도착은 8/1(일) 새벽 (예시)' }
+      ],
       spots: [
         { n: '숙소 체크아웃', c: 'stay', lat: 21.0740, lng: 105.8112,
           d: '08:30 조식 후 체크아웃. 짐은 호텔에 맡기고 가볍게 나섭니다.',
-          w: '08:30 체크아웃' },
+          w: '08:30 체크아웃', dur: '30분', mv: '도보' },
         { n: '동쑤언 시장', c: 'food', lat: 21.0383, lng: 105.8497,
           d: '하노이 최대 재래시장. 커피·건과일·기념품을 여기서 많이 삽니다.',
-          w: '06:00~18:00 · 오전 추천' },
+          w: '06:00~18:00 · 오전 추천', dur: '1시간 30분', mv: '그랩 10분' },
         { n: '노이바이 국제공항', c: 'airport', lat: 21.2189, lng: 105.8045,
           d: '귀국편이 뜨는 공항. 시내에서 40~50분 걸리니 일찍 출발하세요.',
-          w: '출발 2시간 30분 전 도착' }
+          w: '출발 2시간 30분 전 도착', dur: '40~50분 이동', mv: '차(그랩)' }
       ]
     }
   ];
@@ -2920,8 +3478,366 @@
     });
 
     window.addEventListener('scroll', function () {
-      if (window.scrollY < 200) setCurrent('#map');
+      if (window.scrollY < 200) setCurrent('#summary');
     }, { passive: true });
+  }
+
+  /* ============================================================
+     9-1. 일정 데이터(DAYS) 한 곳에서 — 일정 카드 · 요약표 · 요약 이미지
+     ============================================================ */
+
+  function htmlToText(s) {
+    var t = document.createElement('textarea');
+    t.innerHTML = String(s == null ? '' : s);
+    return t.value;
+  }
+
+  /* 일정 탭의 Day 카드도 DAYS에서 그립니다 (일정을 고치면 여기도 같이 바뀜) */
+  function renderDayCards() {
+    var host = $('#dayCards');
+    if (!host || !DAYS.length) return;
+    host.innerHTML = DAYS.map(function (d) {
+      var rows = d.time.map(function (it) {
+        return '<li><span class="t">' + esc(it.t) + '</span><span class="what"><b>' + it.b + '</b><span>' + it.s + '</span></span></li>';
+      }).join('');
+      return '<article class="day card" style="--day:' + d.color + '">' +
+        '<h3><span class="n">DAY ' + d.tab.replace(/[^0-9]/g, '') + '</span> ' + d.head + '</h3>' +
+        '<div class="theme">' + d.theme + '</div>' +
+        '<ul class="time">' + rows + '</ul>' +
+        '<div class="draft">' + esc(d.draft) + '</div>' +
+        '</article>';
+    }).join('');
+  }
+
+  /* 요약 탭 — Day/날짜 · 장소 · 소요시간 · 이동수단 · 참고사항 */
+  function renderSummary() {
+    var host = $('#sumBody');
+    if (!host || !DAYS.length) return;
+    host.innerHTML = DAYS.map(function (d) {
+      var rows = d.spots.map(function (s, i) {
+        return '<tr>' +
+          '<th scope="row" class="sum-place"><span class="sum-idx">' + (i + 1) + '</span>' + esc(s.n) + '</th>' +
+          '<td data-label="소요">' + esc(s.dur || '—') + '</td>' +
+          '<td data-label="이동">' + esc(s.mv || '—') + '</td>' +
+          '<td data-label="참고">' + esc(s.w || '') + '</td>' +
+          '</tr>';
+      }).join('');
+      return '<article class="sum-day" style="--day:' + d.color + '">' +
+        '<header class="sum-day__head">' +
+          '<span class="sum-day__n">' + esc(d.tab) + '</span>' +
+          '<span class="sum-day__date">' + esc(d.date) + '</span>' +
+          '<span class="sum-day__title">' + d.head + '</span>' +
+        '</header>' +
+        '<table class="sum-table">' +
+          '<caption class="sr-only">' + esc(htmlToText(d.title)) + ' 일정 요약</caption>' +
+          '<thead><tr><th scope="col">장소</th><th scope="col">소요시간</th><th scope="col">이동수단</th><th scope="col">참고사항</th></tr></thead>' +
+          '<tbody>' + rows + '</tbody>' +
+        '</table>' +
+        '</article>';
+    }).join('');
+  }
+
+  /* ---- 폰 세로 화면용 요약 PNG (canvas) ---- */
+  var sumPng = { blob: null, url: null };
+
+  function buildSummaryCanvas() {
+    var W = 1080, PAD = 44, CW = W - PAD * 2;
+    var SANS = '"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif';
+    var SERIF = '"Noto Serif KR","Apple SD Gothic Neo",serif';
+    var INK = '#2b2723', SOFT = '#5f574e', FAINT = '#8b7d68', SEA = '#0f6f6a', LINE = '#e7d9c4';
+    var heights = [];
+
+    function f(size, weight, family) {
+      return (weight || 400) + ' ' + size + 'px ' + (family || SANS);
+    }
+    function roundRect(ctx, x, y, w, h, r) {
+      var rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.lineTo(x + w - rr, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+      ctx.lineTo(x + w, y + h - rr);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+      ctx.lineTo(x + rr, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+      ctx.lineTo(x, y + rr);
+      ctx.quadraticCurveTo(x, y, x + rr, y);
+      ctx.closePath();
+    }
+    function wrap(ctx, text, maxW, maxLines) {
+      var words = String(text == null ? '' : text).split(' ');
+      var lines = [], line = '', i;
+      for (i = 0; i < words.length; i++) {
+        var trial = line ? line + ' ' + words[i] : words[i];
+        if (ctx.measureText(trial).width <= maxW || !line) line = trial;
+        else { lines.push(line); line = words[i]; }
+      }
+      if (line) lines.push(line);
+      var out = [];
+      lines.forEach(function (l) {
+        if (ctx.measureText(l).width <= maxW) { out.push(l); return; }
+        var cur = '';
+        for (var k = 0; k < l.length; k++) {
+          var t = cur + l.charAt(k);
+          if (ctx.measureText(t).width <= maxW || !cur) cur = t;
+          else { out.push(cur); cur = l.charAt(k); }
+        }
+        if (cur) out.push(cur);
+      });
+      if (maxLines && out.length > maxLines) {
+        var cut = out.slice(0, maxLines);
+        cut[maxLines - 1] = cut[maxLines - 1].replace(/.$/, '…');
+        return cut;
+      }
+      return out;
+    }
+
+    function layout(ctx, draw) {
+      var x = PAD, y = PAD;
+
+      /* 헤더 */
+      var hh = 216;
+      if (draw) {
+        var g = ctx.createLinearGradient(x, y, x + CW, y + hh);
+        g.addColorStop(0, '#0b4f4a'); g.addColorStop(.55, '#0f6f6a'); g.addColorStop(1, '#12867e');
+        roundRect(ctx, x, y, CW, hh, 30); ctx.fillStyle = g; ctx.fill();
+        ctx.beginPath(); ctx.arc(x + CW - 92, y + 42, 76, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,217,138,.16)'; ctx.fill();
+      }
+      ctx.textBaseline = 'top';
+      ctx.textAlign = 'left';
+      ctx.font = f(23, 800); ctx.fillStyle = '#ffd98a';
+      if (draw) ctx.fillText('2027 하노이 · 하롱베이 가족여행', x + 38, y + 30);
+      ctx.font = f(52, 800, SERIF); ctx.fillStyle = '#ffffff';
+      if (draw) ctx.fillText('7박 8일 일정 요약', x + 36, y + 62);
+      ctx.font = f(24, 600); ctx.fillStyle = 'rgba(255,255,255,.92)';
+      if (draw) ctx.fillText('2027.7.24(토) – 7.31(토) · 3인 가족 · 초등 아이 동반', x + 38, y + 136);
+      ctx.font = f(21, 500); ctx.fillStyle = 'rgba(255,255,255,.72)';
+      if (draw) ctx.fillText('하롱베이 1박 포함 · 요금·운영시간 2026.10~12 확인 기준', x + 38, y + 170);
+      y += hh + 26;
+
+      /* Day 카드 */
+      DAYS.forEach(function (d, di) {
+        var y0 = y;
+        var cy = y0 + 22;
+        var textL = x + 40, textW = CW - 78;
+
+        /* 측정용: 내용 높이 먼저 계산 */
+        var probe = y0 + 22;
+        ctx.font = f(26, 800);
+        var wDay = ctx.measureText(d.tab.toUpperCase()).width;
+        ctx.font = f(22, 700);
+        var wDate = ctx.measureText(d.date).width;
+        if (wDay + 14 + wDate > textW) probe += 30;
+        probe += 38;
+        ctx.font = f(31, 700, SERIF);
+        var headLines = wrap(ctx, htmlToText(d.head), textW, 2);
+        probe += headLines.length * 42 + 8 + 18;
+        d.spots.forEach(function (s) {
+          ctx.font = f(29, 700);
+          var pl = wrap(ctx, s.n, textW, 2);
+          probe += pl.length * 38;
+          probe += 30;
+          ctx.font = f(23, 400);
+          var nl = wrap(ctx, s.w, textW, 2);
+          probe += nl.length * 30;
+          probe += 18;
+        });
+        var cardH = probe - y0 + 10;
+        heights[di] = cardH;
+
+        if (draw) {
+          ctx.save();
+          ctx.shadowColor = 'rgba(60,45,25,.10)';
+          ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
+          roundRect(ctx, x, y0, CW, cardH, 24); ctx.fillStyle = '#ffffff'; ctx.fill();
+          ctx.restore();
+          roundRect(ctx, x, y0, CW, cardH, 24); ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.stroke();
+          roundRect(ctx, x + 12, y0 + 14, 10, cardH - 28, 5); ctx.fillStyle = d.color; ctx.fill();
+        }
+
+        /* Day 헤더 */
+        ctx.textAlign = 'left';
+        ctx.font = f(26, 800); ctx.fillStyle = d.color;
+        if (draw) ctx.fillText(d.tab.toUpperCase(), textL, cy);
+        if (wDay + 14 + wDate > textW) {
+          cy += 30;
+          ctx.font = f(22, 700); ctx.fillStyle = FAINT;
+          if (draw) ctx.fillText(d.date, textL, cy);
+        } else {
+          ctx.font = f(22, 700); ctx.fillStyle = FAINT;
+          if (draw) ctx.fillText(d.date, textL + wDay + 14, cy + 2);
+        }
+        cy += 38;
+        ctx.font = f(31, 700, SERIF); ctx.fillStyle = INK;
+        headLines.forEach(function (l) {
+          if (draw) ctx.fillText(l, textL, cy);
+          cy += 42;
+        });
+        cy += 8;
+        if (draw) {
+          ctx.beginPath(); ctx.moveTo(textL, cy); ctx.lineTo(x + CW - 36, cy);
+          ctx.strokeStyle = '#f0e6d6'; ctx.lineWidth = 2; ctx.stroke();
+        }
+        cy += 18;
+
+        /* 장소들 */
+        d.spots.forEach(function (s, i) {
+          if (draw) {
+            ctx.beginPath(); ctx.arc(textL - 16, cy + 16, 6, 0, Math.PI * 2);
+            ctx.fillStyle = d.color; ctx.fill();
+          }
+          ctx.font = f(29, 700); ctx.fillStyle = INK;
+          var pl = wrap(ctx, s.n, textW, 2);
+          pl.forEach(function (l) { if (draw) ctx.fillText(l, textL, cy); cy += 38; });
+
+          ctx.font = f(23, 700); ctx.fillStyle = SEA;
+          if (draw) ctx.fillText(s.dur + '  ·  ' + s.mv, textL, cy + 2);
+          cy += 30;
+
+          ctx.font = f(23, 400); ctx.fillStyle = SOFT;
+          var nl = wrap(ctx, s.w, textW, 2);
+          nl.forEach(function (l) { if (draw) ctx.fillText(l, textL, cy); cy += 30; });
+          cy += 18;
+        });
+
+        y = y0 + cardH + 20;
+      });
+
+      /* 푸터 */
+      y += 4;
+      ctx.font = f(21, 600); ctx.fillStyle = FAINT;
+      if (draw) ctx.fillText('일정이 바뀌면 이 페이지의 요약 탭에서 다시 저장하세요.', x + 2, y);
+      y += 30;
+      ctx.font = f(20, 500); ctx.fillStyle = '#a2937c';
+      if (draw) ctx.fillText('hamting23-jpg.github.io/vietnam-family-trip · 지도·일정은 여행 중에도 열려요', x + 2, y);
+      y += 26;
+      return y;
+    }
+
+    var probeCanvas = document.createElement('canvas');
+    var probeCtx = probeCanvas.getContext('2d');
+    var total = layout(probeCtx, false);
+
+    var canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = Math.ceil(total + PAD);
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fdf8f0';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    layout(ctx, true);
+    return canvas;
+  }
+
+  function fontsReady() {
+    var jobs = [];
+    if (document.fonts && document.fonts.load) {
+      [
+        '800 52px "Noto Serif KR"',
+        '700 31px "Noto Serif KR"',
+        '800 26px "Pretendard Variable"',
+        '700 29px "Pretendard Variable"',
+        '400 23px "Pretendard Variable"'
+      ].forEach(function (spec) {
+        try { jobs.push(document.fonts.load(spec, '가나다 ABC 123')); } catch (e) {}
+      });
+    }
+    if (document.fonts && document.fonts.ready) jobs.push(document.fonts.ready);
+    return Promise.all(jobs).catch(function () {});
+  }
+
+  function openSummaryModal(url) {
+    var modal = $('#sumModal');
+    var img = $('#sumModalImg');
+    var share = $('#sumModalShare');
+    if (!modal || !img) return;
+    img.src = url;
+    if (share) {
+      var canShare = false;
+      try {
+        canShare = !!(navigator.canShare && window.File && navigator.canShare({
+          files: [new File([sumPng.blob], 'a.png', { type: 'image/png' })]
+        }));
+      } catch (e) { canShare = false; }
+      share.hidden = !canShare;
+    }
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSummaryModal() {
+    var modal = $('#sumModal');
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function saveSummaryImage() {
+    var btn = $('#saveSummaryPng');
+    if (!btn) return;
+    var label = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', label);
+    btn.disabled = true;
+    btn.textContent = '🖼 이미지 만드는 중…';
+
+    fontsReady().then(function () {
+      var canvas = buildSummaryCanvas();
+      window.__summaryCanvas = canvas;
+      return new Promise(function (resolve) { canvas.toBlob(resolve, 'image/png'); });
+    }).then(function (blob) {
+      btn.disabled = false;
+      btn.textContent = label;
+      if (!blob) {
+        showToast('이미지를 만들지 못했어요. 잠시 후 다시 눌러 주세요.');
+        return;
+      }
+      sumPng.blob = blob;
+      if (sumPng.url) URL.revokeObjectURL(sumPng.url);
+      sumPng.url = URL.createObjectURL(blob);
+
+      var a = document.createElement('a');
+      a.href = sumPng.url;
+      a.download = '하노이_7박8일_일정요약.png';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      openSummaryModal(sumPng.url);
+      showToast('요약 이미지를 만들었어요. 저장이 안 됐다면 사진을 길게 눌러 저장하세요.');
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = label;
+      showToast('이미지를 만들지 못했어요. 잠시 후 다시 눌러 주세요.');
+    });
+  }
+
+  function initSummaryImage() {
+    var btn = $('#saveSummaryPng');
+    if (btn) btn.addEventListener('click', saveSummaryImage);
+
+    var modal = $('#sumModal');
+    if (modal) {
+      modal.addEventListener('click', function (e) {
+        if (e.target.closest('[data-sumclose]')) closeSummaryModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeSummaryModal();
+      });
+    }
+
+    var share = $('#sumModalShare');
+    if (share) {
+      share.addEventListener('click', function () {
+        if (!sumPng.blob) return;
+        var file = new File([sumPng.blob], '하노이_7박8일_일정요약.png', { type: 'image/png' });
+        navigator.share({
+          files: [file],
+          title: '하노이 7박 8일 일정 요약',
+          text: '2027.7.24–7.31 · 3인 가족 · 하롱베이 1박'
+        }).catch(function () {});
+      });
+    }
   }
 
   /* ============================================================
@@ -2930,6 +3846,9 @@
   function boot() {
     buildLegend();
     buildTabs();
+    renderDayCards();
+    renderSummary();
+    initSummaryImage();
     initMap();
     initSpotList();
     initFx();
