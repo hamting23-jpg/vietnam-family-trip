@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>2027 휴가 여행 초이스</title>
-<meta name="description" content="2027년 7월 24일~31일, 7박 8일 가족여행 선택 페이지. 🇻🇳 하노이·하롱베이와 🇹🇭 치앙마이 두 여행을 한 앱에서 비교하고 고릅니다. 일정 요약표와 저장용 이미지, 최신 명소 사진·입장료, 일자별 동선 지도, 숙소 비교, 3인 예상 경비 계산기, 동·바트 환율, 현지 회화, 준비물 체크리스트까지 한 페이지에.">
+<meta name="description" content="2027년 7월 24일~31일, 7박 8일 가족여행 선택 페이지. 🇻🇳 하노이·하롱베이, 🇹🇭 치앙마이, 🇮🇹 이탈리아(로마·피렌체·피사·베네치아) 세 여행을 한 앱에서 비교하고 고릅니다. 일정 요약표와 저장용 이미지, 최신 명소 사진·입장료, 일자별 동선 지도, 숙소 비교, 3인 예상 경비 계산기, 동·바트·유로 환율, 현지 회화, 준비물 체크리스트까지 한 페이지에.">
 <meta name="theme-color" content="#0b4f4a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="2027 휴가 여행 초이스 · 하노이 / 치앙마이">
-<meta property="og:description" content="7박 8일, 3명·초등 아이 동반. 하노이와 치앙마이 두 여행을 한 앱에서 비교하고 고르세요.">
+<meta property="og:title" content="2027 휴가 여행 초이스 · 하노이 / 치앙마이 / 이탈리아">
+<meta property="og:description" content="7박 8일, 3명·초등 아이 동반. 하노이와 치앙마이, 이탈리아 세 여행을 한 앱에서 비교하고 고르세요.">
 <meta property="og:url" content="https://hamting23-jpg.github.io/vietnam-family-trip/">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -984,6 +984,7 @@
     border-bottom:1px solid rgba(255,255,255,.12);
   }
   body[data-dest="chiangmai"] .destbar{background:linear-gradient(180deg,#124a37,#1f7a57)}
+  body[data-dest="italy"] .destbar{background:linear-gradient(180deg,#742810,#a1442a)}
   .destbar__inner{
     max-width:var(--wrap);margin:0 auto;padding:.42rem .8rem;
     display:flex;align-items:center;gap:.6rem;flex-wrap:nowrap;
@@ -1008,6 +1009,7 @@
   .dest-btn:hover{background:rgba(255,255,255,.16)}
   .dest-btn.is-on{background:#fff;color:#0b4f4a;box-shadow:0 4px 14px rgba(0,0,0,.22)}
   body[data-dest="chiangmai"] .dest-btn.is-on{color:#14523c}
+  body[data-dest="italy"] .dest-btn.is-on{color:#7a2f16}
   .dest-compare{
     display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap;flex:0 0 auto;
     color:#fff;font-size:.78rem;font-weight:900;background:rgba(255,255,255,.14);
@@ -1016,12 +1018,18 @@
   .dest-compare:hover{text-decoration:none;background:rgba(255,255,255,.22)}
   .dc-short{display:none}
   @media (max-width:760px){
-    .destbar__inner{padding:.36rem .55rem;gap:.4rem}
+    .destbar__inner{padding:.34rem .35rem;gap:.3rem}
     .destbar__label{display:none}
-    .dest-btn{font-size:.84rem;padding:.4rem .8rem;min-height:40px}
-    .dest-compare{padding:.38rem .62rem;font-size:.74rem}
+    .dest-switch{gap:.15rem;padding:.16rem}
+    .dest-btn{font-size:.8rem;padding:.34rem .5rem;min-height:38px;gap:.2rem}
+    .dest-btn .flag{font-size:.95rem}
+    .dest-compare{padding:.32rem .48rem;font-size:.7rem;gap:.2rem}
     .dc-long{display:none}
     .dc-short{display:inline}
+  }
+  @media (max-width:340px){
+    .dest-btn{font-size:.74rem;padding:.3rem .38rem}
+    .dest-compare{padding:.3rem .4rem;font-size:.66rem}
   }
 
   section{scroll-margin-top:calc(var(--navH, 96px) + 12px)}
@@ -1080,11 +1088,67 @@
     }
   }
 
-  /* ---------- 두 여행 한눈에 비교 ---------- */
-  .cmp-cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));margin-bottom:1.1rem}
+  /* ---------- 이탈리아 테마 (로마 트라버틴 · 테라코타 · 토스카나 올리브 톤) ---------- */
+  body[data-dest="italy"]{
+    --sand:#fdf7ee;
+    --sand-2:#f7ecdc;
+    --line:#e9d7be;
+    --linesoft:#f2e6d3;
+    --ink:#2c241b;
+    --ink-soft:#5e5142;
+    --ink-faint:#9b886e;
+    --sea:#a1442a;
+    --sea-2:#c26a1b;
+    --sea-ink:#7a2f16;
+    --coral:#c0703c;
+    --sun:#d9a43b;
+  }
+  body[data-dest="italy"]{
+    background-color:#fdf7ee;
+    background-image:
+      radial-gradient(110% 60% at 100% 0, rgba(193,106,27,.14), rgba(193,106,27,0) 60%),
+      radial-gradient(90% 50% at 0 30%, rgba(102,112,47,.12), rgba(102,112,47,0) 60%),
+      linear-gradient(180deg,#fdf7ee 0%,#fbf2e3 100%);
+    background-attachment:fixed;
+  }
+  body[data-dest="italy"] section.alt{background:linear-gradient(180deg,rgba(255,250,242,.94),rgba(253,247,238,.94))}
+  body[data-dest="italy"] .hero{
+    background-color:#7e2f17;
+    background-image:
+      linear-gradient(100deg,rgba(48,20,10,.9) 0%,rgba(48,20,10,.62) 42%,rgba(48,20,10,.1) 76%,rgba(48,20,10,.4) 100%),
+      linear-gradient(180deg,rgba(48,20,10,.28) 0%,rgba(48,20,10,.02) 40%,rgba(48,20,10,.58) 100%),
+      url("assets/hero-italy.jpg");
+    background-size:auto,auto,cover;
+    background-position:center,center,right 58%;
+    background-repeat:no-repeat,no-repeat,no-repeat;
+  }
+  body[data-dest="italy"] .hero__wave path{fill:#fdf7ee}
+  body[data-dest="italy"] .stay__tags i{color:#7a4a2a;background:#fbf1e4;border-color:#eed9c0}
+  body[data-dest="italy"] .stay__pick{color:#6b3b20;background:linear-gradient(135deg,#fbf1e4,#fdf8ef);border-color:#ecd5ba}
+  body[data-dest="italy"] .spot__badge{background:rgba(122,47,22,.84)}
+  body[data-dest="italy"] .tl__d{background:#fbf0e3}
+  body[data-dest="italy"] .timeline::before{background:linear-gradient(180deg,var(--sea-2),#f0dcc6 85%,rgba(240,220,198,0))}
+  body[data-dest="italy"] .tl::before{box-shadow:0 0 0 3px #fdf8f0}
+  body[data-dest="italy"] .tl--now::before{box-shadow:0 0 0 3px #f6e3d2}
+  body[data-dest="italy"] #phrase{
+    background:linear-gradient(168deg,#fbf0df 0%,#fdf7ee 46%,#eef0dc 100%);
+  }
+  @media (max-width:640px){
+    body[data-dest="italy"] .hero{
+      background-image:
+        linear-gradient(180deg,rgba(42,18,8,.74) 0%,rgba(42,18,8,.52) 26%,rgba(42,18,8,.3) 50%,rgba(42,18,8,.82) 100%),
+        url("assets/hero-italy-mobile.jpg");
+      background-size:auto,cover;
+      background-position:center,center 38%;
+    }
+  }
+
+  /* ---------- 세 여행 한눈에 비교 ---------- */
+  .cmp-cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-bottom:1.1rem}
   .cmp-card{padding:1.05rem 1.1rem 1.15rem;border-top:4px solid var(--sea);display:flex;flex-direction:column;gap:.45rem}
   .cmp-card--vn{border-top-color:#0f6f6a}
   .cmp-card--th{border-top-color:#c9681c}
+  .cmp-card--it{border-top-color:#a1442a}
   .cmp-card__flag{font-size:1.6rem;line-height:1}
   .cmp-card h3{margin:.1rem 0 0;font-family:var(--serif);font-size:1.08rem;letter-spacing:-.01em}
   .cmp-card p{margin:0;font-size:.82rem;color:var(--ink-soft);line-height:1.6}
@@ -1093,16 +1157,17 @@
   .cmp-card .btn{margin-top:auto;align-self:flex-start}
   .cmp-rows{display:grid;gap:.6rem}
   .cmp-row{
-    display:grid;grid-template-columns:8.6rem minmax(0,1fr) minmax(0,1fr);gap:.7rem;align-items:stretch;
-    background:#fff;border:1px solid var(--line);border-radius:16px;padding:.72rem .8rem;box-shadow:var(--shadow-sm);
+    display:grid;grid-template-columns:7.2rem minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:.55rem;align-items:stretch;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:.72rem .75rem;box-shadow:var(--shadow-sm);
   }
-  .cmp-k{font-weight:900;font-size:.84rem;color:var(--sea-ink);display:flex;align-items:center;gap:.35rem}
-  .cmp-v{font-size:.83rem;color:var(--ink-soft);line-height:1.55;background:#fbf7ee;border-radius:10px;padding:.5rem .6rem;min-width:0}
-  .cmp-v b{display:block;margin-bottom:.12rem;font-size:.79rem;color:var(--ink)}
+  .cmp-k{font-weight:900;font-size:.82rem;color:var(--sea-ink);display:flex;align-items:center;gap:.3rem}
+  .cmp-v{font-size:.8rem;color:var(--ink-soft);line-height:1.55;background:#fbf7ee;border-radius:10px;padding:.5rem .55rem;min-width:0}
+  .cmp-v b{display:block;margin-bottom:.12rem;font-size:.77rem;color:var(--ink)}
   .cmp-v--vn b{color:#0b4f4a}
   .cmp-v--th b{color:#8a4a12}
+  .cmp-v--it b{color:#7a2f16}
   .cmp-v em{font-style:normal;font-weight:800;color:var(--ink)}
-  @media (max-width:760px){
+  @media (max-width:900px){
     .cmp-row{grid-template-columns:1fr;gap:.45rem;padding:.65rem .7rem}
     .cmp-k{padding:.05rem .1rem}
   }
@@ -1121,8 +1186,9 @@
       <div class="dest-switch" role="group" aria-label="여행지 선택">
         <button class="dest-btn is-on" type="button" data-dest="hanoi" aria-pressed="true"><span class="flag" aria-hidden="true">🇻🇳</span>하노이</button>
         <button class="dest-btn" type="button" data-dest="chiangmai" aria-pressed="false"><span class="flag" aria-hidden="true">🇹🇭</span>치앙마이</button>
+        <button class="dest-btn" type="button" data-dest="italy" aria-pressed="false"><span class="flag" aria-hidden="true">🇮🇹</span>이탈리아</button>
       </div>
-      <a class="dest-compare" href="#compare"><span aria-hidden="true">⚖️</span><span class="dc-long">두 곳 비교</span><span class="dc-short">비교</span></a>
+      <a class="dest-compare" href="#compare"><span aria-hidden="true">⚖️</span><span class="dc-long">세 곳 비교</span><span class="dc-short">비교</span></a>
     </div>
   </div>
   <nav class="tabs" aria-label="페이지 목차">
@@ -1181,13 +1247,13 @@
   </div>
 </section>
 
-<!-- ================= 두 여행 비교 ================= -->
+<!-- ================= 세 여행 비교 ================= -->
 <section id="compare">
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Compare</span>
-      <h2>하노이 vs 치앙마이, 가족이 고르기 쉽게 한눈에</h2>
-      <p>같은 날짜(2027.7.24–7.31, 7박 8일)로 두 곳 모두 짜 두었습니다. 아래에서 날씨·이동·예산·아이 코스를 나란히 보고, 가족 투표로 한 곳을 고르면 돼요.</p>
+      <h2>하노이 vs 치앙마이 vs 이탈리아, 가족이 고르기 쉽게 한눈에</h2>
+      <p>같은 날짜(2027.7.24–7.31, 7박 8일)로 세 곳 모두 짜 두었습니다. 아래에서 날씨·이동·예산·아이 코스를 나란히 보고, 가족 투표로 한 곳을 고르면 돼요.</p>
     </div>
 
     <div class="cmp-cards">
@@ -1213,6 +1279,17 @@
         </ul>
         <button class="btn btn--solid" type="button" data-goto-dest="chiangmai"><span class="flag">🇹🇭</span> 치앙마이 일정 보기</button>
       </article>
+      <article class="card cmp-card cmp-card--it">
+        <span class="cmp-card__flag" aria-hidden="true">🇮🇹</span>
+        <h3>이탈리아 · 로마→피렌체→피사→베네치아</h3>
+        <p>콜로세움과 바티칸의 로마, 르네상스 피렌체, 기울어진 탑의 피사, 물의 도시 베네치아를 고속열차로 잇는 7박 8일. 세 곳 중 가장 큰 여행이에요.</p>
+        <ul>
+          <li><b>아이 코스</b> 콜로세움·바티칸 박물관·다비드 상·피사의 사탑(251계단)·베네치아 곤돌라·젤라토 투어</li>
+          <li><b>분위기</b> 고대 유적·르네상스 미술·운하 도시, 7월 말 폭염(28~38℃, 한낮 35~40℃ 가능)</li>
+          <li><b>예산(표준)</b> 3인 약 <b>1,114만원</b></li>
+        </ul>
+        <button class="btn btn--solid" type="button" data-goto-dest="italy"><span class="flag">🇮🇹</span> 이탈리아 일정 보기</button>
+      </article>
     </div>
 
     <div class="cmp-rows">
@@ -1220,35 +1297,47 @@
         <div class="cmp-k">☀️ 날씨 (7월 말)</div>
         <div class="cmp-v cmp-v--vn"><b><span class="flag">🇻🇳</span> 하노이</b>33~36℃ 한여름 우기. 습도가 높고 소나기·태풍 변수. 오전 야외·한낮 실내 필수.</div>
         <div class="cmp-v cmp-v--th"><b><span class="flag">🇹🇭</span> 치앙마이</b>24~32℃ 우기. 비 오는 날이 약 19일이고 늦은 오후~저녁 스콜이 잦지만 금방 그침. 아침·저녁은 선선.</div>
+        <div class="cmp-v cmp-v--it"><b><span class="flag">🇮🇹</span> 이탈리아</b>평년 낮 최고 로마 31℃·피렌체 32℃·베네치아 28℃, 건조한 햇볕. 폭염 땐 35~40℃(2026년 7월 로마 35~38℃). 오전 야외·한낮 실내·저녁 산책.</div>
       </div>
       <div class="cmp-row">
-        <div class="cmp-k">✈️ 비행시간 · 편수</div>
+        <div class="cmp-k">✈️ 비행시간 · 경유</div>
         <div class="cmp-v cmp-v--vn"><b><span class="flag">🇻🇳</span> 하노이</b>김해–하노이 <em>직항 약 4시간 35분</em>. 비엣젯 직항 주간 운항(최저가 조회 중).</div>
         <div class="cmp-v cmp-v--th"><b><span class="flag">🇹🇭</span> 치앙마이</b>김해–치앙마이 <em>직항 약 6시간</em>. 2026.12 기준 에어부산·이스타항공 주 6~7회(2027 여름 스케줄·운임 미확인).</div>
+        <div class="cmp-v cmp-v--it"><b><span class="flag">🇮🇹</span> 이탈리아</b>김해–인천 1시간 10분 + 인천–로마 <em>직항 13시간 10분</em> = 총 17~19시간. 시차 7시간. 귀국은 베네치아 출발 환승 1회 또는 밀라노(MXP) 직항. 2027 여름 스케줄·운임 미확인.</div>
       </div>
       <div class="cmp-row">
         <div class="cmp-k">💰 예산 감각 (3인)</div>
         <div class="cmp-v cmp-v--vn"><b>🇻🇳 하노이 (표준 기준)</b>항공·숙소 6박·하롱베이 1박·식비·투어 포함 약 <em>585만원</em>. 알뜰 약 420만원~여유 807만원.</div>
         <div class="cmp-v cmp-v--th"><b>🇹🇭 치앙마이 (표준 기준)</b>항공·숙소 7박·식비·체험·이동 포함 약 <em>518만원</em>. 알뜰 약 354만원~여유 753만원.</div>
+        <div class="cmp-v cmp-v--it"><b>🇮🇹 이탈리아 (표준 기준)</b>항공·숙소 7박·고속열차·입장료·식비 포함 약 <em>1,114만원</em>. 알뜰 약 722만원~여유 1,568만원. 2027 여름 운임·요금 미확인 추정.</div>
       </div>
       <div class="cmp-row">
         <div class="cmp-k">🧒 아이 흥미 포인트</div>
         <div class="cmp-v cmp-v--vn"><b><span class="flag">🇻🇳</span> 하노이</b>탕롱 수상인형극(50분)·기찻길 마을·롯데 아쿠아리움·하롱베이 크루즈의 카약·동굴.</div>
         <div class="cmp-v cmp-v--th"><b><span class="flag">🇹🇭</span> 치앙마이</b>등 안 타는 코끼리 보호구역·나이트 사파리 트램·동물원 수족관 터널·호수 대나무 가옥·태국 쿠킹클래스.</div>
+        <div class="cmp-v cmp-v--it"><b><span class="flag">🇮🇹</span> 이탈리아</b>콜로세움 검투사 이야기·시스티나 천장화·미켈란젤로 다비드·피사 사탑 오르기(251계단)·곤돌라·매일 먹는 젤라토.</div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-k">🚉 이동 난이도</div>
+        <div class="cmp-v cmp-v--vn"><b><span class="flag">🇻🇳</span> 하노이 — 쉬움</b>직항 4시간 35분. 시내는 그랩·택시, 하롱베이만 차로 편도 2~2.5시간. 숙소 이동 2번.</div>
+        <div class="cmp-v cmp-v--th"><b><span class="flag">🇹🇭</span> 치앙마이 — 쉬움</b>직항 6시간. 시내 그랩 10~20분, 도이인타논만 차로 편도 2시간. 숙소 이동 1번.</div>
+        <div class="cmp-v cmp-v--it"><b><span class="flag">🇮🇹</span> 이탈리아 — 어려움</b>총 17~19시간 장거리·시차 7시간. 도시 간 고속열차 1.5~2시간으로 큰 짐 들고 <b>3개 도시</b> 이동. 계단·자갈길·폭염까지 — 셋 중 체력 소모가 가장 큼.</div>
       </div>
       <div class="cmp-row">
         <div class="cmp-k">🗣️ 현지 회화</div>
         <div class="cmp-v cmp-v--vn"><b><span class="flag">🇻🇳</span> 하노이</b>베트남어 20문장(인사·식당·이동·쇼핑) 큰 글씨 화면 + 음성.</div>
         <div class="cmp-v cmp-v--th"><b><span class="flag">🇹🇭</span> 치앙마이</b>태국어 20문장(인사·식당·이동·쇼핑) 큰 글씨 화면 + 음성.</div>
+        <div class="cmp-v cmp-v--it"><b><span class="flag">🇮🇹</span> 이탈리아</b>이탈리아어 20문장(인사·식당·이동·쇼핑) 큰 글씨 화면 + 음성.</div>
       </div>
       <div class="cmp-row">
         <div class="cmp-k">⭐ 한 줄 추천</div>
         <div class="cmp-v cmp-v--vn"><b>🇻🇳 하노이 — 이럴 때</b>“이동은 짧게(직항 4시간 35분), 도시 산책 + 하롱베이 배 1박을 한 번에 담고 싶을 때.”</div>
         <div class="cmp-v cmp-v--th"><b>🇹🇭 치앙마이 — 이럴 때</b>“한여름 더위를 피해 초록 산·코끼리·야시장·수영장 리조트로 여유롭게 가고 싶을 때.”</div>
+        <div class="cmp-v cmp-v--it"><b>🇮🇹 이탈리아 — 이럴 때</b>“로마·피렌체·베네치아를 기차로 잇는 ‘한 번쯤’ 유럽 가족여행. 체력·예산에 여유가 있고, 아이가 역사·미술·지리에 관심을 보일 때.”</div>
       </div>
     </div>
 
-    <p class="cmp-foot">예산은 두 여행의 ‘경비’ 탭 표준 프리셋 값으로 계산한 참고 금액(환율·시즌·예약 시점에 따라 달라짐)입니다. 날씨는 1991~2020 치앙마이 기상 통계와 2026년 11~12월 확인 자료 기준이에요.</p>
+    <p class="cmp-foot">예산은 세 여행의 ‘경비’ 탭 표준 프리셋 값으로 계산한 참고 금액(환율·시즌·예약 시점에 따라 달라짐)입니다. 이탈리아 기본 환율은 2026-12-26 기준 1유로≈1,430원. 날씨는 1991~2020 기상 통계와 2026년 11~12월 확인 자료 기준이에요.</p>
   </div>
 </section>
 
@@ -1523,7 +1612,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <footer>
-  <p id="footL1">2027 휴가 여행 초이스 · 하노이·하롱베이 / 치앙마이 가족여행 준비 페이지 · 7.24(토)–7.31(토), 7박 8일</p>
+  <p id="footL1">2027 휴가 여행 초이스 · 하노이·하롱베이 / 치앙마이 / 이탈리아(로마·피렌체·피사·베네치아) 가족여행 준비 페이지 · 7.24(토)–7.31(토), 7박 8일</p>
   <p>지도 타일 © OpenStreetMap contributors · 환율은 참고용입니다. 비행시간·요금·운영시간·입국 규정은 시점에 따라 달라질 수 있으니 예약 전에 공식 안내를 다시 확인해 주세요.</p>
   <p>개인정보(이름·연락처·생일)는 이 페이지에 담지 않았습니다.</p>
   <p id="footL4">명소 정보·요금은 2026년 10~12월에 확인한 자료 기준입니다 · 마지막 정리: 2026년 12월 26일</p>
@@ -2933,6 +3022,786 @@
   </div>
 </template>
 
+<template id="tpl-italy-hero">
+<div class="hero__sun" aria-hidden="true"></div>
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <p class="eyebrow">Italy · Rome · Florence · Pisa · Venice · 2027 Summer</p>
+    <h1>2027 이탈리아 <em>가족여행</em></h1>
+    <p class="hero__sub">7월 24일 토요일부터 7박 8일. 콜로세움과 바티칸의 로마, 르네상스 피렌체, 기울어진 탑의 피사, 물의 도시 베네치아까지 — 고속열차로 이어 달리는 셋의 이탈리아 종주입니다.</p>
+    <div class="hero__chips">
+      <span class="hchip hchip--accent" id="ddayChip">D-210</span>
+      <span class="hchip"><b>3명</b> · 초등 아이 동반</span>
+      <span class="hchip"><b>7.24(토)–7.31(토)</b> · 7박 8일</span>
+      <span class="hchip">부산→인천→로마 <b>총 17~19시간</b></span>
+      <span class="hchip">시차 <b>7시간</b> (한국이 빠름)</span>
+      <span class="hchip">기차 <b>로마→피렌체→피사→베네치아</b></span>
+    </div>
+    <div class="hero__actions">
+      <a class="hbtn" href="#summary">📊 일정 요약</a>
+      <a class="hbtn hbtn--ghost" href="#map">동선 지도 보기</a>
+      <a class="hbtn hbtn--ghost" href="#phrase">🗣️ 이탈리아어 회화</a>
+      <a class="hbtn hbtn--ghost" href="#money">환율 계산기</a>
+      <button class="hbtn hbtn--ghost" type="button" data-share>가족에게 요약 복사</button>
+    </div>
+  </div>
+  <p class="hero__note">2027년 7월 24일(토) 부산 출발 → 같은 날 저녁 로마 도착(현지 7박) → 7월 31일(토) 베네치아에서 기내 1박 → 8월 1일(일) 인천·부산 도착. 7월 말 28~38℃ 폭염이라 오전 야외, 한낮 실내·휴식, 저녁 산책으로 짰습니다.</p>
+</template>
+<template id="tpl-italy-booking">
+<div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Booking</span>
+      <h2>항공 &amp; 숙소 · 예약 알림</h2>
+      <p>날짜는 <b>2027.07.24(토)–07.31(토), 7박 8일</b>입니다. 부산은 인천 경유라 총 이동이 17~19시간, 여름 성수기라 항공·콜로세움·바티칸·우피치는 일찍 움직일수록 좋습니다.</p>
+    </div>
+
+    <div class="status-grid">
+      <div class="card stat">
+        <span class="badge">준비 중</span>
+        <div class="num">01</div>
+        <h3>항공권</h3>
+        <div class="val">미정 · 부산→인천→로마 IN / 베네치아 OUT</div>
+        <p>김해–인천 1시간 10분(대한항공) + 인천–로마 직항 13시간 10분(KE931 매일·OZ561·TW405). 귀국은 베네치아에서 환승 1회, 또는 베네치아→밀라노 고속열차 + 밀라노(MXP)→인천 직항. 2027년 여름 스케줄·운임은 미확인입니다.</p>
+      </div>
+      <div class="card stat">
+        <span class="badge">준비 중</span>
+        <div class="num">02</div>
+        <h3>숙소</h3>
+        <div class="val">미정 · 로마 3박 → 피렌체 2박 → 베네치아 2박</div>
+        <p>기차역에서 도보 10분 이내, <b>패밀리룸(3인)·엘리베이터·에어컨</b>이 핵심. 7월 말 성수기라 취소 무료 요금으로 먼저 잡아 두고 가격을 봅니다.</p>
+      </div>
+      <div class="card stat">
+        <span class="badge">확인 필요</span>
+        <div class="num">03</div>
+        <h3>여권</h3>
+        <div class="val">3명 모두 점검</div>
+        <p>2027-07-31 출국 기준 <b>최소 3개월 이상 유효(2027-10-31 이후)</b>, 10년 이내에 발급된 여권이어야 합니다. 항공사·여행사는 6개월을 권하기도 해요. 아이 여권도 따로 확인하세요.</p>
+      </div>
+      <div class="card stat">
+        <span class="badge ok">최신 확인 필요</span>
+        <div class="num">04</div>
+        <h3>입국</h3>
+        <div class="val">무비자 90일 · ETIAS 확인</div>
+        <p>한국 여권은 솅겐 <b>무비자 90일</b>(180일 내). 2026년 12월 기준 <b>ETIAS는 시행 전</b>이며, EU 집행위원회는 2026-12-01 문서에서 <b>2027년 2분기(4~6월) 시행 예정</b>이라고 밝혔습니다. 출발 전 공식 사이트에서 확인. EES 생체등록은 2026-04-10부터 전면 시행 중입니다.</p>
+      </div>
+    </div>
+
+    <div class="card" style="padding:1.15rem 1.1rem 1.25rem">
+      <h3 style="margin:0 0 .2rem;font-size:1rem;font-family:var(--serif)">출국 전 챙길 일정</h3>
+      <p style="margin:0 0 1.1rem;font-size:.8rem;color:var(--ink-faint)">2027년 7월 24일 출발 기준으로 거꾸로 정리했습니다. 항공권은 보통 출발 6~12개월 전에 열립니다(항공사별 차이).</p>
+      <ol class="timeline">
+        <li class="tl tl--now">
+          <span class="tl__d">지금 ~ 2026.12 · D-210</span>
+          <h3>항공권 오픈 모니터링 · ETIAS 공지 확인 <span class="pill">진행 중</span></h3>
+          <p>로마 IN·베네치아 OUT 다구간과 인천 직항 편을 비교할 가격 알림을 걸어 둡니다. ETIAS는 아직 신청할 수 없으니 공식 사이트(travel-europe.europa.eu)의 시작일 발표만 지켜봅니다.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">2027.01 ~ 02 · D-6~5개월</span>
+          <h3>항공권 예약 <span class="pill">대기</span></h3>
+          <p>김해–인천 국내선(대한항공)과 인천–로마 직항을 한 예약으로 묶고, 귀국은 베네치아→환승 1회 또는 밀라노 MXP 직항으로 비교합니다. 수하물·좌석 3명 함께 지정.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">2027.02 ~ 03 · D-5~4개월</span>
+          <h3>숙소 3곳 예약 <span class="pill">대기</span></h3>
+          <p>로마 3박(테르미니·몬티·나보나), 피렌체 2박(SMN역·두오모), 베네치아 2박(산타루치아 또는 메스트레). 도시세(city tax)는 현장 지불인 곳이 많으니 확인.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">2027.03 ~ 04 · D-4~3개월</span>
+          <h3>여권 점검 · 고속열차 조기 예매 <span class="pill">대기</span></h3>
+          <p>여권 유효기간 확인. Trenitalia·Italo 조기 운임은 2~6개월 전부터 열려요 — 로마→피렌체, 피렌체→베네치아를 두 회사 비교해 예매합니다.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">2027.04 ~ 05 · D-3~2개월</span>
+          <h3>주요 입장권 예약 <span class="pill">대기</span></h3>
+          <p>콜로세움(방문 30일 전 오픈·시간지정·실명), 바티칸 박물관(공식 온라인), 우피치·아카데미아, 두오모 돔(브루넬레스키 패스), 두칼레 궁전.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">2027.06 · D-1개월</span>
+          <h3>피사 사탑 · 산 마르코 대성당 · ETIAS 재확인 <span class="pill">대기</span></h3>
+          <p>피사 사탑은 온라인 15일 전부터, 산 마르코 대성당은 최대 90일 전부터 시간지정 예약(실명). ETIAS가 시작됐다면 공식 사이트에서 3명 신청합니다.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">2027.06 하순 ~ 07.07 · D-30~17</span>
+          <h3>돈 · 통신 · 보험 · 베네치아 접근료 면제 등록 <span class="pill">대기</span></h3>
+          <p>트래블카드 해외 사용 등록, 소액 유로 현금, eSIM, 어댑터(C/F·L). 여행자 보험 3명. 베네치아 7/24·25·30·31은 접근료 적용 예정일(08:30~16:30)이라 숙박객 면제 등록(QR)을 cda.ve.it에서 아이 포함 전원 해 둡니다.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">2027.07.21 ~ 23 · D-3~1</span>
+          <h3>온라인 체크인 · 예약 QR 저장 · 짐 최종 확인 <span class="pill">대기</span></h3>
+          <p>국제선 출발 24시간 전 체크인. 항공·숙소·열차·미술관 티켓 QR을 오프라인으로 저장. 물병·스카프(성당 복장)·운동화·상비약을 마지막으로 챙깁니다.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="note">
+      <b>참고</b> — 무비자 90일·EES·ETIAS는 2026년 12월에 확인한 유럽연합·외교부 공식 발표 기준입니다. ETIAS는 2026-12 기준 시행 전이고(2027년 2분기 예정), 신청을 받지 않으므로 비슷한 이름의 대행 사이트에 돈을 보내지 마세요. 항공 스케줄·운임은 2026년 12월 조회 기준 참고치(김해–인천 대한항공, 인천–로마 대한항공·아시아나·티웨이, 인천–밀라노 대한항공·아시아나)이며 2027년 여름 운항 계획은 미확인입니다.
+    </div>
+  </div>
+</template>
+<template id="tpl-italy-stay">
+<div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Where to stay</span>
+      <h2>숙소 구역 일곱 곳, 3인 기준 비교</h2>
+      <p>3명(어른 2 + 초등 1)이 <b>로마 3박 → 피렌체 2박 → 베네치아 2박</b>으로 옮겨 다닙니다. 큰 캐리어를 들고 다니는 여행이라 <b>기차역에서 도보 10분 이내</b>와 <b>엘리베이터·에어컨</b>이 무엇보다 중요합니다.</p>
+    </div>
+
+    <div class="stay-grid">
+      <article class="card stay" style="--stay:#a1442a">
+        <div class="stay__head">
+          <span class="stay__badge">A</span>
+          <h3>로마 · 테르미니<span>기차역·공항열차 허브 / 3~4성</span></h3>
+        </div>
+        <div class="stay__tags"><i>공항열차 32분</i><i>지하철 A·B</i><i>첫날 늦은 도착</i><i>조식 밀집</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>트리플·패밀리룸이 많은 대형 호텔 구역, 엘리베이터 대부분 있음</dd></div>
+          <div><dt>에어컨</dt><dd>4성급은 대부분 완비. 오래된 건물은 냉방 약한 경우가 있어 확인</dd></div>
+          <div><dt>명소</dt><dd>콜로세움 지하철 1정거장, 판테온·트레비까지 도보 15~25분</dd></div>
+          <div><dt>이동</dt><dd>FCO 공항에서 레오나르도 익스프레스 <b>32분</b> 직행 · Day 4 아침 기차 출발 편함</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>25~45만원</b> (3인·조식 포함, 대략)</dd></div>
+          <div><dt>아이</dt><dd>역 안에 마트·식당, 늦은 도착에도 저녁 해결이 쉬움</dd></div>
+          <div><dt>주의</dt><dd>역 앞·주변 유동인구 많고 밤 분위기 다소 거침, 소매치기 주의</dd></div>
+        </dl>
+        <p class="stay__pick"><b>첫 3박은 여기.</b> Day 1 저녁 도착·Day 4 아침 기차 출발에 최적입니다.</p>
+      </article>
+
+      <article class="card stay" style="--stay:#c26a1b">
+        <div class="stay__head">
+          <span class="stay__badge">B</span>
+          <h3>로마 · 몬티·에스퀼리노<span>골목 카페·레스토랑 / 부티크</span></h3>
+        </div>
+        <div class="stay__tags"><i>콜로세움 도보 10분</i><i>현지 골목</i><i>저녁 식당</i><i>조용함</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>부티크 호텔은 패밀리룸 확인 필수, 아파트형은 넓고 가성비 좋음</dd></div>
+          <div><dt>에어컨</dt><dd>아파트형은 에어컨 유무·요금 별도 확인</dd></div>
+          <div><dt>명소</dt><dd>콜로세움·포로 로마노 <b>도보 10~15분</b>, 트레비·판테온 도보 20분</dd></div>
+          <div><dt>이동</dt><dd>테르미니 역 도보 10~15분 · FCO 공항열차 후 도보 또는 택시 10분</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>30~50만원</b> (3인 기준, 대략)</dd></div>
+          <div><dt>아이</dt><dd>골목이 조용해 저녁 산책·젤라토 찾기 좋아요</dd></div>
+          <div><dt>주의</dt><dd>오르막·자갈길, 큰 캐리어는 택시를 권합니다</dd></div>
+        </dl>
+        <p class="stay__pick"><b>로마다운 골목 저녁을 원하면.</b> 콜로세움을 아침 첫 시간대로 잡았을 때 도보로 출발하기 좋습니다.</p>
+      </article>
+
+      <article class="card stay" style="--stay:#7a5aa6">
+        <div class="stay__head">
+          <span class="stay__badge">C</span>
+          <h3>로마 · 나보나·판테온<span>중심 광장 / 4성·부티크</span></h3>
+        </div>
+        <div class="stay__tags"><i>판테온·트레비 도보</i><i>저녁 분위기</i><i>광장 산책</i><i>관광 중심</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>4성·부티크 패밀리룸, 성수기엔 가격이 크게 오름</dd></div>
+          <div><dt>에어컨</dt><dd>대부분 완비, 오래된 건물은 객실 크기 확인</dd></div>
+          <div><dt>명소</dt><dd>판테온·나보나 광장 <b>도보 3분</b>, 트레비 분수 도보 10분</dd></div>
+          <div><dt>이동</dt><dd>테르미니 역까지 도보 25~30분 또는 버스·택시 10분</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>35~60만원</b> (3인 기준, 대략)</dd></div>
+          <div><dt>아이</dt><dd>광장 분수·거리 공연·젤라토 가게가 문 앞에 있어요</dd></div>
+          <div><dt>주의</dt><dd>관광객이 몰려 밤에도 시끄럽고, 식당은 중심가 물가</dd></div>
+        </dl>
+        <p class="stay__pick"><b>저녁 산책을 사랑한다면.</b> Day 2·4 저녁 동선이 모두 도보권입니다.</p>
+      </article>
+
+      <article class="card stay" style="--stay:#2f74c0">
+        <div class="stay__head">
+          <span class="stay__badge">D</span>
+          <h3>피렌체 · SMN역 주변<span>기차역 도보권 / 3~4성</span></h3>
+        </div>
+        <div class="stay__tags"><i>기차역 도보 5분</i><i>피사 반나절</i><i>트램</i><i>마트</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>역 앞 대형·체인 호텔은 패밀리룸과 엘리베이터가 확실</dd></div>
+          <div><dt>에어컨</dt><dd>대부분 완비</dd></div>
+          <div><dt>명소</dt><dd>두오모 <b>도보 8~10분</b>, 우피치 도보 15분</dd></div>
+          <div><dt>이동</dt><dd>Day 4 로마에서 도착·Day 6 피사 다녀와 베네치아로 출발 — 세 번 모두 역이 문 앞</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>25~45만원</b> (3인·조식 포함, 대략)</dd></div>
+          <div><dt>아이</dt><dd>역 안·주변에 마트, 무거운 짐을 잠깐 맡기기 쉬움</dd></div>
+          <div><dt>주의</dt><dd>역 주변은 밤에 다소 삭막, 산 로렌초 시장 쪽은 관광객이 많아요</dd></div>
+        </dl>
+        <p class="stay__pick"><b>피렌체 2박은 여기.</b> 피사 당일치기의 베이스로 가장 편합니다.</p>
+      </article>
+
+      <article class="card stay" style="--stay:#5f8b3a">
+        <div class="stay__head">
+          <span class="stay__badge">E</span>
+          <h3>피렌체 · 두오모·시뇨리아<span>역사 중심부 / 부티크·4성</span></h3>
+        </div>
+        <div class="stay__tags"><i>두오모 도보 3분</i><i>우피치 도보 6분</i><i>저녁 산책</i><i>아침 미술관</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>건물이 오래돼 엘리베이터·객실 크기 확인 필수</dd></div>
+          <div><dt>에어컨</dt><dd>대부분 있으나 오래된 건물은 약할 수 있음</dd></div>
+          <div><dt>명소</dt><dd>두오모·아카데미아·우피치 모두 <b>도보 3~8분</b></dd></div>
+          <div><dt>이동</dt><dd>SMN 역 도보 10~15분(돌바닥·큰 짐은 택시 5분)</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>35~60만원</b> (3인 기준, 대략)</dd></div>
+          <div><dt>아이</dt><dd>Day 5 미술관·두오모를 아침부터 도보로 이어 가기 좋아요</dd></div>
+          <div><dt>주의</dt><dd>성수기 물가·소음, ZTL 때문에 차량 진입 규정 확인</dd></div>
+        </dl>
+        <p class="stay__pick"><b>미술관 동선이 최우선이면.</b> Day 5 아침 8:15 아카데미아를 도보로 출발합니다.</p>
+      </article>
+
+      <article class="card stay" style="--stay:#1f8a8a">
+        <div class="stay__head">
+          <span class="stay__badge">F</span>
+          <h3>베네치아 · 산타루치아역·본섬<span>기차역·운하 도보권 / 3~4성</span></h3>
+        </div>
+        <div class="stay__tags"><i>기차역 바로 앞</i><i>vaporetto</i><i>다리 많은 도시</i><i>곤돌라</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>본섬 호텔은 객실이 작아 패밀리룸·아파트 확인, 엘리베이터 유무 중요</dd></div>
+          <div><dt>에어컨</dt><dd>대부분 완비(여름엔 필수)</dd></div>
+          <div><dt>명소</dt><dd>산 마르코 광장까지 vaporetto 1호선 20분 또는 도보 30~40분</dd></div>
+          <div><dt>이동</dt><dd>산타 루치아 역 <b>도보 5~10분</b>, 짐 들고 좁은 다리를 건너지 않아 좋아요</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>30~55만원</b> (3인 기준, 대략)</dd></div>
+          <div><dt>아이</dt><dd>역 앞 대운하·물버스 출발점, 저녁 대운하 야경 산책</dd></div>
+          <div><dt>주의</dt><dd>물가 높고, 구글 지도 골목 길 찾기가 어려워요 — 호텔 입구 설명 미리 저장</dd></div>
+        </dl>
+        <p class="stay__pick"><b>베네치아 2박은 여기.</b> Day 6 저녁 도착·Day 8 아침 공항 이동이 수월합니다.</p>
+      </article>
+
+      <article class="card stay" style="--stay:#8a6a4f">
+        <div class="stay__head">
+          <span class="stay__badge">G</span>
+          <h3>베네치아 · 메스트레(육지)<span>가성비 / 기차·버스 10~20분</span></h3>
+        </div>
+        <div class="stay__tags"><i>숙박비 절감</i><i>주차·슈퍼</i><i>기차 10분</i><i>조용함</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>현대식 호텔 패밀리룸이 넓고 저렴</dd></div>
+          <div><dt>에어컨</dt><dd>대부분 완비</dd></div>
+          <div><dt>명소</dt><dd>베네치아 본섬까지 기차·버스 <b>10~20분</b> (1인 €1.5~)</dd></div>
+          <div><dt>이동</dt><dd>메스트레 역 → 산타 루치아 역 기차 10분, 공항버스도 편함</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>15~30만원</b> (3인·조식 포함, 대략)</dd></div>
+          <div><dt>아이</dt><dd>관광객 붐비는 곳보다 저녁에 여유, 큰 슈퍼에서 물·간식</dd></div>
+          <div><dt>주의</dt><dd>아침·저녁 왕복 이동(1일 1인 €3~5)이 번거롭고 운하 분위기는 덜해요</dd></div>
+        </dl>
+        <p class="stay__pick"><b>예산을 아끼고 싶다면.</b> 베네치아 물가가 부담될 때 대안입니다.</p>
+      </article>
+    </div>
+
+    <div class="stay-combo">
+      <b>추천 조합 — 도시마다 역 도보권, 짐은 세 번만 옮깁니다.</b>
+      <ol>
+        <li><b>7/24–7/27 (3박)</b> 로마 A 테르미니 — 공항열차·지하철·기차 모두 문 앞</li>
+        <li><b>7/27–7/29 (2박)</b> 피렌체 D SMN역(또는 E 두오모) — 피사 반나절의 베이스</li>
+        <li><b>7/29–7/31 (2박)</b> 베네치아 F 산타루치아 — 기차역 도보, 마지막 날 공항 이동 편함</li>
+      </ol>
+      베네치아는 큰 캐리어로 다리를 건너기 힘들어요. 역에서 도보 5~10분 안쪽으로 잡고, 호텔에 “계단·다리 없이 가는 길”을 미리 물어보세요.
+    </div>
+
+    <div class="note">
+      <b>3인 투숙은 꼭 미리 알리세요</b> — 요금·정책은 2026년 12월 기준 대략치입니다. 이탈리아 호텔은 “2 adults, 1 child”로 예약하고, 3인 침대 구성(더블+엑스트라베드/소파베드)·조식 요금을 확인하세요. 로마·피렌체·베네치아는 <b>도시세(city tax)가 1인 1박 €4~7</b> 정도 별도이며 보통 현장에서 현금으로 냅니다(요금에 미포함). 구시가 오래된 건물은 엘리베이터가 없거나 작은 곳이 많으니 엘리베이터·에어컨·금연 여부를 꼭 확인하세요.
+    </div>
+  </div>
+</template>
+<template id="tpl-italy-about">
+<div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Italy Guide</span>
+      <h2>7월의 이탈리아, 이만큼 알아 두면 편해요</h2>
+      <p>초등 아이와 함께, 7월 말 폭염 속 기차로 3개 도시를 도는 기준으로 꼭 필요한 것만 골랐습니다. 입국 규정·폭염·열차·소매치기·복장·콘센트까지.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="card info">
+        <div class="num">01</div>
+        <h3>솅겐 무비자 90일 &amp; ETIAS · EES (2026.12 기준)</h3>
+        <p>한국 여권은 솅겐 지역 <b>관광 무비자 90일</b>(180일 안에서 합산)입니다. 여권은 출국일(7/31) 기준 <b>최소 3개월 이상 유효</b>(2027-10-31 이후)하고 10년 이내에 발급돼야 해요. 항공사·여행사는 6개월을 권하기도 합니다.</p>
+        <p><b>ETIAS</b> — 2026년 12월 현재 <b>시행 전이고 신청을 받지 않습니다.</b> EU 집행위원회는 2026-12-01 문서(COM(2026) 682 final)에서 “<b>2027년 2분기(4~6월) 시행 예정</b>”이라고 밝혔고 정확한 날짜는 아직 없습니다(시행 몇 달 전 공지). 7월 출발 전 공식 사이트(travel-europe.europa.eu)에서 신청이 필요한지 확인하고, 비슷한 이름의 유료 대행 사이트에 주의하세요.</p>
+        <p><b>EES</b>(전자 입출국) — 2025-10-12 시작해 <b>2026-04-10부터 전면 시행</b> 중입니다. 첫 입국 때 얼굴 사진과 지문(4개)을 등록하고, 12세 미만은 지문을 찍지 않습니다. 여권 도장 대신 전자 기록이 남아요.</p>
+      </div>
+      <div class="card info">
+        <div class="num">02</div>
+        <h3>무료 식수대 ‘나소네’ · 7월 말 폭염 대책</h3>
+        <p>로마에는 <b>나소네(Nasone)</b>라 불리는 무료 식수대가 약 <b>2,500개</b> 있어요. 시원한 물이 계속 나오고 마셔도 안전하니, <b>빈 물병</b>을 들고 다니며 채우세요(콜로세움·바티칸·트레비 주변에 도보 2분 안에 있어요). 가까운 식수대는 <b>Waidy WOW</b> 앱으로 찾습니다.</p>
+        <p>7월 평년 낮 최고는 로마 31℃·피렌체 32℃·베네치아 28℃지만, 2026년 7월엔 로마가 <b>35~38℃</b>, 폭염 정점엔 39~40℃까지 오른 날도 있었습니다. 이탈리아 보건부는 도시별 폭염 경보(빨간 ‘bollino rosso’ 등)를 매일 발표해요.</p>
+        <p><b>대책</b> — 오전 8~11시 야외, <b>12~16시는 실내(박물관·성당·숙소)나 카페 그늘</b>, 저녁 18시 이후 산책(7월 말 베네치아는 21시경까지 밝음). 양산·모자·선글라스·쿨토시·휴대용 선풍기·선크림, 아이 물병은 늘 채워 두기.</p>
+      </div>
+      <div class="card info">
+        <div class="num">03</div>
+        <h3>고속열차 Trenitalia·Italo · 조기 예매가 곧 할인</h3>
+        <p><b>로마→피렌체</b> Frecciarossa/Italo <b>약 1시간 25~40분</b>, <b>피렌체→베네치아</b> <b>2시간~2시간 15분</b>(직행, Venezia S.Lucia 행), <b>피렌체↔피사</b> 지역열차 <b>약 1시간</b>(고정 €9.80).</p>
+        <p>조기 예매는 1인 €15~30, 당일 구매는 €50~60까지 올라요. <b>4~14세는 Base 운임 50%</b> 할인이고, <b>FrecciaFAMILY</b>(만 15세 미만 무료·어른 50%)와 <b>Italo Family</b>(만 14세 미만 무료·어른 50%)는 출발 15일 전까지 사야 하고 좌석이 한정돼요.</p>
+        <p>티켓은 QR로 개찰, 플랫폼 번호(binario)는 역 전광판에서 확인해요. 지역열차 종이표는 타기 전에 초록·흰색 개찰기에 찍습니다. 큰 수하물은 보통 2개까지 무료.</p>
+      </div>
+      <div class="card info">
+        <div class="num">04</div>
+        <h3>소매치기 · ZTL 주의</h3>
+        <p>로마 테르미니 역·지하철 A/B 노선, 콜로세움·트레비 분수·바티칸 대기줄, 베네치아 산 마르코 광장·vaporetto 혼잡 시간대가 소매치기 다발 지역이에요. 가방은 <b>몸 앞으로</b>, 지갑·휴대폰은 다른 주머니에 나눠 넣고, 아이에게는 부모 전화번호를 적은 카드를 챙겨 주세요. 친절하게 접근해 서명·도움을 요청하거나 경찰을 사칭하는 수법도 있으니 <b>공식 제복·신분증</b>을 확인하세요.</p>
+        <p><b>ZTL(차량 제한 구역)</b> — 이 여행은 기차·도보·대중교통만 써서 해당 없음. 렌터카를 쓰면 로마·피렌체 중심은 카메라 단속 ZTL이라 무단 진입 시 <b>€83 이상</b> 과태료가 나중에 날아옵니다. 차를 들고 ZTL 안 호텔에 묵으면 번호판을 호텔이 미리 등록해 주는지 확인하세요.</p>
+        <p>중앙역·관광지에서는 <b>손을 앞으로, 큰 지폐는 나눠서</b>. 사고 시 이탈리아 통합 긴급번호 <b>112</b>, 주이탈리아 한국대사관 긴급전화 +39-335-185-0499, 영사안전콜센터 +82-2-3210-0404.</p>
+      </div>
+      <div class="card info">
+        <div class="num">05</div>
+        <h3>바티칸·성당 복장 · 사전예약</h3>
+        <p>성 베드로 대성당·바티칸 박물관·산 마르코 대성당·피렌체 두오모 등은 <b>어깨와 무릎을 가려야</b> 입장합니다(남녀·아이 모두). 민소매·짧은 반바지·미니스커트는 거절될 수 있어요. 얇은 <b>스카프(어깨용)·무릎 덮는 바지·가디건</b>을 가방에 넣으세요. 모자는 실내에서 벗습니다.</p>
+        <p><b>예약 필수·권장</b> — 콜로세움(방문 30일 전 오픈·시간지정·실명·ID 확인), 바티칸 박물관(공식 tickets.museivaticani.va만), 우피치·아카데미아(온라인·실명), 두오모 돔(브루넬레스키 패스·시간지정·실명), 피사 사탑(온라인 15일 전 오픈·시간지정), 산 마르코 대성당(최대 90일 전·실명), 두칼레(30일 전 온라인 할인).</p>
+        <p>성 베드로 대성당은 <b>수요일 오전 교황 알현</b>이 있으면 통제될 수 있어요 — 성당·돔은 수요일 오후나 다른 요일로. 대성당 입장은 무료지만 보안 검색 줄이 길어 <b>아침 7~8시</b>가 좋습니다.</p>
+      </div>
+      <div class="card info">
+        <div class="num">06</div>
+        <h3>유럽 콘센트 · 화장실 · 시차 7시간</h3>
+        <p><b>전원</b> — 이탈리아는 <b>230V/50Hz</b>, 플러그는 C·F·L형. 한국의 C·F 플러그는 대부분 그대로 꽂히고(L형만 있는 오래된 소켓은 어댑터 필요), 요즘 이탈리아 소켓은 L·F 겸용이 많아요. 만일을 위해 <b>C/F·L 겸용 어댑터</b> 하나와 멀티탭을 챙기면 호텔 콘센트가 부족할 때 편합니다.</p>
+        <p><b>화장실</b> — 길거리 공공 화장실은 드물고 유료(€1~2)예요. 카페·바에서 음료를 주문하거나 백화점·기차역·박물관 화장실을 이용하세요. 휴지는 미리 챙기고, 식당 물은 보통 유료 생수(Acqua naturale=탄산 없음 / frizzante=탄산)예요.</p>
+        <p><b>시차</b> — 7월 말(유럽 서머타임) 한국이 <b>7시간 빠릅니다</b>. 첫날 저녁 도착하면 그날은 일찍 자고, 다음 날 아침 햇빛을 쬐며 리듬을 맞추세요. 식당 <b>coperto(자리세)</b>가 1인 €2~3 붙는 곳이 있고 팁은 의무가 아니에요.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>환전·결제</b> — 통화는 유로(EUR, 2026-12-26 기준 1유로≈1,430원). 트래블카드·해외결제 카드가 대부분 통하고, 시장·작은 젤라토 가게·성당 기부·버스 차내에서는 현금이 편해요. 공항 환전소는 환율이 나쁘니 <b>소액만</b>, 나머지는 시내 은행·환전소나 ATM에서. ATM 이용 시 수수료·원화 환산 여부를 화면에서 확인하세요. (위 환율 계산기 참고)<br><br>
+      <b>확인 기준</b> — 2026년 12월에 확인한 유럽연합·이탈리아 정부·공식 발권처 자료 기준입니다. 2027년 여름 요금·운영시간·입국 규정은 바뀔 수 있으니 떠나기 전 공식 안내를 다시 확인하세요.
+    </div>
+  </div>
+</template>
+<template id="tpl-italy-spots">
+<div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Italy Sights</span>
+      <h2>이탈리아, 아이와 꼭 가 볼 곳 12</h2>
+      <p>로마 6곳 · 피렌체 3곳 · 피사 1곳 · 베네치아 2곳. 2026년 10~12월에 확인한 공식 요금표와 발권처 안내를 대조해 정리했습니다. 카드마다 <b>아이와 좋은 점</b>과 <b>요즘 달라진 점</b>을 같이 적었으니, 그날 아침 날씨와 컨디션을 보고 골라 쓰세요.</p>
+    </div>
+
+    <div class="spot-grid">
+
+      <!-- 1 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita/colosseum.jpg" alt="로마 콜로세움의 야간 조명이 켜진 원형경기장 외관" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>콜로세움 (Colosseo)</h3>
+          <p class="spot__vn">Colosseo · 로마 · 지하철 B 콜로세오 역 도보 3분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">성인 €18 · 만 18세 미만 무료</span>
+            <span class="spot__chip">시간지정 예약 필수 (30일 전)</span>
+            <span class="spot__chip">1시간 15분</span>
+            <span class="spot__chip">오전 첫 시간 추천</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=41.8902,12.4922" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>2,000년 전 <b>5만 명을 수용한 원형경기장</b>. 1~2층과 콜로세움 박물관을 돌며 검투사·야생동물 이야기를 해 주면 아이가 지루할 틈이 없어요.</li>
+            <li>티켓 하나로 <b>포로 로마노·팔라티노 언덕</b>까지 24시간 안에 들어갑니다(각 1회).</li>
+            <li>아레나 바닥에 서 보는 <b>Full Experience Arena</b>(성인 €24)는 검투사가 서던 자리라 아이들이 좋아하지만, 온라인 판매가 방문 7일 전부터라 계획이 늦으면 일반권으로 충분해요.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 10월 확인 기준 <b>24시간 통합권 성인 €18</b>, EU 18~25세 €2, <b>만 18세 미만은 무료지만 무료 티켓도 온라인으로 예약</b>해야 합니다. Full Experience Arena·지하 투어는 €24. 티켓에 <b>이름이 적혀</b> 입구에서 여권·신분증을 확인합니다. 공식 판매는 <b>ticketing.colosseo.it</b> 뿐이고 <b>방문 30일 전</b>부터 열려요. 매월 첫 일요일은 무료지만 현장 배부이고 아레나·지하는 빠집니다.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>24시간권의 콜로세움 체류는 <b>75분</b>. 예약 시간 15분 전 도착, 입구에서 보안 검색.</li>
+            <li>그늘이 거의 없어 <b>물·모자·양산</b>이 필수. 입구 노점 생수(€2~3) 대신 <b>나소네 식수대</b>에 물을 채우세요.</li>
+            <li>개장은 08:30. 여름 폐장 시간은 해마다 달라 방문 직전 공식 사이트에서 확인하세요.</li>
+          </ul>
+          <p class="spot__credit">사진: Diliff / Wikimedia Commons, CC BY-SA 2.5</p>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita/roman-forum.jpg" alt="포로 로마노의 신전 기둥과 개선문, 팔라티노 언덕이 이어지는 유적 전경" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>포로 로마노 &amp; 팔라티노 언덕</h3>
+          <p class="spot__vn">Foro Romano · Palatino · 콜로세움에서 도보 5분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">콜로세움 통합권에 포함</span>
+            <span class="spot__chip">09:00~</span>
+            <span class="spot__chip">1시간 30분</span>
+            <span class="spot__chip">오전·늦은 오후 추천</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=41.8925,12.4853" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>로마 제국의 중심 광장. 사투르누스 신전의 기둥과 개선문, 원로원 터를 걸으며 ‘옛날 로마 시내’를 상상할 수 있어요.</li>
+            <li><b>팔라티노 언덕</b>은 로마 황제들이 궁전을 지은 곳. 언덕에서 콜로세움과 포로 로마노가 내려다보여 사진이 잘 나옵니다.</li>
+            <li>콜로세움에서 도보 5분이라 아침 첫 예약 뒤 바로 이어 가기 좋아요.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 콜로세움 <b>24시간 통합권으로 콜로세움 입장 시간 전후 24시간 안에 포로 로마노·팔라티노에 1회</b> 입장합니다(순서는 자유). 포로 로마노는 09:00 개장, 첫 일요일 무료. 그늘 없는 광장이라 여름 한낮(12~16시)은 피하는 게 좋아요.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>입구는 콜로세움 쪽(사크라 비아)과 베네치아 광장 쪽(라르고 델라 살라 베키아) 두 곳. 콜로세움 티켓은 어느 쪽이든 한 번만 씁니다.</li>
+            <li>자갈길·오르막이 많아 <b>운동화</b> 필수, 아이가 지치면 팔라티노 언덕 중간에서 쉬어 가세요.</li>
+            <li>해설판이 영어·이탈리아어 위주라 미리 간단한 이야깃거리(로물루스·황제들)를 준비하면 좋아요.</li>
+          </ul>
+          <p class="spot__credit">사진: Wolfgang Moroder / Wikimedia Commons, CC BY-SA 3.0</p>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita/vatican-museums.jpg" alt="바티칸 박물관의 나선형 계단을 아래에서 올려다본 모습" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>바티칸 박물관 &amp; 시스티나 예배당</h3>
+          <p class="spot__vn">Musei Vaticani · 바티칸시국 · 지하철 A 오타비아노 역 도보 10분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">성인 €27(온라인) · 7~18세 €15 · 6세 이하 무료</span>
+            <span class="spot__chip">월~토 08:00~20:00(마지막 입장 18:00)</span>
+            <span class="spot__chip">예약 권장</span>
+            <span class="spot__chip">3시간</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=41.9065,12.4536" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li><b>시스티나 예배당 천장화</b>(미켈란젤로)와 라파엘로의 방 <b>〈아테네 학당〉</b> — 교과서에서 보던 그림을 직접 봅니다.</li>
+            <li>지도 갤러리와 그리스·로마 조각, 거대한 <b>나선형 계단</b>과 화려한 천장이 아이들의 눈을 사로잡아요.</li>
+            <li>실내 <b>에어컨</b>이 있어 한낮 폭염을 피하는 최고의 쉼터입니다.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 10월 공식 요금표 기준 <b>성인 현장 €20·온라인 €25</b>(예약 수수료 €5 포함), <b>7~18세 현장 €10·온라인 €15</b>, 6세 이하 무료. <b>2027년 1월 1일부터는 성인 현장 €22·온라인 €27</b>로 오릅니다. 공식 온라인 판매는 <b>tickets.museivaticani.va</b> 단 하나뿐이니 비슷한 주소의 대행 사이트에 주의하세요. 월~토 08:00~20:00(마지막 입장 18:00), 일요일 휴관(매월 마지막 일요일 09:00~14:00 무료). <b>2027년 7월 25일(일)은 무료 개방일</b>이지만 매우 붐비니, 유료 예약은 7/26(월) 아침 시간대를 권합니다.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li><b>어깨와 무릎을 가리는 복장</b>(반바지·민소매 불가). 큰 가방·우산·삼각대는 반입 금지로 무료 보관소에 맡깁니다.</li>
+            <li>시스티나 예배당 안에서는 <b>사진 촬영 금지</b>·정숙. 관람 동선이 길어 중간중간 벤치에서 쉬어 가세요.</li>
+            <li>예약 시간 15~20분 전 도착. 보안 검색이 있어 가방이 적을수록 빠릅니다.</li>
+          </ul>
+          <p class="spot__credit">사진: Wilfredo Rodríguez (Wilfredor) / Wikimedia Commons, CC0</p>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita/st-peters.jpg" alt="성 베드로 대성당의 돔과 정면 파사드" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>성 베드로 대성당 &amp; 돔 전망대</h3>
+          <p class="spot__vn">Basilica di San Pietro · 바티칸시국 · 바티칸 박물관에서 도보 10분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">대성당 무료</span>
+            <span class="spot__chip">돔 계단 €17 · 리프트 €22(온라인)</span>
+            <span class="spot__chip">어깨·무릎 복장</span>
+            <span class="spot__chip">07:00~19:00(여름 연장)</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=41.9022,12.4539" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>세계에서 가장 큰 가톨릭 성당. 미켈란젤로의 <b>〈피에타〉</b>와 베르니니의 거대한 발다키노 천개를 직접 봅니다.</li>
+            <li>돔에 오르면 <b>성 베드로 광장의 열쇠 모양 콜로네이드</b>가 한눈에 내려다보여요. 리프트를 타도 마지막 <b>320계단</b>(전체 551계단)은 걸어야 합니다.</li>
+            <li>입장 자체는 무료라 부담이 적어요.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 12월 확인: 대성당 입장은 <b>무료</b>(보안 검색 필수). 돔은 온라인 예약 <b>계단 €17·리프트 €22</b>(대성당 입장·디지털 오디오가이드 포함) 또는 현장 구매 계단 €8·리프트 €10. 6세 이하 무료, 7~17세 할인. 여름 돔 07:30~18:00, 대성당 07:00~19:00 이후까지. <b>수요일 오전은 교황 알현</b>으로 통제될 수 있습니다.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>보안 검색 줄은 광장 오른쪽 콜로네이드. 그늘이 없으니 <b>아침 7~8시</b>나 오후 4시 이후가 좋아요.</li>
+            <li>아이와 함께라면 <b>리프트 티켓</b>을 권합니다. 돔 안쪽 계단은 좁고 기울어져 어지럼·폐쇄공포가 있으면 대성당만 보세요.</li>
+            <li>모자는 실내에서 벗고, 어깨·무릎을 가리는 옷을 입습니다.</li>
+          </ul>
+          <p class="spot__credit">사진: Alvesgaspar / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita/pantheon.jpg" alt="판테온의 원통형 외벽과 열주 현관, 앞 광장의 분수" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>판테온 (Pantheon)</h3>
+          <p class="spot__vn">Pantheon · 로마 · 나보나 광장 도보 3분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">성인 €7 · 만 18세 미만 무료</span>
+            <span class="spot__chip">09:00~19:00(입장 마감 18:30)</span>
+            <span class="spot__chip">예약 선택</span>
+            <span class="spot__chip">30분</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=41.8986,12.4769" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>2,000년 된 돔 성당. 지름 43m 돔 한가운데 <b>지름 9m 천창(오쿨루스)</b>으로 빛이 쏟아집니다.</li>
+            <li>비 오는 날엔 <b>실내에 비가 내리는</b> 신기한 장면을 볼 수 있어요(바닥 배수구로 빠짐).</li>
+            <li>라파엘로가 잠든 곳. 30분이면 충분해 아침 일정에 끼워 넣기 좋아요.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — <b>2026년 7월 1일부터 성인 €7</b>로 인상(기존 €5). EU 18~25세 €2, <b>만 18세 미만 무료</b>. 공식 티켓은 Musei Italiani 포털·앱 또는 현장(카드·현금), 시간대별 입장이지만 <b>‘스킵 더 라인’은 없어요</b>. 월별 예약은 전달 중순에 열립니다. 토요일 미사(17시)·일요일 미사(10:30) 시간엔 입장이 제한될 수 있어요.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>한낮엔 줄이 길어요. <b>아침 9시 직후</b>가 가장 한산합니다.</li>
+            <li>성당이니 어깨·무릎 복장 규정을 지키세요.</li>
+            <li>나보나 광장·캄포 데이 피오리 시장이 도보 3~5분이라 함께 묶기 좋아요.</li>
+          </ul>
+          <p class="spot__credit">사진: Rabax63 / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita/trevi-fountain.jpg" alt="트레비 분수의 바로크 조각상과 물줄기" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>트레비 분수 (Fontana di Trevi)</h3>
+          <p class="spot__vn">Fontana di Trevi · 로마 · 스페인 광장 도보 10분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">안쪽 €2 · 6세 미만 무료</span>
+            <span class="spot__chip">09:00~22:00(월·금 11:30~)</span>
+            <span class="spot__chip">30분</span>
+            <span class="spot__chip">22시 이후 외부 무료</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=41.9009,12.4833" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>오른손으로 왼쪽 어깨 너머에 동전을 던지면 <b>다시 로마에 온다</b>는 전설. 아이에게 꼭 시켜 주세요(동전 던지기만 허용).</li>
+            <li>바다의 신 오케아노스 조각상과 폭포처럼 쏟아지는 물줄기 — 저녁 조명이 특히 예뻐요.</li>
+            <li>주변 골목에 젤라토 가게가 많아 저녁 산책 코스로 딱 좋습니다.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — <b>2026년 2월 2일부터</b> 분수 안쪽 둘레에 들어가려면 <b>€2 티켓</b>이 필요합니다(온라인·현장 카드, 오픈 데이트). 6세 미만·로마 거주민 무료. 운영은 월·금 11:30~22:00, 그 외 요일 09:00~22:00, 마지막 입장 21:00. <b>22시 이후엔 문이 열려 무료</b>로 가까이 갈 수 있어요. 음식·음료 반입, 난간에 앉기 금지, 물에 들어가면 €450부터 과태료.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>낮에는 발 디딜 틈이 없어요. <b>18:30 전후~저녁</b>이나 <b>21시 이후</b>가 한산합니다.</li>
+            <li>사람 많은 광장에서는 가방을 앞으로. 사진 찍을 때 폰을 들고 서 있다가 소매치기를 당하기 쉬워요.</li>
+            <li>동전은 몇 개만 — 한 번에 너무 많이 던지지 않게 약속하세요.</li>
+          </ul>
+          <p class="spot__credit">사진: Diliff / Wikimedia Commons, CC BY 3.0</p>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita/florence-duomo.jpg" alt="미켈란젤로 광장에서 본 피렌체 두오모의 붉은 돔과 조토의 종탑" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>피렌체 두오모 &amp; 브루넬레스키의 돔</h3>
+          <p class="spot__vn">Cattedrale di Santa Maria del Fiore · 피렌체 · SMN역 도보 8분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">브루넬레스키 패스 성인 €30 · 7~14세 €12</span>
+            <span class="spot__chip">돔 시간지정 필수</span>
+            <span class="spot__chip">성당 무료(줄)</span>
+            <span class="spot__chip">463계단</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=43.7731,11.2560" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>브루넬레스키가 지은 <b>거대한 붉은 돔</b>. 463계단을 올라 꼭대기에 서면 피렌체 지붕과 토스카나 언덕이 펼쳐져요.</li>
+            <li>광장의 <b>세례당 황금 문</b>(‘천국의 문’)과 조토의 종탑(414계단) — 브루넬레스키 패스 하나로 모두 들어갑니다.</li>
+            <li>대성당 내부에는 거대한 시계와 바닥 모자이크, 천장 프레스코가 있어요. 성당 입장은 무료예요.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 11월 확인: <b>브루넬레스키 패스 €30</b>(성인 15세 이상), <b>€12(7~14세)</b>, 0~6세 무료. 돔·종탑·세례당·박물관·산타 레파라타를 <b>3일간 한 번씩</b> 이용. <b>돔은 이름을 적어 시간지정 예약</b>해야 하고 시간 변경·취소가 안 됩니다(예약 시간 5분 전 도착, 5분 넘으면 입장 불가). 성당 입장 자체는 무료지만 줄이 깁니다.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>돔 463계단·종탑 414계단 모두 <b>엘리베이터가 없어요</b>. 임산부·심장질환·어지럼증이 있으면 종탑 전망이나 미켈란젤로 광장으로 대신하세요.</li>
+            <li>큰 가방·유모차는 보관소에(접는 유모차만 가능). 성당 입장은 어깨와 무릎을 가리면 되고, 반바지를 입었다면 스카프·얇은 긴옷으로 덮어 주세요.</li>
+            <li>아침 8~9시 성당·돔 입장이 가장 한산하고 시원해요.</li>
+          </ul>
+          <p class="spot__credit">사진: Petar Milošević / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita/accademia-david.jpg" alt="아카데미아 미술관 아치 아래의 미켈란젤로 다비드 상" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>아카데미아 미술관 (다비드 상)</h3>
+          <p class="spot__vn">Galleria dell’Accademia · 피렌체 · 두오모 도보 3분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">성인 €27(온라인) · 만 18세 미만 무료(예약 €4)</span>
+            <span class="spot__chip">화~일 08:15~18:50(월 휴관)</span>
+            <span class="spot__chip">예약 권장</span>
+            <span class="spot__chip">1시간 15분</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=43.7768,11.2587" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>높이 5m가 넘는 <b>미켈란젤로의 〈다비드〉 원본</b>. 천장이 열린 돔 아래 비스듬히 서 있어 어느 각도에서 봐도 멋지고, 뒤에 이어지는 <b>미완성 노예상</b>들이 작업 과정을 보여 줘요.</li>
+            <li>악기 박물관과 스트라디바리우스 바이올린, 미켈란젤로의 〈피에타〉도 있습니다.</li>
+            <li>두오모·우피치와 도보 3~8분 거리라 미술관 사이 이동이 쉬워요.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — <b>2026년 12월 15일부터</b> 성인 현장 <b>€23</b>·온라인 <b>€27</b>(예약 수수료 €4 포함)로 올랐어요(예전 €16→€20→€23). EU 18~25세 €2, <b>만 18세 미만 무료</b>(온라인 예약 시 €4). 공식 채널은 galleriaaccademiafirenze.it의 B-Ticket. 화~일 08:15~18:50(입장 마감 18:10), <b>월요일 휴관</b>.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>예약 없이 가면 대기가 길어요. <b>아침 8:15 첫 시간대</b>를 예약하면 다비드를 가장 한산할 때 볼 수 있어요.</li>
+            <li>바르젤로 미술관까지 보고 싶으면 <b>아카데미아+바르젤로 48시간 통합권 €29</b>, 6개 박물관 72시간 통합권 €41도 있어요.</li>
+            <li>사진 촬영은 가능하지만 플래시·삼각대는 금지. 1층에 카페·화장실이 있어요.</li>
+          </ul>
+          <p class="spot__credit">사진: Mariordo / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita/uffizi.jpg" alt="아르노 강 건너에서 본 우피치 미술관의 건물과 회랑" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>우피치 미술관 (Uffizi)</h3>
+          <p class="spot__vn">Galleria degli Uffizi · 피렌체 · 시뇨리아 광장 옆</p>
+          <div class="spot__meta">
+            <span class="spot__chip">성인 €29(사전) · €25(당일), 16시 이후 €20·€16</span>
+            <span class="spot__chip">화~일 08:15~18:30(월 휴관)</span>
+            <span class="spot__chip">만 18세 미만 무료(예약 €4)</span>
+            <span class="spot__chip">2시간 30분</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=43.7678,11.2553" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>보티첼리의 <b>〈비너스의 탄생〉</b>·<b>〈봄〉</b>, 레오나르도·미켈란젤로·라파엘로·카라바조가 한 동선에 모여 있어요.</li>
+            <li>복도 창밖으로 <b>아르노 강과 베키오 다리</b>가 보여 쉬어 가기 좋아요.</li>
+            <li>실내 <b>에어컨</b>이 있어 한낮 피난처로도 딱 — Day 5 14시 시간대로 잡은 이유입니다.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — <b>2026년 1월 1일부터</b> 16시 이후 입장하는 ‘Afternoon’ 티켓이 생겼어요: <b>€16(당일)·€20(사전)</b>. 일반 입장은 €25(당일)·€29(사전), EU 18~25세 €2, <b>만 18세 미만 무료</b>(온라인 예약 시 €4). 모든 티켓에 이름이 적혀 신분증을 확인합니다. 화~일 08:15~18:30(마지막 입장 17:30), <b>월요일 휴관</b>. 공식은 tickets.uffizi.it.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>큰 가방·우산·삼각대는 무료 보관소에. 우피치 광장은 그늘을 찾기 어려워 모자·물병을 챙기세요.</li>
+            <li>보티첼리 방은 사람이 가장 많아요. 2층을 먼저 보고 내려오는 동선을 추천합니다.</li>
+            <li>오후 4시 이후엔 입장료가 싸고 한산해지는 대신 다 보기엔 시간이 촉박해요.</li>
+          </ul>
+          <p class="spot__credit">사진: Ingo Mehling / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita/pisa-tower.jpg" alt="일출 무렵 캄포 데이 미라콜리의 피사 두오모와 기울어진 사탑" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>피사의 사탑 &amp; 두오모 광장</h3>
+          <p class="spot__vn">Torre di Pisa · Piazza dei Miracoli · 피사 중앙역 도보 20분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">€20 시간지정(할인 없음)</span>
+            <span class="spot__chip">만 8세 미만 입장 불가</span>
+            <span class="spot__chip">251계단 · 약 30분</span>
+            <span class="spot__chip">온라인 15일 전 오픈</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=43.7230,10.3966" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>실제로 <b>기울어진 탑</b>에 올라가 보는 경험. 251계단을 돌아 꼭대기 전망대에 서면 광장과 피사 시내가 내려다보여요(약 30분).</li>
+            <li>“탑을 받치는 사진”“탑을 미는 사진” — 기적의 광장 잔디에서 가족 사진을 찍기 좋아요.</li>
+            <li>두오모(대성당)는 <b>탑 티켓을 가지고 있으면 무료</b>로 들어갈 수 있어요.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 12월 확인: <b>탑 €20, 할인 티켓 없음</b>. 안전상 <b>그 해에 만 8세가 되는 아이부터</b> 입장 가능(2027년 여름 기준 만 8세는 나이 확인 후 가능, 여권 지참). 온라인 티켓은 <b>방문 15일 전</b>부터 수량 한정 판매, 시간 변경은 1회만 가능하고 <b>지각하면 입장 불가·환불 없음</b>. 가방·배낭은 무료 보관소에 반드시 맡깁니다.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>피렌체 SMN역에서 지역열차 <b>약 1시간, 1인 €9.80</b>(고정). 피사 중앙역에서 광장까지 도보 20분, 버스 10분.</li>
+            <li>흰 대리석이 햇볕을 반사해 눈이 부셔요 — <b>선글라스·모자·양산</b> 필수.</li>
+            <li>오전 9~10시 첫 시간대가 덜 덥고 사진도 잘 나와요. 기차역 짐 보관소(KiPoint)를 활용하세요.</li>
+          </ul>
+          <p class="spot__credit">사진: MHoser / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita/st-marks-basilica.jpg" alt="산 마르코 광장과 황금빛 모자이크로 장식된 산 마르코 대성당의 정면" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>산 마르코 대성당 &amp; 광장</h3>
+          <p class="spot__vn">Basilica di San Marco · 베네치아 · 산 마르코 물버스 역 도보 3분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">€10 시간지정 · 만 10세 미만 무료</span>
+            <span class="spot__chip">월~토 09:30~17:15, 일 14:00~</span>
+            <span class="spot__chip">최대 90일 전 예약</span>
+            <span class="spot__chip">45분</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=45.4345,12.3396" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>천장 전체를 덮은 <b>황금 모자이크</b>와 2층 로지아의 <b>청동 말 조각</b>(로지아 데이 카발리). ‘비잔틴의 보물상자’ 같은 성당이에요.</li>
+            <li>종탑(산 마르코 캄파니레, €15)에 엘리베이터로 올라가면 베네치아 석호가 사방으로 펼쳐집니다.</li>
+            <li>광장·종루 아래에서 비둘기와 사진을 찍고, 이어서 두칼레 궁전·탄식의 다리로 도보 2분.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 10월 공식 요금표 기준 <b>대성당 입장 €10</b>(시간지정·실명). 팔라 디오로(€10), 박물관·로지아 데이 카발리(€14~)는 추가, 풀티켓은 €30. <b>종탑은 별도 €15</b>. 만 10세 미만(안내에 따라 11세 미만) 무료. 예약은 공식 tickets.basilicasanmarco.it에서 <b>최대 90일 전</b>부터. 월~토 09:30~17:15(마지막 입장 16:45), 일요일은 14:00 개방(오전엔 박물관·로지아만).</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li><b>어깨·무릎을 가리고</b> 큰 가방·배낭·우산은 반입 금지(주변 보관소 이용). 입장 시간 5분 전 도착.</li>
+            <li>성당 안·박물관 일부는 사진 촬영이 제한돼요. 안내판을 따라 주세요.</li>
+            <li>광장·물버스에는 소매치기가 많아요. 가방은 앞으로 메고, 아이 손을 꼭 잡으세요.</li>
+          </ul>
+          <p class="spot__credit">사진: Raimond Spekking / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <!-- 12 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita/doges-palace.jpg" alt="바다 쪽에서 본 베네치아 두칼레 궁전의 고딕 양식 외관" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>두칼레 궁전 (총독궁) &amp; 탄식의 다리</h3>
+          <p class="spot__vn">Palazzo Ducale · 베네치아 · 산 마르코 광장 옆</p>
+          <div class="spot__meta">
+            <span class="spot__chip">€30 온라인(30일 전) · 현장 €35</span>
+            <span class="spot__chip">6~14세 €15 · 5세 이하 무료</span>
+            <span class="spot__chip">09:00~19:00(마지막 입장 18:00)</span>
+            <span class="spot__chip">2시간</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=45.4339,12.3403" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>베네치아 공화국의 총독이 살던 궁전. <b>황금 계단</b>과 대평의회실의 거대한 그림, 무기고가 볼거리예요.</li>
+            <li>궁전 안으로 난 <b>탄식의 다리</b>를 건너 옛 감옥으로 이어지는 길 — ‘죄수가 탄식하던 다리’ 이야기를 해 주면 아이가 몰입해요.</li>
+            <li>티켓 하나로 <b>코레르 박물관·고고학 박물관·마르치아나 도서관</b>까지 들어갑니다. 앱 오디오가이드 포함.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 11월 확인: ‘성 마르코 광장 박물관’ 티켓 <b>€35</b>, <b>온라인 30일 전까지 예약하면 €30</b>. 6~14세 €15, 5세 이하 무료. 공식 안내의 <b>‘시니어+주니어’ 할인</b>은 어른 2명과 16세 이하 아이가 함께하는 팀 전원을 €15로 안내하고 있어요(예약 화면에서 적용 여부 확인). 4~10월 09:00~19:00(마지막 입장 18:00), 2026년 5월 1일~9월 26일에는 금·토 <b>23시까지 야간 개장</b>.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>오전 첫 시간대가 한산해요. 대성당(9:30) → 두칼레(11:00) 순서로 붙이기 좋습니다.</li>
+            <li>큰 가방·배낭은 보관소에 맡깁니다. 사진 촬영 가능(플래시·삼각대 금지).</li>
+            <li>여름엔 궁전 안도 붐비니, 한낮엔 숙소로 돌아가 쉬고 다시 오는 것도 방법이에요.</li>
+          </ul>
+          <p class="spot__credit">사진: Didier Descouens / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="spot-src">
+      <b>확인 기준</b> — 2026년 10~12월에 확인한 공식 발권처·요금표 자료입니다. Parco archeologico del Colosseo(콜로세움), Musei Vaticani(바티칸 박물관), Basilica di San Pietro(성 베드로), Musei Italiani·Direzione Musei nazionali Roma(판테온), Fontana di Trevi, Opera di Santa Maria del Fiore(피렌체 두오모), Galleria dell’Accademia, Gallerie degli Uffizi, Opera della Primaziale Pisana(피사), Procuratoria di San Marco(산 마르코), Fondazione Musei Civici di Venezia(두칼레) 공식 안내와 2026년 11~12월 보도를 대조해 정리했습니다. 요금·운영시간·예약 오픈 시점은 수시로 바뀌니 떠나기 전에 공식 안내를 한 번 더 확인하세요. 사진 12장은 모두 Wikimedia Commons에서 내려받아 저장소(`assets/spots-ita/`)에 넣었고, 출처와 라이선스를 카드와 README에 적었습니다. 맨 위 히어로 일러스트는 이 페이지용으로 새로 만든 AI 생성 이미지입니다.
+    </p>
+  </div>
+</template>
+<template id="tpl-italy-vote">
+<div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Family Vote</span>
+      <h2>가족 의견 모으기</h2>
+      <p>날짜는 7월 24일~31일로 정해졌어요. 로마·피렌체·베네치아 큰 틀은 정해졌으니, <b>피사 반나절</b>과 <b>베네치아 곤돌라</b> 두 가지만 정하면 일정이 완성됩니다.</p>
+    </div>
+
+    <div class="vote card">
+      <div class="q">
+        <h3>피사의 기울어진 탑, 반나절 들를까요?</h3>
+        <p>Day 6 아침 피렌체에서 지역열차로 1시간. 탑 입장은 €20·30분(251계단)이고, 만 8세가 되는 해부터 오를 수 있어요. 아침 일찍 다녀오면 오후에 베네치아로 넘어갑니다.</p>
+        <div class="pick" role="radiogroup" aria-label="피사 반나절 일정">
+          <label><input type="radio" name="pisa" value="들러요 (피사 반나절)"> 들러요 (피사 반나절)</label>
+          <label><input type="radio" name="pisa" value="피렌체에서 여유롭게"> 피렌체에서 여유롭게</label>
+          <label><input type="radio" name="pisa" value="아직 모르겠어요"> 아직 모르겠어요</label>
+        </div>
+        <div class="vote-result" data-vote-out="pisa" aria-live="polite"></div>
+      </div>
+
+      <div class="q">
+        <h3>베네치아 곤돌라 30분, 탈까요?</h3>
+        <p>공식 요금은 낮(09:00~19:00) 30분 <b>€90/보트</b>(최대 5명, 셋이 타면 넉넉해요). 19시 이후는 35분 €110. 예산이 부담되면 75분권 €9.50짜리 vaporetto 1호선으로 대운하를 봐도 좋아요.</p>
+        <div class="pick" role="radiogroup" aria-label="베네치아 곤돌라">
+          <label><input type="radio" name="gondola" value="타요 (낮 30분·보트당 €90)"> 타요 (낮 30분·보트당 €90)</label>
+          <label><input type="radio" name="gondola" value="vaporetto로 대신"> vaporetto 대운하로 대신</label>
+          <label><input type="radio" name="gondola" value="아직 모르겠어요"> 아직 모르겠어요</label>
+        </div>
+        <div class="vote-result" data-vote-out="gondola" aria-live="polite"></div>
+      </div>
+
+      <p class="vote-help">선택은 이 폰에만 저장됩니다. 여러 사람의 의견은 각자 고른 뒤 서로 말로 확인해 주세요.</p>
+
+      <div class="ask">
+        <b>정해지면 알려 주세요</b><br>
+        피사 반나절이나 곤돌라 여부가 정해지면 알려 주세요. 그때마다 이 페이지의 일정표·지도·예약 타임라인을 실제 계획으로 바꿔 두겠습니다.
+      </div>
+    </div>
+  </div>
+</template>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function () {
@@ -3768,11 +4637,406 @@
     }
   ];
 
+  /* ---------- 이탈리아 데이터 (빌드 시 삽입) ---------- */
+  /* ---------- 이탈리아 데이터 (로마 → 피렌체 → 피사 → 베네치아) ---------- */
+  var ITALY_DAYS = [
+    {
+      id: 'd1', tab: 'Day 1', date: '7/24 (토)', color: '#a1442a',
+      title: 'Day 1 · 7/24 (토) 부산 → 인천 → 로마 도착',
+      head: '부산 → 인천 → 로마 도착',
+      theme: '7/24 (토) · 긴 이동일, 도착하면 바로 쉬기',
+      blurb: '김해에서 인천으로 간 뒤 인천 직항으로 로마 피우미치노 공항에 저녁 도착합니다. 레오나르도 익스프레스로 테르미니 역까지 32분, 숙소에 들어가면 바로 잠자리예요. 첫날은 일정을 비워 두었습니다.',
+      center: [41.85, 12.375], zoom: 10.5,
+      draft: '확정 후 채우기: 항공편명 / 숙소 주소 / 공항열차 시간',
+      time: [
+        { t: '06:10', b: '김해공항 · 인천 연결 수속', s: '대한항공 내항기(KE1402 07:00 출발) 기준, 여권·짐을 로마까지 부치기' },
+        { t: '07:00', b: '김해 → 인천 08:10', s: '대한항공, 약 1시간 10분. 인천 T2에서 국제선 환승' },
+        { t: '11:30', b: '인천공항 T2 환승 · 점심', s: '국제선 출발 2시간 전 도착, 라면·분식 먹고 물 채우기' },
+        { t: '13:20', b: '인천 → 로마 피우미치노 19:30', s: '대한항공 KE931 직항 13시간 10분 · 시차 -7시간 (2026년 여름 스케줄, 2027년 미확인)' },
+        { t: '20:20', b: '레오나르도 익스프레스', s: '공항역 → 로마 테르미니 32분 · 성인 €14(4~12세 동반 1명 무료) · 15~30분 간격' },
+        { t: '21:15', b: '숙소 체크인 · 간단 저녁', s: '테르미니 주변 마트·식당에서 간단히, 아이는 바로 씻고 자기' }
+      ],
+      spots: [
+        { n: '로마 피우미치노 공항 (FCO)', c: 'airport', lat: 41.7999, lng: 12.2462,
+          d: '인천에서 직항으로 내리는 로마의 관문. 터미널 3에서 도보로 레오나르도 익스프레스 역이 이어집니다.',
+          w: '레오나르도 익스프레스 32분 · 성인 €14 · 4~12세 동반 1명 무료', dur: '입국·수하물 1시간', mv: '직항 13시간 10분' },
+        { n: '로마 테르미니 역', c: 'move', lat: 41.9010, lng: 12.5010,
+          d: '공항열차가 도착하는 로마의 중앙역. 지하철 A·B 노선과 고속열차가 모두 여기서 출발합니다.',
+          w: '공항열차 승강장 23·24번 · 지하철 A·B · 고속열차', dur: '—', mv: '레오나르도 익스프레스 32분' },
+        { n: '테르미니 주변 숙소 구역', c: 'stay', lat: 41.9025, lng: 12.5038,
+          d: '첫날 늦은 도착이라 역 도보 5~10분 숙소가 편해요. 주변에 마트·식당이 있어 간단히 저녁을 먹고 쉽니다.',
+          w: '체크인 15:00 전후(늦은 도착 사전 연락) · 엘리베이터·에어컨 확인', dur: '숙박 3박', mv: '도보 5~10분' }
+      ]
+    },
+    {
+      id: 'd2', tab: 'Day 2', date: '7/25 (일)', color: '#c26a1b',
+      title: 'Day 2 · 7/25 (일) 콜로세움 &amp; 포로 로마노',
+      head: '콜로세움 &amp; 포로 로마노 · 트레비 분수',
+      theme: '7/25 (일) · 오전 유적, 한낮 휴식, 저녁 분수 산책',
+      blurb: '콜로세움 8:30 첫 입장 시간을 예약해 더위가 오르기 전에 보고, 포로 로마노·팔라티노를 훑은 뒤 숙소로 돌아가 쉽니다. 해가 기울면 트레비 분수와 나보나 광장을 걷습니다.',
+      center: [41.893, 12.486], zoom: 15,
+      draft: '확정 후 채우기: 콜로세움 예약 시간 / 점심 식당',
+      time: [
+        { t: '07:30', b: '숙소 조식 · 출발', s: '물병 채우기(나소네 식수대), 모자·양산·선크림' },
+        { t: '08:30', b: '콜로세움 입장', s: '시간지정 예약 필수(30일 전 오픈) · 성인 €18, 만 18세 미만 무료예약 · 체류 75분' },
+        { t: '10:15', b: '포로 로마노 · 팔라티노 언덕', s: '같은 24시간 통합권 · 그늘 적어 오전 추천' },
+        { t: '12:30', b: '점심', s: '몬티 골목으로 걸어가 현지 식당·파스타' },
+        { t: '14:30', b: '숙소 휴식 · 낮잠', s: '35℃ 안팎 폭염 피하기, 물·아이 간식 챙기기' },
+        { t: '18:30', b: '트레비 분수', s: '분수 안쪽 €2(6세 미만 무료) · 22시 이후엔 밖에서 무료' },
+        { t: '19:30', b: '나보나 광장 산책 · 저녁', s: '광장 분수·거리 공연 구경, 젤라토 한 스쿱' }
+      ],
+      spots: [
+        { n: '콜로세움', c: 'sight', lat: 41.8902, lng: 12.4922,
+          d: '2,000년 전 로마의 원형경기장. 1~2층과 콜로세움 박물관, 포로 로마노·팔라티노까지 24시간 통합권입니다.',
+          w: '08:30~ (여름) · 성인 €18, 만 18세 미만 무료(예약 필요) · 시간지정 예약 필수', dur: '1시간 15분', mv: '지하철 B 콜로세오 역 도보 3분' },
+        { n: '포로 로마노 · 팔라티노 언덕', c: 'sight', lat: 41.8925, lng: 12.4853,
+          d: '로마 제국의 광장과 황제의 궁전 터. 콜로세움 티켓 하나로 입장 시간 전후 24시간 안에 볼 수 있어요.',
+          w: '09:00~ · 통합권 포함 · 그늘 적어 오전·늦은 오후 추천', dur: '1시간 30분', mv: '도보 5분' },
+        { n: '트레비 분수', c: 'sight', lat: 41.9009, lng: 12.4833,
+          d: '오른손으로 왼쪽 어깨 너머로 동전을 던지면 다시 로마에 온다는 분수. 2026년 2월부터 분수 안쪽은 €2입니다.',
+          w: '09:00~22:00(월·금 11:30~) · 안쪽 €2(6세 미만 무료) · 22시 이후 외부 무료', dur: '30분', mv: '도보 15분' },
+        { n: '나보나 광장', c: 'food', lat: 41.8992, lng: 12.4731,
+          d: '베르니니의 분수와 보로미니 성당이 마주 보는 로마에서 가장 긴 광장. 저녁 산책과 젤라토 코스로 좋아요.',
+          w: '24시간 개방 · 무료 · 저녁 산책 추천', dur: '45분', mv: '도보 8분' }
+      ]
+    },
+    {
+      id: 'd3', tab: 'Day 3', date: '7/26 (월)', color: '#7a5aa6',
+      title: 'Day 3 · 7/26 (월) 바티칸 박물관 &amp; 성 베드로 대성당',
+      head: '바티칸 박물관 &amp; 성 베드로 대성당',
+      theme: '7/26 (월) · 오전 바티칸, 오후 휴식, 저녁 트라스테베레',
+      blurb: '바티칸 박물관 8:00 첫 시간대를 예약해 에어컨 아래에서 시스티나 예배당까지 보고, 성 베드로 대성당과 돔 전망대에 오릅니다. 오후엔 숙소에서 쉬고 저녁엔 트라스테베레에서 저녁을 먹어요.',
+      center: [41.904, 12.458], zoom: 15,
+      draft: '확정 후 채우기: 바티칸 박물관 예약 시간 / 돔 리프트 시간 / 저녁 식당',
+      time: [
+        { t: '07:20', b: '숙소 출발', s: '지하철 A 오타비아노 역 하차, 도보 포함 약 25분' },
+        { t: '08:00', b: '바티칸 박물관 · 시스티나 예배당', s: '온라인 성인 €27·7~18세 €15·6세 이하 무료 (2027년부터 성인 €22+€5)' },
+        { t: '11:30', b: '성 베드로 대성당', s: '무료 · 보안 검색 · 어깨·무릎 가리기 · 물·모자 복장 규정' },
+        { t: '12:30', b: '성 베드로 돔 전망대', s: '리프트+계단 €22(온라인)·320계단, 힘들면 대성당만도 좋아요' },
+        { t: '13:30', b: '점심 · 숙소 휴식', s: '바티칸 주변보다 숙소 근처가 한산하고 시원해요' },
+        { t: '18:30', b: '트라스테베레 산책 · 저녁', s: '트램 8번으로 이동, 골목 식당에서 파스타·피자' }
+      ],
+      spots: [
+        { n: '바티칸 박물관 · 시스티나 예배당', c: 'sight', lat: 41.9065, lng: 12.4536,
+          d: '미켈란젤로의 시스티나 천장화와 라파엘로의 방. 실내 동선이 길어 한낮 폭염을 피하기에 가장 좋은 곳입니다.',
+          w: '월~토 08:00~20:00(마지막 입장 18:00) · 성인 €27(온라인), 7~18세 €15 · 예약 권장', dur: '3시간', mv: '지하철 A 오타비아노 역 도보 10분' },
+        { n: '성 베드로 대성당', c: 'sight', lat: 41.9022, lng: 12.4539,
+          d: '세계에서 가장 큰 가톨릭 성당. 입장은 무료지만 보안 검색 줄이 길어 아침 일찍이 좋아요. 수요일 오전은 교황 알현으로 통제될 수 있습니다.',
+          w: '07:00~19:00(여름 연장) · 무료 · 보안 검색 있음 · 어깨·무릎 복장 규정', dur: '1시간', mv: '도보 10분' },
+        { n: '성 베드로 돔 전망대 (쿠폴라)', c: 'sight', lat: 41.9022, lng: 12.4537,
+          d: '대성당 꼭대기 돔. 리프트를 타도 마지막 320계단(전체 551계단)은 걸어 올라가야 하고, 로마 시내가 한눈에 보입니다.',
+          w: '07:30~18:00(여름) · 계단 €17·리프트 €22(온라인) · 320~551계단', dur: '1시간', mv: '대성당 안쪽 입구' },
+        { n: '트라스테베레', c: 'food', lat: 41.8890, lng: 12.4700,
+          d: '테베레 강 건너 옛 골목 동네. 트라스테베레 다리와 산타 마리아 광장을 중심으로 저녁 식당이 많아요.',
+          w: '저녁 산책 · 트라스테베레 다리·산타 마리아 광장', dur: '2시간', mv: '트램 8번·택시 15분' }
+      ]
+    },
+    {
+      id: 'd4', tab: 'Day 4', date: '7/27 (화)', color: '#2f74c0',
+      title: 'Day 4 · 7/27 (화) 로마 → 피렌체',
+      head: '판테온 아침 산책 &amp; 피렌체로 이동',
+      theme: '7/27 (화) · 오전 판테온, 오후 고속열차 1시간 35분',
+      blurb: '체크아웃 전에 판테온과 나보나 광장을 아침에 한 바퀴. 테르미니 역에서 고속열차로 피렌체에 넘어가, 해 질 무렵 미켈란젤로 광장에서 피렌체 전경을 봅니다.',
+      center: [42.84, 11.85], zoom: 8,
+      draft: '확정 후 채우기: 고속열차 편명·좌석 / 피렌체 숙소 주소',
+      time: [
+        { t: '08:00', b: '조식 · 짐 정리', s: '체크아웃 전 짐을 미리 묶어 두기' },
+        { t: '09:00', b: '판테온', s: '성인 €7·만 18세 미만 무료 · 돔 천창에서 쏟아지는 빛 · 30분' },
+        { t: '10:00', b: '나보나 광장 · 캄포 데이 피오리', s: '아침 시장 구경, 젤라토 한 스쿱' },
+        { t: '11:00', b: '숙소 체크아웃 → 테르미니 역', s: '짐 챙겨 도보 또는 택시 10분' },
+        { t: '12:10', b: '로마 테르미니 → 피렌체 SMN', s: 'Frecciarossa·Italo 약 1시간 35분 · 조기 1인 €15~30 · 4~14세 50%' },
+        { t: '13:45', b: '피렌체 도착 · 숙소에 짐 맡기기', s: '역 도보 5~10분 숙소, 체크인 전 짐 보관' },
+        { t: '15:30', b: '두오모 광장 산책 · 카페 휴식', s: '한낮엔 그늘·실내 카페에서, 광장·세례당 외관 구경' },
+        { t: '17:30', b: '미켈란젤로 광장', s: '버스 12·13번, 해 질 무렵 피렌체 지붕 전경' },
+        { t: '19:30', b: '피렌체 저녁', s: '비스테카 알라 피오렌티나·파스타, 아이는 젤라토' }
+      ],
+      spots: [
+        { n: '판테온', c: 'sight', lat: 41.8986, lng: 12.4769,
+          d: '2,000년 된 돔 성당. 지름 9m의 천창(오쿨루스)으로 빛과 비가 들어옵니다. 2026년 7월부터 성인 €7이에요.',
+          w: '09:00~19:00(입장 마감 18:30) · 성인 €7, 만 18세 미만 무료 · 예약 선택', dur: '30분', mv: '숙소에서 도보·택시' },
+        { n: '로마 테르미니 역', c: 'move', lat: 41.9010, lng: 12.5010,
+          d: '고속열차가 출발하는 로마 중앙역. 출발 15분 전에 도착해 전광판에서 승강장(binario)을 확인하세요.',
+          w: '출발 15분 전 도착 · 승강장은 전광판 확인 · QR 개찰', dur: '—', mv: 'Frecciarossa 1시간 35분' },
+        { n: '피렌체 산타 마리아 노벨라 역 (SMN)', c: 'move', lat: 43.7764, lng: 11.2479,
+          d: '피렌체 중앙역. 두오모까지 도보 8~10분이고, 역 안에 짐 보관소(KiPoint)가 있습니다.',
+          w: '도착 · 숙소까지 도보 5~10분 · 짐 보관 KiPoint(유료)', dur: '—', mv: '도보·택시' },
+        { n: '피렌체 두오모 광장', c: 'sight', lat: 43.7731, lng: 11.2560,
+          d: '산타 마리아 델 피오레 대성당과 조토의 종탑, 황금빛 세례당이 모인 광장. 해질녘 외관이 특히 예뻐요.',
+          w: '성당 무료(줄) · 돔 패스 성인 €30·7~14세 €12 · 광장은 무료', dur: '1시간', mv: '도보 8분' },
+        { n: '미켈란젤로 광장 (Piazzale Michelangelo)', c: 'sight', lat: 43.7629, lng: 11.2650,
+          d: '아르노 강 건너 언덕의 전망 광장. 피렌체 지붕과 두오모가 한 장에 담기는 해 질 무렵이 최고입니다.',
+          w: '무료 · 해 질 무렵 추천 · 버스 12·13번', dur: '45분', mv: '버스 15분' }
+      ]
+    },
+    {
+      id: 'd5', tab: 'Day 5', date: '7/28 (수)', color: '#5f8b3a',
+      title: 'Day 5 · 7/28 (수) 아카데미아 &amp; 두오모 돔 &amp; 우피치',
+      head: '아카데미아 &amp; 두오모 돔 · 우피치',
+      theme: '7/28 (수) · 오전 미술관·돔, 한낮 우피치(에어컨)',
+      blurb: '8:15 아카데미아에서 다비드 상을 보고, 두오모 돔에 오른 뒤 가장 더운 시간에는 에어컨이 시원한 우피치 미술관에서 보냅니다. 저녁엔 베키오 다리와 아르노 강을 걸어요.',
+      center: [43.7735, 11.2565], zoom: 16,
+      draft: '확정 후 채우기: 아카데미아·우피치·두오모 돔 예약 시간 / 점심 식당',
+      time: [
+        { t: '08:15', b: '아카데미아 미술관 (다비드)', s: '시간지정 예약 권장 · 성인 €27(온라인), 만 18세 미만 무료(예약 €4) · 월 휴관' },
+        { t: '10:00', b: '두오모 돔 (브루넬레스키의 돔)', s: '브루넬레스키 패스 성인 €30·7~14세 €12 · 시간지정 필수 · 463계단' },
+        { t: '11:30', b: '세례당 · 산 조반니', s: '패스에 포함, 황금 문과 천장 모자이크' },
+        { t: '12:30', b: '점심', s: '산 로렌초 시장·센트럴 마켓에서 피렌체식 샌드위치(판니니)' },
+        { t: '14:00', b: '우피치 미술관', s: '화~일 08:15~18:30(월 휴관) · 성인 €29 사전예약(16시 이후 €20) · 만 18세 미만 무료' },
+        { t: '17:00', b: '베키오 다리 · 아르노 강 산책', s: '금세공 상점이 늘어선 다리, 강바람이 시원해요' },
+        { t: '19:00', b: '피렌체 마지막 저녁', s: '토스카나 스테이크·리보리타(빵 수프) 도전' }
+      ],
+      spots: [
+        { n: '아카데미아 미술관 (미켈란젤로의 다비드)', c: 'sight', lat: 43.7768, lng: 11.2587,
+          d: '높이 5m가 넘는 미켈란젤로의 다비드 원본이 있는 미술관. 대기줄이 길어 시간지정 예약이 사실상 필수예요.',
+          w: '화~일 08:15~18:50(월 휴관) · 성인 €27(온라인), 만 18세 미만 무료(예약 €4)', dur: '1시간 15분', mv: '도보 5분' },
+        { n: '피렌체 두오모 & 돔', c: 'sight', lat: 43.7731, lng: 11.2558,
+          d: '브루넬레스키가 지은 거대한 벽돌 돔. 463계단을 올라 피렌체 지붕을 내려다보고, 세례당·종탑·박물관도 패스로 들어갑니다.',
+          w: '돔 08:15~18:45경 · 브루넬레스키 패스 성인 €30, 7~14세 €12 · 시간지정 필수', dur: '2시간', mv: '도보 3분' },
+        { n: '우피치 미술관', c: 'sight', lat: 43.7678, lng: 11.2553,
+          d: '보티첼리의 〈비너스의 탄생〉과 〈봄〉, 레오나르도·미켈란젤로·라파엘로가 한곳에. 에어컨이 시원해 한낮 피난처로도 좋아요.',
+          w: '화~일 08:15~18:30(월 휴관) · 성인 €29(사전)·€25(당일), 16시 이후 €20·€16 · 만 18세 미만 무료', dur: '2시간 30분', mv: '도보 6분' },
+        { n: '베키오 다리 (Ponte Vecchio)', c: 'sight', lat: 43.7679, lng: 11.2531,
+          d: '아르노 강 위에 금세공 상점이 늘어선 700년 된 다리. 해 질 무렵 산책과 사진 명소입니다.',
+          w: '무료 · 해 질 무렵 추천 · 상점 10:00~19:00경', dur: '40분', mv: '도보 6분' }
+      ]
+    },
+    {
+      id: 'd6', tab: 'Day 6', date: '7/29 (목)', color: '#b85c7a',
+      title: 'Day 6 · 7/29 (목) 피사 반나절 &amp; 베네치아 이동',
+      head: '피사 반나절 &amp; 베네치아로 이동',
+      theme: '7/29 (목) · 아침 피사, 오후 기차로 베네치아',
+      blurb: '큰 짐은 피렌체 숙소에 맡기고 아침 일찍 피사로. 기울어진 탑에 오르고 두오모 광장을 본 뒤 피렌체로 돌아와 짐을 챙기고, 오후 고속열차로 베네치아 산타 루치아 역에 갑니다.',
+      center: [44.6, 11.4], zoom: 7.5,
+      draft: '확정 후 채우기: 피사 사탑 시간 / 피렌체·베네치아 열차 편명',
+      time: [
+        { t: '07:30', b: '큰 짐은 숙소에 맡기고 출발', s: '데이백만: 물병·모자·양산·충전기' },
+        { t: '08:00', b: '피렌체 SMN → 피사 중앙역', s: '지역열차 약 1시간 · 1인 €9.80 · 종이표는 타기 전 개찰기' },
+        { t: '09:15', b: '피사의 사탑', s: '€20 시간지정 · 251계단 · 약 30분 · 가방은 무료 보관소 · 만 8세부터 입장' },
+        { t: '10:15', b: '피사 두오모 · 캄포 데이 미라콜리', s: '성당 무료(탑 티켓 소지 시) · 세례당·박물관은 별도' },
+        { t: '11:30', b: '점심 · 피사 중앙역', s: '피사식 토스카나 요리, 젤라토' },
+        { t: '12:30', b: '피사 → 피렌체 SMN → 숙소 짐 찾기', s: '약 1시간 · 역에서 숙소까지 도보 5~10분' },
+        { t: '15:20', b: '피렌체 SMN → 베네치아 산타 루치아', s: 'Frecciarossa·Italo 약 2시간 10분 직행 · 조기 1인 €19~30' },
+        { t: '17:30', b: '베네치아 도착 · 숙소 체크인', s: '역 도보 5~10분 숙소, 짐 풀고 저녁 산 마르코 광장 야경' }
+      ],
+      spots: [
+        { n: '피사의 사탑 (Torre di Pisa)', c: 'sight', lat: 43.7230, lng: 10.3966,
+          d: '기울어져도 650년을 버틴 흰 대리석 종탑. 251계단을 올라 탑 꼭대기에서 광장을 내려다봅니다.',
+          w: '08:30~ · €20 시간지정(할인 없음) · 만 8세 미만 입장 불가 · 온라인 15일 전 오픈', dur: '30분', mv: '피사 중앙역 도보 20분·버스 10분' },
+        { n: '피사 두오모 · 캄포 데이 미라콜리', c: 'sight', lat: 43.7234, lng: 10.3951,
+          d: '세계유산 ‘기적의 광장’. 로마네스크 대성당과 세례당, 모자이크가 고스란히 남아 있어요.',
+          w: '성당 무료(탑 티켓 소지 시 통과) · 세례당·박물관 별도', dur: '1시간', mv: '도보 3분' },
+        { n: '피렌체 SMN 역 (짐 보관)', c: 'move', lat: 43.7764, lng: 11.2479,
+          d: '피사에서 돌아와 숙소에서 큰 짐을 찾은 뒤, 베네치아행 고속열차를 타는 역.',
+          w: '짐 보관 KiPoint(유료) 또는 숙소 보관 · 출발 15분 전 도착', dur: '—', mv: '고속열차 2시간 10분' },
+        { n: '베네치아 산타 루치아 역', c: 'move', lat: 45.4412, lng: 12.3207,
+          d: '대운하 바로 앞 베네치아 본섬의 기차역. 물버스(vaporetto) 승강장이 역 앞에 있습니다.',
+          w: '도착 · 대운하 앞 · vaporetto 1호선·2호선 승강장', dur: '—', mv: 'vaporetto·도보' },
+        { n: '산 마르코 광장 (야경)', c: 'sight', lat: 45.4341, lng: 12.3388,
+          d: '낮의 인파가 빠진 밤엔 대성당과 종루가 조명에 빛나는 광장을 여유롭게 걸을 수 있어요.',
+          w: '무료 · 밤엔 한산 · 광장 주변 오케스트라 연주', dur: '40분', mv: 'vaporetto 1호선 20분' }
+      ]
+    },
+    {
+      id: 'd7', tab: 'Day 7', date: '7/30 (금)', color: '#1f8a8a',
+      title: 'Day 7 · 7/30 (금) 산 마르코 대성당 &amp; 두칼레 · 곤돌라',
+      head: '산 마르코 대성당 &amp; 두칼레 · 곤돌라',
+      theme: '7/30 (금) · 오전 대성당·궁전, 한낮 휴식, 늦은 오후 곤돌라',
+      blurb: '9:30 예약한 산 마르코 대성당에 들어가고 이어서 두칼레(총독궁)를 봅니다. 한낮엔 숙소에서 쉬고, 해가 기울면 곤돌라 30분과 리알토 다리, 저녁 대운하 야경.',
+      center: [45.435, 12.337], zoom: 16,
+      draft: '확정 후 채우기: 대성당·두칼레 예약 시간 / 곤돌라 선착장 / 저녁 식당',
+      time: [
+        { t: '09:00', b: '산 마르코 광장 · 종루 아래', s: '물버스 1호선 산 마르코 역 하차, 광장 아치 그늘에서 대기' },
+        { t: '09:30', b: '산 마르코 대성당', s: '예약 €10(만 10세 미만 무료) · 어깨·무릎 가리기 · 큰 가방·배낭 불가' },
+        { t: '11:00', b: '두칼레 궁전 · 탄식의 다리', s: '€30(온라인 30일 전)·현장 €35 · 6~14세 €15, 5세 이하 무료 · 09:00~19:00' },
+        { t: '13:00', b: '점심 · 젤라토 · 숙소 휴식', s: '한낮 28~33℃ 습함, 숙소에서 물·간식 충전' },
+        { t: '16:00', b: '곤돌라 30분', s: '낮 09:00~19:00 €90/보트(최대 5명) · 19시 이후 €110/35분 · 출발 전 요금 확인' },
+        { t: '17:00', b: '리알토 다리 · 리알토 시장', s: '과일·생선 시장과 대운하 전망, 아침 시장은 오전에' },
+        { t: '19:00', b: '저녁 후 대운하 야경', s: '1호선 vaporetto를 타고 산타 루치아·리알토 사이 대운하 풍경' }
+      ],
+      spots: [
+        { n: '산 마르코 대성당', c: 'sight', lat: 45.4345, lng: 12.3396,
+          d: '황금 모자이크와 청동 말 조각이 있는 베네치아의 대성당. 시간지정 예약제로 바뀌어 줄을 덜 서고 들어갑니다.',
+          w: '월~토 09:30~17:15(마지막 입장 16:45), 일 14:00~ · €10 시간지정, 만 10세 미만 무료', dur: '45분', mv: '물버스 1호선 산 마르코 역 도보 3분' },
+        { n: '두칼레 궁전 (총독궁)', c: 'sight', lat: 45.4339, lng: 12.3403,
+          d: '베네치아 공화국의 총독이 살던 궁전. 황금 계단과 거대한 회의실, 탄식의 다리를 지나 감옥까지 이어집니다.',
+          w: '09:00~19:00(마지막 입장 18:00) · €30 온라인(30일 전), 현장 €35 · 6~14세 €15, 5세 이하 무료', dur: '2시간', mv: '도보 2분' },
+        { n: '곤돌라 선착장 (두칼레 앞)', c: 'sight', lat: 45.4335, lng: 12.3395,
+          d: '30분 코스로 작은 운하와 대운하 입구를 돕니다. 보트당 요금이라 셋이 타면 1인 부담이 줄어요.',
+          w: '09:00~19:00 €90/30분(보트당·최대 5명), 19시 이후 €110/35분', dur: '30분', mv: '도보 2분' },
+        { n: '리알토 다리 & 시장', c: 'food', lat: 45.4380, lng: 12.3358,
+          d: '대운하를 아치 하나로 가로지르는 다리. 다리 옆 리알토 시장은 베네치아 사람들의 아침 장보는 곳이에요.',
+          w: '시장 07:30~13:30경(일 휴) · 다리 무료 · 사진 명소', dur: '1시간', mv: '도보 12분·vaporetto 1정거장' }
+      ]
+    },
+    {
+      id: 'd8', tab: 'Day 8', date: '7/31 (토)', color: '#8a6a4f',
+      title: 'Day 8 · 7/31 (토) 베네치아 마지막 오전 &amp; 귀국',
+      head: '베네치아 마지막 오전 &amp; 귀국',
+      theme: '7/31 (토) · 마지막 산책, 오후 공항, 밤 비행(기내 1박)',
+      blurb: '마지막 오전엔 살루테 성당·아르세날레 쪽을 한 번 더 산책하고, 오후에 마르코 폴로 공항으로 가서 환승 1회로 인천까지. 기내에서 1박 하고 8월 1일(일) 오후 인천·부산에 도착합니다.',
+      center: [45.44, 12.35], zoom: 12,
+      draft: '확정 후 채우기: 귀국편(환승 공항) / 공항버스 시간 / 밀라노 MXP 직항은 08:30 베네치아→밀라노 10:45 + 말펜사 익스프레스',
+      time: [
+        { t: '08:00', b: '조식 · 짐 정리, 체크아웃', s: '짐은 숙소에 맡기고 가볍게' },
+        { t: '09:00', b: '살루테 성당 · 아르세날레 산책', s: '시간 되면 무라노 섬(물버스 12번, 왕복 약 1시간)' },
+        { t: '11:30', b: '점심 · 마지막 젤라토', s: '리알토·산 폴로 쪽 작은 식당' },
+        { t: '12:30', b: '숙소에서 짐 찾기 → 피아차레 로마', s: '역 근처 숙소라 도보 5~10분' },
+        { t: '13:30', b: '피아차레 로마 → 공항', s: 'ATVO 공항버스 약 20~30분(또는 알리라구나 물버스 70~75분)' },
+        { t: '15:00', b: '마르코 폴로 공항 (VCE) 도착', s: '국제선 출발 2시간 30분 전, 환승 수하물 확인' },
+        { t: '18:00~', b: '베네치아 → 환승 1회 → 인천', s: '뮌헨·프랑크푸르트·이스탄불 등 환승, 기내에서 1박' },
+        { t: '16:00 (8/1)', b: '인천 도착 → 김해', s: '8/1(일) 오후 인천, 대한항공 국내선으로 김해까지' }
+      ],
+      spots: [
+        { n: '살루테 성당 · 아르세날레', c: 'sight', lat: 45.4306, lng: 12.3368,
+          d: '산 마르코 건너편 돔 성당과 옛 조선소 아르세날레의 문. 아침 산책으로 한적하고 시원해요.',
+          w: '살루테 성당 09:00~ · 입장 무료 · 아침 산책 추천', dur: '1시간', mv: '도보 10분' },
+        { n: '피아차레 로마 (공항버스)', c: 'move', lat: 45.4382, lng: 12.3185,
+          d: '베네치아 본섬의 버스·택시 종점. 공항버스와 물버스 알리라구나가 여기서 출발합니다.',
+          w: 'ATVO 공항버스 약 20~30분 · 알리라구나 70~75분', dur: '—', mv: '버스·물버스' },
+        { n: '베네치아 마르코 폴로 공항 (VCE)', c: 'airport', lat: 45.5053, lng: 12.3519,
+          d: '베네치아의 공항. 인천 직항이 없어 뮌헨·프랑크푸르트·이스탄불 등에서 1회 환승하거나, 밀라노 MXP 직항으로 돌아갑니다.',
+          w: '국제선 2시간 30분 전 도착 · 환승 1회(약 15~18시간)', dur: '—', mv: '환승 항공편' }
+      ]
+    }
+  ];
+
+  var ITALY_ALL_TAB = {
+    id: 'all', tab: '전체', color: '#a1442a',
+    title: '전체 · 7/24–7/31 여덟 날 동선',
+    blurb: '로마·피렌체·피사·베네치아를 잇는 여덟 날 동선을 한 장에 겹쳐 봅니다. 일자별 색 점선이 방문 순서이고, 핀 안 숫자는 그날 몇 번째 장소인지예요. 도시 안에서는 핀이 겹쳐 보이니 세부 동선은 Day 탭에서 확인하세요.'
+  };
+
+  var ITALY_BUD_ITEMS = [
+    { id: 'flight', label: '항공 (부산–인천–이탈리아 왕복 추정)', short: '항공', unit: '1인', qty: 3, qtyLabel: '3명',
+      min: 900000, max: 3000000, step: 50000, val: 1800000, color: '#a1442a' },
+    { id: 'hotel', label: '숙소 (로마 3박·피렌체 2박·베네치아 2박)', short: '숙소', unit: '1박', qty: 7, qtyLabel: '7박',
+      min: 120000, max: 800000, step: 10000, val: 350000, color: '#c26a1b' },
+    { id: 'train', label: '고속열차·공항철도 (로마→피렌체→피사→베네치아)', short: '기차', unit: '3인 합계', qty: 1, qtyLabel: '',
+      min: 100000, max: 1500000, step: 50000, val: 500000, color: '#7a5aa6' },
+    { id: 'tickets', label: '입장료·투어 (콜로세움·바티칸·우피치·사탑·두칼레 등)', short: '입장', unit: '3인 합계', qty: 1, qtyLabel: '',
+      min: 200000, max: 2000000, step: 50000, val: 900000, color: '#2f74c0' },
+    { id: 'food', label: '식비', short: '식비', unit: '3인 1일', qty: 8, qtyLabel: '8일',
+      min: 60000, max: 400000, step: 10000, val: 180000, color: '#5f8b3a' },
+    { id: 'etc', label: '시내교통·기타 (vaporetto·공항버스·보험·유심)', short: '교통·기타', unit: '3인 합계', qty: 1, qtyLabel: '',
+      min: 100000, max: 1000000, step: 50000, val: 450000, color: '#8a6a4f' }
+  ];
+  var ITALY_BUD_PRESETS = {
+    lean:     { flight: 1300000, hotel: 200000, train: 320000, tickets: 550000, food: 100000, etc: 250000 },
+    standard: { flight: 1800000, hotel: 350000, train: 500000, tickets: 900000, food: 180000, etc: 450000 },
+    comfy:    { flight: 2300000, hotel: 550000, train: 850000, tickets: 1300000, food: 260000, etc: 700000 }
+  };
+
+  var ITALY_CK_GROUPS = [
+    {
+      id: 'docs', title: '서류·입국', items: [
+        { id: 'passport', t: '여권 유효기간 확인 (출국일 기준 3개월 이상)', s: '2027-07-31 출국이면 2027-10-31 이후까지 유효, 10년 이내 발급' },
+        { id: 'kid-passport', t: '아이 여권 따로 확인', s: '어른 여권과 만료일이 달라요. 항공사는 6개월을 권하기도 해요' },
+        { id: 'etias', t: 'ETIAS 시행 여부 확인 (출발 전 공식 사이트)', s: '2026-12 기준 미시행·2027년 2분기 예정. travel-europe.europa.eu만 확인, 대행 사이트 주의' },
+        { id: 'ees', t: 'EES 첫 입국 생체등록 안내', s: '2026-04-10 전면 시행. 첫 입국 때 얼굴 사진·지문(12세 미만은 지문 없음)' },
+        { id: 'docs-offline', t: '항공·숙소·열차·미술관 티켓 QR 오프라인 저장', s: '휴대폰 캡처 + 종이 1부(바티칸·우피치·콜로세움·사탑)' },
+        { id: 'passport-copy', t: '여권 사본·사진 휴대폰 보관', s: '분실 대비, 아이 여권 사본도 따로' },
+        { id: 'return-ticket', t: '귀국 항공권·숙소 주소 준비', s: '입국심사에서 요구할 수 있어요' }
+      ]
+    },
+    {
+      id: 'book', title: '항공·기차·숙소·예약', items: [
+        { id: 'flight', t: '항공권 3명 (부산–인천–로마 IN / 베네치아 OUT)', s: '김해–인천 대한항공 연결, 인천–로마 직항(KE931·OZ561·TW405). 2027년 여름 운임 미확인' },
+        { id: 'hotel', t: '숙소 3곳 예약 (로마 3박·피렌체 2박·베네치아 2박)', s: '기차역 도보 10분, 패밀리룸·엘리베이터·에어컨 확인. 도시세 별도' },
+        { id: 'train1', t: '고속열차 로마→피렌체 예매', s: 'Trenitalia Frecciarossa·Italo 비교, 출발 15일 전 FrecciaFAMILY·Italo Family' },
+        { id: 'train2', t: '고속열차 피렌체→베네치아 예매', s: 'Firenze SMN → Venezia S.Lucia 직행 약 2시간 10분, 조기 예매' },
+        { id: 'colosseum', t: '콜로세움 시간지정 예약 (방문 30일 전 오픈)', s: 'ticketing.colosseo.it 공식 · 성인 €18, 만 18세 미만 무료예약 · 실명·ID 확인' },
+        { id: 'vatican', t: '바티칸 박물관·성 베드로 돔 예약', s: 'tickets.museivaticani.va 공식(성인 온라인 €27, 7~18세 €15). 돔은 리프트 €22 권장' },
+        { id: 'museums', t: '우피치·아카데미아·두오모 돔·두칼레 예약', s: '우피치 €29·아카데미아 €27(온라인), 두오모 브루넬레스키 패스 €30·€12, 두칼레 온라인 €30' }
+      ]
+    },
+    {
+      id: 'money', title: '돈·통신·전원', items: [
+        { id: 'card', t: '트래블카드·해외결제 카드', s: '카드사에 해외 사용 등록, 여권 이름과 같은 카드' },
+        { id: 'cash', t: '소액 유로(EUR) 현금 환전', s: '시장·젤라토·성당·버스 대비. 공항 환전소는 소액만' },
+        { id: 'esim', t: '유심·eSIM 준비', s: '어른 1명 데이터 + 나머지는 숙소 와이파이' },
+        { id: 'adapter', t: '전원 어댑터 C/F·L 겸용 + 멀티탭', s: '이탈리아 230V, C·F·L형. 한국 C/F 플러그는 대부분 호환, L형 소켓 대비' },
+        { id: 'powerbank', t: '보조배터리·충전 케이블', s: '기내 반입만 가능, 지도·티켓 QR 볼 일이 많아요' }
+      ]
+    },
+    {
+      id: 'health', title: '건강·폭염·상비약', items: [
+        { id: 'meds', t: '상비약 세트', s: '소화·설사·연고·밴드, 처방약은 영문 처방전' },
+        { id: 'kid-fever', t: '아이 해열제 · 체온계', s: '폭염·냉방·시차로 컨디션이 흔들릴 때' },
+        { id: 'sunscreen', t: '선크림·모자·선글라스', s: '자외선 강해요. 아이용 따로, 선크림은 자주 덧바르기' },
+        { id: 'cooltowel', t: '쿨토시·휴대용 선풍기·양산', s: '오전 11시~오후 4시 야외 대비' },
+        { id: 'bottle', t: '물병 (나소네 식수대용)', s: '로마 무료 식수대 약 2,500개, Waidy WOW 앱으로 위치 확인' },
+        { id: 'wipes', t: '손소독·물티슈·휴지', s: '공공 화장실이 드물고 유료인 곳이 있어요' }
+      ]
+    },
+    {
+      id: 'pack', title: '복장·가방·생활', items: [
+        { id: 'temple-scarf', t: '얇은 스카프·숄 (어깨 가리기)', s: '바티칸·성당·산 마르코 입장 복장, 냉방·햇볕 가리기 겸용' },
+        { id: 'temple-pants', t: '무릎 덮는 바지·치마', s: '성 베드로 대성당·바티칸 박물관은 무릎·어깨 모두 가려야 해요' },
+        { id: 'cardigan', t: '얇은 가디건·긴팔', s: '성당 복장·고속열차 에어컨 대비' },
+        { id: 'sneakers', t: '편한 운동화 (발이 편한 신발)', s: '자갈길·계단(두오모 463·사탑 251·돔 320계단)' },
+        { id: 'crossbag', t: '소매치기 방지 크로스백·지퍼 잠금', s: '가방은 몸 앞으로. 지갑·휴대폰 분리 보관' },
+        { id: 'umbrella', t: '접이식 우산·양산', s: '한낮 그늘과 드문 소나기 대비' },
+        { id: 'poncho', t: '얇은 우비', s: '7월 말 뇌우·소나기 대비, 아이용도' },
+        { id: 'kid-spare', t: '아이 여벌 옷 1~2벌', s: '땀·젤라토·비에 젖었을 때' },
+        { id: 'snacks', t: '아이 간식·이동용 물병', s: '대기줄·기차 이동용. 뜨거운 차 안 간식 주의' }
+      ]
+    },
+    {
+      id: 'final', title: '출발 전날', items: [
+        { id: 'checkin', t: '온라인 체크인 (국제선 24시간 전)', s: '김해–인천 연결편과 좌석 3명 함께 확인' },
+        { id: 'venice-fee', t: '베네치아 접근료 면제 등록 (숙박객 QR)', s: '7/24·25·30·31은 적용 예정일(08:30~16:30). cda.ve.it에서 아이 포함 전원 등록' },
+        { id: 'pisa', t: '피사 사탑·산 마르코 대성당 예약 확인', s: '피사는 15일 전 오픈, 산 마르코는 최대 90일 전 · 실명 티켓' },
+        { id: 'insurance', t: '여행자 보험 가입', s: '3명 모두, 해외 의료비·휴대품 도난 포함' },
+        { id: 'emergency', t: '비상 연락처 저장', s: '이탈리아 긴급 112 · 주이탈리아 대사관 +39-335-185-0499 · 영사콜센터 +82-2-3210-0404' },
+        { id: 'home', t: '집·택배 정리', s: '가스·전원 확인, 아이 학교·학원 일정 정리' }
+      ]
+    }
+  ];
+
+  var ITALY_PHRASE_GROUPS = [
+    {
+      id: 'greet', title: '인사·예절', hint: '만날 때 · 헤어질 때',
+      items: [
+        { ko: '안녕하세요 (낮)', vn: 'Buongiorno', ro: '부온조르노', tip: '이탈리아어는 성조가 없고 철자대로 읽어요. 오전~오후 이른 시간엔 Buongiorno, 해 질 무렵부터는 Buonasera(부오나세라)를 씁니다.' },
+        { ko: '안녕하세요 (저녁)', vn: 'Buonasera', ro: '부오나세라', tip: '저녁 식당·호텔 들어갈 때 Buonasera. 친구끼리는 Ciao(차오)를 만날 때와 헤어질 때 모두 써요.' },
+        { ko: '감사합니다', vn: 'Grazie', ro: '그라치에', tip: '더 정중하게는 “Grazie mille”(그라치에 밀레 · 정말 감사합니다).' },
+        { ko: '천만에요 / 부탁합니다', vn: 'Prego', ro: '프레고', tip: '대답·길 안내·“어서 오세요”까지 두루 쓰는 만능 말이에요.' },
+        { ko: '죄송합니다 / 실례합니다', vn: 'Mi scusi', ro: '미 스쿠지', tip: '어른·직원에게 정중하게. 친구끼리는 Scusa(스쿠자).' },
+        { ko: '안녕히 가세요', vn: 'Arrivederci', ro: '아리베데르치', tip: '헤어질 때의 인사. “Ciao”는 편한 사이에서만 쓰세요.' }
+      ]
+    },
+    {
+      id: 'food', title: '식당·카페', hint: '주문 · 아이와 함께 먹을 때',
+      items: [
+        { ko: '3명이에요 (어른 둘, 아이 하나)', vn: 'Siamo in tre: due adulti e un bambino', ro: '시아모 인 트레: 두에 아둘티 에 운 밤비노', tip: '“Siamo in tre”(셋이에요)만으로도 통해요. 남자아이는 bambino, 여자아이는 bambina(밤비나).' },
+        { ko: '메뉴판 주세요', vn: 'Il menù, per favore', ro: '일 메뉴, 페르 파보레', tip: '문장 끝에 per favore(뻬르 파보레 · 부탁합니다)를 붙이면 공손해져요.' },
+        { ko: '이거 주세요', vn: 'Questo, per favore', ro: '퀘스토, 페르 파보레', tip: '메뉴판을 손가락으로 가리키며 말하면 정확해요.' },
+        { ko: '물 주세요', vn: 'Acqua, per favore', ro: '아쿠아, 페르 파보레', tip: '“Acqua naturale”는 탄산 없는 물, “frizzante”는 탄산수. 수돗물은 보통 내주지 않아요.' },
+        { ko: '아이 의자 있어요?', vn: 'Avete un seggiolone?', ro: '아베테 운 세졸로네?', tip: 'seggiolone(세졸로네)은 아이용 높은 의자예요.' },
+        { ko: '포장해 주세요', vn: 'Da portare via', ro: '다 포르타레 비아', tip: '“Posso portare via?”(포쏘 포르타레 비아?)라고 물어도 돼요.' },
+        { ko: '계산해 주세요', vn: 'Il conto, per favore', ro: '일 콘토, 페르 파보레', tip: '카드는 “Posso pagare con la carta?”(포쏘 파가레 콘 라 카르타?). 자리세(coperto)가 1인 €2~3 붙을 수 있어요.' },
+        { ko: '정말 맛있어요!', vn: 'È buonissimo!', ro: '에 부오니시모!', tip: '젤라토 가게에서 “Buonissimo!”만 해도 미소로 답해 줘요.' }
+      ]
+    },
+    {
+      id: 'move', title: '이동·쇼핑·도움', hint: '기차역 · 가게 · 급할 때',
+      items: [
+        { ko: '얼마예요?', vn: 'Quanto costa?', ro: '콴토 코스타?', tip: '시장에서 흥정보다 정가인 곳이 많아요. “Quanto è?”(콴토 에?)도 같은 뜻.' },
+        { ko: '화장실 어디예요?', vn: 'Dov’è il bagno?', ro: '도베 일 바뇨?', tip: '카페에서 쓰려면 “Posso usare il bagno?”(포쏘 우자레 일 바뇨?) 먼저 물어보세요.' },
+        { ko: '카드 돼요?', vn: 'Posso pagare con la carta?', ro: '포쏘 파가레 콘 라 카르타?', tip: '작은 가게·시장은 현금만 받기도 해요. “Contanti”(콘탄티)는 현금.' },
+        { ko: '도와주세요!', vn: 'Aiuto!', ro: '아이우토!', tip: '급할 땐 “Aiuto!”. 공손하게는 “Mi può aiutare?”(미 푸오 아이우타레?). 긴급번호 112.' },
+        { ko: '피렌체행 기차는 몇 번 승강장이에요?', vn: 'Da quale binario parte il treno per Firenze?', ro: '다 콸레 비나리오 파르테 일 트레노 페르 피렌체?', tip: 'binario = 승강장. 역 전광판에서 출발(partenze) 시간·편명을 먼저 확인하세요.' },
+        { ko: '표 3장 주세요', vn: 'Tre biglietti, per favore', ro: '트레 빌리에티, 페르 파보레', tip: '어른 2·아이 1이면 “Due adulti e un bambino”(두에 아둘티 에 운 밤비노).' }
+      ]
+    }
+  ];
+
   /* ============================================================
      2-b. 여행지 설정 (텍스트·환율·경비·체크리스트·회화·공유)
      ============================================================ */
   var FX_FALLBACK_VND = { krwPerUnit: 0.05149, updated: '2026-12-26', live: false };
   var FX_FALLBACK_THB = { krwPerUnit: 39.34, updated: '2026-12-26', live: false };
+  var FX_FALLBACK_EUR = { krwPerUnit: 1430.62, updated: '2026-12-26', live: false };
 
   var TRIPS = {
     hanoi: {
@@ -3950,6 +5214,95 @@
         query: '?dest=chiangmai'
       },
       vote: { key: function (name) { return 'cm2027.vote.' + name + '.v1'; } }
+    },
+
+    italy: {
+      name: '이탈리아', flag: '🇮🇹', brand: '이탈리아 2027', themeColor: '#7e2f17',
+      days: ITALY_DAYS, allTab: ITALY_ALL_TAB,
+      summary: {
+        h2: '7박 8일, 표 하나로',
+        lead: 'Day 1부터 Day 8까지 <b>장소 · 소요시간 · 이동수단 · 참고사항</b>만 모았습니다. 이 표와 아래 <b>저장 이미지</b>는 일정 데이터 하나에서 자동으로 만들어지기 때문에, 일정을 고치면 표와 이미지도 함께 바뀝니다.',
+        hint: '2027.7.24(토)–7.31(토) · 3인 가족(초등 아이 동반) · 로마 3박 → 피렌체 2박 → 베네치아 2박',
+        legend3: '💸 요금·시간은 2026.12 확인 기준 · 기본 환율 2026-12-26',
+        saveLabel: '📥 이탈리아 요약 일정 이미지 저장',
+        alt: '이탈리아 7박 8일 일정 요약 이미지',
+        fileName: '이탈리아_7박8일_일정요약.png',
+        shareTitle: '이탈리아 7박 8일 일정 요약',
+        shareText: '2027.7.24–7.31 · 3인 가족 · 로마 3박 + 피렌체 2박 + 베네치아 2박',
+        foot: '이미지는 폰 세로 화면(폭 1080px)에 맞춰 만들어집니다. 저장이 막히는 앱(카카오톡 인앱 브라우저 등)에서는 미리보기 창이 뜨니, 사진을 <b>길게 눌러 ‘이미지 저장’</b>을 골라 주세요.',
+        png: {
+          eyebrow: '2027 이탈리아 가족여행',
+          sub: '2027.7.24(토) – 7.31(토) · 3인 가족 · 초등 아이 동반',
+          line: '로마 3박 + 피렌체 2박 + 베네치아 2박 · 요금·운영시간 2026.12 확인 기준',
+          foot: '일정이 바뀌면 이 페이지의 요약 탭에서 다시 저장하세요.',
+          url: 'hamting23-jpg.github.io/vietnam-family-trip · 지도·일정은 여행 중에도 열려요',
+          c1: '#7e2f17', c2: '#a1442a', c3: '#c26a1b', accent: '#ffe2a8', sea: '#8a3d20', line2: '#ecd9bf', bg: '#fdf7ee'
+        }
+      },
+      map: {
+        h2: '한눈에 보는 동선 지도',
+        lead: '<b>전체</b> 탭에서 로마·피렌체·피사·베네치아 8일 동선을 한 번에 보고, Day 탭에서는 그날 방문 순서대로 점선이 이어집니다. 핀이나 오른쪽 목록의 장소를 누르면 지도·팝업·목록이 함께 움직여요.',
+        aria: '이탈리아 가족여행 지도',
+        tip: '핀 색은 <b>일자</b>, 핀 안 글자는 <b>종류</b>(공=공항, 숙=숙소, 명=명소, 맛=맛집·시장, 이=이동)이고, 오른쪽 위 작은 숫자가 <b>그날 몇 번째</b> 장소입니다. <b>전체</b> 탭에서는 핀 안 글자가 Day 번호로 바뀝니다. Day 4·6은 도시 사이를 기차로 넘어가 점선이 길게 이어지고, Day 1의 공항 핀은 시내에서 서쪽 30km라 누르면 그쪽으로 지도가 이동합니다.'
+      },
+      money: {
+        h2: '유로 ↔ 원화 계산기',
+        lead: '유로 금액을 넣으면 원화로, 원화를 넣으면 유로로 바로 바뀝니다. 아래 물가표도 같은 환율로 계산됩니다.',
+        labelF: '유로 (EUR)', unitF: '유로', placeholderF: '100', placeholderKrw: '143,000',
+        defaultAmt: 100,
+        quick: [
+          { amt: 10, label: '10유로' }, { amt: 50, label: '50유로' },
+          { amt: 100, label: '100유로' }, { amt: 500, label: '500유로' }
+        ],
+        tip: '<b>암산 팁</b> — 유로에 <code>1,400을 곱하면</code> 대략 원화!<br>예) 10유로 → <b>약 14,300원</b> · 100유로 → <b>약 14만 3천원</b> · 50유로 → <b>약 7만 2천원</b>. 정확한 값은 위 계산기와 아래 물가표를 보세요.',
+        tableTitle: '현지 물가 감각', tableLead: '2026년 기준 대략적인 값 · 환율에 맞춰 자동 계산',
+        prices: [
+          { what: '에스프레소 한 잔 (바 카운터)', sub: '1.50유로', amt: 1.5 },
+          { what: '젤라토 스쿱 2개', sub: '3.50유로', amt: 3.5 },
+          { what: '마르게리타 피자 한 판', sub: '8유로', amt: 8 },
+          { what: '파스타 한 접시', sub: '12유로', amt: 12 },
+          { what: '생수 0.5L (나소네 물은 무료)', sub: '1유로', amt: 1 },
+          { what: '콜로세움 성인 입장권', sub: '18유로', amt: 18 },
+          { what: '고속열차 로마→피렌체 조기예매 (1인)', sub: '20유로', amt: 20 }
+        ],
+        disclaimer: '환율은 참고용입니다. 실제 환전·카드 결제 금액은 수수료와 적용 시점에 따라 다를 수 있어요. 기본 환율은 2026-12-26 기준(1유로≈1,430.62원).',
+        code: 'EUR', fxKey: 'it2027.fx.v1', fallback: FX_FALLBACK_EUR, roundStep: 1,
+        rateLine: function (fx) {
+          return '1유로 ≈ <b>' + fx.krwPerUnit.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '원</b>' +
+            ' <span style="color:#b8ab96">·</span> 100유로 ≈ ' + fmt(fx.krwPerUnit * 100) + '원' +
+            ' · 1,000유로 ≈ ' + fmt(fx.krwPerUnit * 1000) + '원';
+        }
+      },
+      budget: {
+        h2: '7박 8일 · 3인 예상 경비 계산기',
+        lead: '슬라이더나 금액을 바꾸면 3인 합계·1인당·하루 평균이 바로 다시 계산됩니다. 유로(EUR) 환산은 위 환율 계산기와 같은 환율을 씁니다.',
+        items: ITALY_BUD_ITEMS, presets: ITALY_BUD_PRESETS, key: 'it2027.budget.v1',
+        stayLabel: '숙소 7박 합계', unitWord: '유로',
+        note: '2026년 12월 기준 대략적인 시세(1유로≈1,430원)로 만든 참고값입니다. 2027년 여름 실제 항공 운임·숙소 요금은 미확인이며, 성수기·환율·예약 시점에 따라 크게 달라집니다. 도시세(1인 1박 €4~7)와 쇼핑·기념품은 빠져 있습니다.'
+      },
+      ck: {
+        key: 'it2027.checklist.v1', oldKey: null, groups: ITALY_CK_GROUPS,
+        lead: '각자 폰에서 열어 직접 체크하세요. 체크 표시와 <b>직접 추가한 항목</b>은 그 폰에만 저장됩니다. 필요 없는 항목은 ✕로 지우고, 없는 건 각 칸 아래에 적어 넣으면 됩니다.'
+      },
+      phrase: {
+        kicker: 'Italian Phrases', h2: '현지에서 바로 쓰는 이탈리아어 회화',
+        lead: '문장을 <b>누르면 큰 글씨 화면</b>이 떠서, 말이 안 풀릴 때 현지인에게 그대로 보여 줄 수 있어요. 지원 기기에서는 <b>🔊 음성 듣기</b>로 이탈리아어 발음도 들려줍니다.',
+        tip: '<b>발음 팁</b> — 이탈리아어는 철자대로 읽어요. C는 i·e 앞에서 “치”, G는 i·e 앞에서 “지”, GL은 “ㄹ리”, GN은 “ㄴ뇨”, SC는 i·e 앞에서 “시”예요. 문장 끝에 <b>per favore(뻬르 파보레 · 부탁합니다)</b>를 붙이면 공손해지고, <b>Grazie(그라치에)</b>면 충분해요. 물은 <b>Acqua naturale(탄산 없음)</b>·<b>frizzante(탄산)</b>를 구분하고, 식당 자리세(coperto)가 1인 €2~3 붙을 수 있어요.',
+        langTag: 'it', bcp47: 'it-IT', langName: '이탈리아어', groups: ITALY_PHRASE_GROUPS
+      },
+      itin: {
+        h2: '7박 8일 일정표 (7.24 – 7.31)',
+        lead: '로마 3박 + 피렌체 2박 + 베네치아 2박, 3명·초등 아이 기준입니다. 점선 칸은 예약이 끝나면 실제 정보로 채울 자리예요.',
+        weatherBig: '28–38℃',
+        weatherText: '<b>7월 말 이탈리아는 한여름.</b> 평년 낮 최고는 로마 31℃·피렌체 32℃·베네치아 28℃지만, 폭염이 오면 35~40℃까지 올라요(2026년 7월 로마도 35~38℃가 이어졌습니다). 오전 8~11시 야외, 12~16시는 실내(박물관·성당·숙소)나 카페 그늘에서 쉬고, 해가 진 뒤(21시경까지 밝음) 저녁 산책. 물병에 나소네(무료 식수대) 물을 채우고, 양산·모자·쿨토시·선크림을 늘 챙기세요.',
+        note: '<b>일정을 바꿀 때</b> — 피사가 부담되면 Day 6 오전을 피렌체 자유 시간으로 바꾸고 오후에 바로 베네치아로 가도 됩니다(고속열차 2시간 10분). 미술관이 많다 싶으면 우피치(Day 5 오후)를 빼고 두오모 돔·산 로렌초 시장으로 바꿔도 좋아요. 대신 우피치는 에어컨이 있어 한낮 쉼터로도 좋습니다. 7월 말은 뇌우·소나기가 드물게 오니 그날 아침 예보를 보고 순서를 바꾸세요.'
+      },
+      share: {
+        head: '[2027 이탈리아 가족여행] 7.24(토)–7.31(토) · 7박 8일 · 3명(초등 아이 동반)',
+        tail: '7/24(토) 부산(김해)→인천→로마 도착(현지 7박) · 로마 3박 + 피렌체 2박 + 베네치아 2박 · 7/31(토) 베네치아 출발(기내 1박) → 8/1(일) 인천·부산 도착',
+        query: '?dest=italy'
+      },
+      vote: { key: function (name) { return 'it2027.vote.' + name + '.v1'; } }
     }
   };
 
@@ -4099,9 +5452,9 @@
     var blurb = $('#mapBlurb');
     if (blurb) {
       blurb.innerHTML = isAll
-        ? '<b>' + esc(ALL_TAB.title) + '</b>' + esc(ALL_TAB.blurb) +
+        ? '<b>' + esc(htmlToText(ALL_TAB.title)) + '</b>' + esc(htmlToText(ALL_TAB.blurb)) +
           '<div class="meta">8일 · 핀 ' + items.length + '곳 · 일자별 점선</div>'
-        : '<b>' + esc(day.title) + '</b>' + esc(day.blurb) +
+        : '<b>' + esc(htmlToText(day.title)) + '</b>' + esc(htmlToText(day.blurb)) +
           '<div class="meta">핀 ' + items.length + '곳 · 번호 순서대로 점선이 이어집니다</div>';
     }
 
@@ -4228,7 +5581,7 @@
   /* ============================================================
      4. 환율 계산기 (open.er-api.com · 실패 시 기본 환율)
      ============================================================ */
-  var fxData = { hanoi: FX_FALLBACK_VND, chiangmai: FX_FALLBACK_THB };
+  var fxData = { hanoi: FX_FALLBACK_VND, chiangmai: FX_FALLBACK_THB, italy: FX_FALLBACK_EUR };
   var fx = fxData.hanoi;
 
   function paintRate() {
@@ -4282,7 +5635,7 @@
 
   function loadFx(force) {
     if (!force) {
-      ['hanoi', 'chiangmai'].forEach(function (k) {
+      ['hanoi', 'chiangmai', 'italy'].forEach(function (k) {
         var cached = lsObject(TRIPS[k].money.fxKey);
         if (cached && cached.krwPerUnit) fxData[k] = cached;
       });
@@ -4302,6 +5655,10 @@
         if (j.rates.THB) {
           fxData.chiangmai = { krwPerUnit: 1 / j.rates.THB, updated: upd, live: true };
           lsSet(TRIPS.chiangmai.money.fxKey, JSON.stringify(fxData.chiangmai));
+        }
+        if (j.rates.EUR) {
+          fxData.italy = { krwPerUnit: 1 / j.rates.EUR, updated: upd, live: true };
+          lsSet(TRIPS.italy.money.fxKey, JSON.stringify(fxData.italy));
         }
         fx = fxData[cur];
         paintRate();
@@ -5555,11 +6912,13 @@
     q = q.toLowerCase();
     if (q === 'chiangmai' || q === 'cnx' || q === 'th') return 'chiangmai';
     if (q === 'hanoi' || q === 'hn' || q === 'vn') return 'hanoi';
+    if (q === 'italy' || q === 'ita' || q === 'it') return 'italy';
     var h = (location.hash || '').toLowerCase().replace('#', '');
     if (h === 'chiangmai' || h === 'cnx' || h === 'th') return 'chiangmai';
     if (h === 'hanoi' || h === 'hn' || h === 'vn') return 'hanoi';
+    if (h === 'italy' || h === 'ita' || h === 'it') return 'italy';
     var saved = lsGet(DEST_KEY);
-    if (saved === 'chiangmai' || saved === 'hanoi') return saved;
+    if (saved === 'chiangmai' || saved === 'hanoi' || saved === 'italy') return saved;
     return 'hanoi';
   }
 
@@ -5569,7 +6928,8 @@
         var dest = b.getAttribute('data-dest');
         if (dest === cur) return;
         setDest(dest);
-        showToast((dest === 'chiangmai' ? '🇹🇭 치앙마이' : '🇻🇳 하노이') + ' 여행으로 바꿨어요.');
+        var destNames = { hanoi: '🇻🇳 하노이', chiangmai: '🇹🇭 치앙마이', italy: '🇮🇹 이탈리아' };
+        showToast((destNames[dest] || dest) + ' 여행으로 바꿨어요.');
       });
     });
 
@@ -5587,7 +6947,7 @@
 
     window.addEventListener('hashchange', function () {
       var h = (location.hash || '').toLowerCase();
-      if (h === '#chiangmai' || h === '#hanoi') {
+      if (h === '#chiangmai' || h === '#hanoi' || h === '#italy') {
         setDest(h.slice(1), { skipUrl: true });
       }
     });
@@ -5612,16 +6972,16 @@
 
     var start = initialDest();
     var initialFx = fxData;
-    fxData = { hanoi: FX_FALLBACK_VND, chiangmai: FX_FALLBACK_THB };
+    fxData = { hanoi: FX_FALLBACK_VND, chiangmai: FX_FALLBACK_THB, italy: FX_FALLBACK_EUR };
     /* 캐시 환율 먼저 읽기 */
-    ['hanoi', 'chiangmai'].forEach(function (k) {
+    ['hanoi', 'chiangmai', 'italy'].forEach(function (k) {
       var cached = lsObject(TRIPS[k].money.fxKey);
       if (cached && cached.krwPerUnit) fxData[k] = cached;
     });
     setDest(start, { skipUrl: true });
     /* 해시로 여행지를 지정한 경우 주소를 정리 */
     var h = (location.hash || '').toLowerCase().replace('#', '');
-    if (h === 'chiangmai' || h === 'hanoi' || h === 'cnx' || h === 'th' || h === 'hn' || h === 'vn') {
+    if (h === 'chiangmai' || h === 'hanoi' || h === 'cnx' || h === 'th' || h === 'hn' || h === 'vn' || h === 'italy' || h === 'ita' || h === 'it') {
       try {
         var u = new URL(location.href);
         if (cur === 'hanoi') u.searchParams.delete('dest'); else u.searchParams.set('dest', cur);

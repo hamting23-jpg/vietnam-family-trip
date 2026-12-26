@@ -1,5 +1,5 @@
-/* 2027 휴가 여행 초이스 (하노이·하롱베이 + 치앙마이) — 최소 서비스워커 (오프라인에서도 여행 페이지·회화 열기) */
-var CACHE = 'tripchoice2027-v1';
+/* 2027 휴가 여행 초이스 (하노이·하롱베이 + 치앙마이 + 이탈리아) — 최소 서비스워커 (오프라인에서도 여행 페이지·회화 열기) */
+var CACHE = 'tripchoice2027-v2';
 var CORE = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ var CORE = [
   './assets/hero-vietnam-mobile.jpg',
   './assets/hero-chiangmai.jpg',
   './assets/hero-chiangmai-mobile.jpg',
+  './assets/hero-italy.jpg',
+  './assets/hero-italy-mobile.jpg',
   './assets/bg-pattern.jpg',
   './assets/icon-192.png',
   './assets/icon-512.png',
@@ -35,7 +37,19 @@ var CORE = [
   './assets/spots-cnx/nimman.jpg',
   './assets/spots-cnx/night-bazaar.jpg',
   './assets/spots-cnx/warorot.jpg',
-  './assets/spots-cnx/huay-tung-tao.jpg'
+  './assets/spots-cnx/huay-tung-tao.jpg',
+  './assets/spots-ita/colosseum.jpg',
+  './assets/spots-ita/roman-forum.jpg',
+  './assets/spots-ita/vatican-museums.jpg',
+  './assets/spots-ita/st-peters.jpg',
+  './assets/spots-ita/pantheon.jpg',
+  './assets/spots-ita/trevi-fountain.jpg',
+  './assets/spots-ita/florence-duomo.jpg',
+  './assets/spots-ita/accademia-david.jpg',
+  './assets/spots-ita/uffizi.jpg',
+  './assets/spots-ita/pisa-tower.jpg',
+  './assets/spots-ita/st-marks-basilica.jpg',
+  './assets/spots-ita/doges-palace.jpg'
 ];
 
 self.addEventListener('install', function (event) {

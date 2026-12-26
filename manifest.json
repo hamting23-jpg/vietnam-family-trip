@@ -1,7 +1,7 @@
 {
   "name": "2027 휴가 여행 초이스",
   "short_name": "여행 초이스",
-  "description": "2027년 7월 24일~31일 7박 8일 가족여행 선택 페이지. 🇻🇳 하노이·하롱베이와 🇹🇭 치앙마이 두 여행을 한 앱에서 비교하고 고릅니다. 동선 지도, 명소, 환율, 경비 계산기, 회화, 체크리스트.",
+  "description": "2027년 7월 24일~31일 7박 8일 가족여행 선택 페이지. 🇻🇳 하노이·하롱베이, 🇹🇭 치앙마이, 🇮🇹 이탈리아(로마·피렌체·피사·베네치아) 세 여행을 한 앱에서 비교하고 고릅니다. 동선 지도, 명소, 환율, 경비 계산기, 회화, 체크리스트.",
   "lang": "ko",
   "dir": "ltr",
   "id": "/vietnam-family-trip/",
@@ -10,7 +10,10 @@
   "display": "standalone",
   "background_color": "#fdf8f0",
   "theme_color": "#0b4f4a",
-  "categories": ["travel", "lifestyle"],
+  "categories": [
+    "travel",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "assets/icon-192.png",
@@ -43,7 +46,12 @@
       "url": "/vietnam-family-trip/?dest=chiangmai#summary"
     },
     {
-      "name": "두 여행 비교",
+      "name": "이탈리아 일정",
+      "short_name": "이탈리아",
+      "url": "/vietnam-family-trip/?dest=italy#summary"
+    },
+    {
+      "name": "세 여행 비교",
       "short_name": "비교",
       "url": "/vietnam-family-trip/#compare"
     }
