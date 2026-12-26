@@ -1,54 +1,83 @@
-# 2027 하노이 · 하롱베이 가족여행 🌴
+# 2027 휴가 여행 초이스 🌏
 
-2027년 7월 24일(토) ~ 7월 31일(토), 7박 8일 하노이 가족여행 준비 페이지입니다.
+2027년 7월 24일(토) ~ 7월 31일(토), 7박 8일 가족여행 준비 페이지입니다.
+한 앱 안에서 **🇻🇳 하노이·하롱베이**와 **🇹🇭 치앙마이** 두 여행을 비교하고 골라 볼 수 있습니다.
 3명(초등 아이 동반) 기준이며, GitHub Pages로 열리는 정적 페이지 한 장(`index.html`)으로 빌드 없이 배포됩니다.
 
-## 페이지에 담긴 것
+주소: <https://hamting23-jpg.github.io/vietnam-family-trip/>
 
-1. **D-Day 배지** — `2027-07-24` 출발 기준으로 자동 계산(현재 D-239).
-2. **한눈에 보는 동선 지도 (#map)** — OpenStreetMap + Leaflet.
-   - **전체** 탭: 8일 핀을 한 장에 모아 보고, 일자별 색 점선으로 이동 동선을 표시합니다.
-   - **Day 1~8** 탭: 그날 동선으로 지도가 이동하고, 방문 순서대로 점선(`L.polyline`, 일자별 색·점선)이 이어집니다. 핀 오른쪽 위 숫자가 그날 몇 번째 장소인지 알려 줍니다.
-   - 핀을 누르거나 오른쪽 목록의 장소를 누르면 지도 이동 + 팝업 + 목록 카드 하이라이트가 함께 동작합니다.
-3. **베트남 동(VND) ↔ 원화(KRW) 계산기 (#money)** — 자동 환율(open.er-api.com)로 양방향 계산, 빠른 금액 버튼, 암산 팁, 현지 물가표 자동 환산. 인터넷이 없으면 2026-11-27 기준 기본 환율로 계산합니다.
-4. **항공 & 숙소 · 예약 알림 타임라인 (#booking)** — 2027-07-24 출발 기준 D-239부터 D-3까지 할 일.
-5. **숙소 비교 (#stay)** — 호안끼엠·구시가지 5성/부티크, 서호·롯데몰 리조트/레지던스, 하롱베이 크루즈 선실을 3인(성인 2 + 초등 1) 기준으로 비교(엑스트라베드·수영장·이동·1박 요금)하고 추천 조합을 정리했습니다.
-6. **3인 예상 경비 계산기 (#budget)** — 항공·숙소·하롱베이 크루즈·식비·입장료·기타를 슬라이더/입력값으로 조절하면 3인 합계·1인당·하루 평균·동 환산이 바로 계산됩니다. 알뜰/표준/여유 프리셋 포함.
-7. **7월의 하노이 정보 (#about)** — 7월 말 날씨(33~36℃ 우기), 공항 이동, 숙소 위치, 하롱베이 1박 vs 당일, 아이 코스, 안전.
-8. **7박 8일 일정표 (#itinerary)** — 하노이 4박 + 하롱베이 1박 + 하노이 2박, 날짜·요일별. 아래 **일정 요약 복사** 버튼으로 날짜·일정·링크를 클립보드에 한 번에 복사합니다.
-9. **준비물 체크리스트 (#checklist)** — 3명·초등 아이·7월 더위 기준 38개 항목. 체크 상태 저장에 더해 **항목 직접 추가/삭제(되돌리기 포함)** 가 가능하고 모두 localStorage에 저장됩니다.
-10. **현지 회화 (#phrase)** — 인사·예절 6, 식당·카페 9, 이동·쇼핑·도움 5문장을 한국어 뜻 · 베트남어 · 한글 발음으로 정리했습니다. 문장을 누르면 **현지인에게 보여 주는 큰 글씨 화면**이 뜨고, 지원 기기에서는 `speechSynthesis`(vi-VN) **음성 듣기**도 됩니다. 고수 빼기·덜 맵게·얼음 빼기처럼 아이와 함께 먹을 때 필요한 표현을 따로 넣었습니다.
-11. **가족 의견 (#vote)** — 하롱베이 1박/데이 크루즈, 닌빈 짱안 보트 여부.
-12. **📊 요약 (#summary)** — Day 1~8 전체를 일정(Day/날짜) · 장소 · 소요시간 · 이동수단 · 참고사항 표로 한눈에 봅니다. 표와 아래 이미지는 모두 `DAYS` 배열 하나에서 자동으로 만들어집니다.
-    - **📥 요약 일정 이미지 저장**: 폰 세로 화면(1080px 폭)에 맞춘 PNG를 브라우저 canvas로 그려 내려받습니다. 웹폰트(Pretendard·Noto Serif KR)가 로드된 뒤 그려 한글이 깨지지 않고, 저장이 막히는 인앱 브라우저에서는 미리보기(길게 눌러 저장)와 `navigator.share` 공유를 함께 제공합니다.
-13. **🏛️ 명소 (#spots)** — 호안끼엠·응옥선 사당·성요셉 성당·기찻길 마을·탕롱 수상인형극·롯데(아쿠아리움/스카이)·문묘·호찌민 묘소·탕롱 황성·하롱베이·짱안·쩐꾸옥 사원 12곳. 각 카드에 실제 사진(`assets/spots/`), 입장료·어린이 기준, 아이 동반 장점, 2026년 10~12월 확인 기준 최신 변동·주의사항, 사진 출처를 적었습니다.
-14. **폰 바탕화면 앱(PWA)** — `manifest.json` + `sw.js`로 Android Chrome에서 설치하면 주소창 없이 앱처럼 열립니다. 상단 **📱 폰 바탕화면에 앱 추가** 버튼은 설치 창이 가능하면 바로 띄우고, 아니면 Chrome `⋮ → 홈 화면에 추가 → 설치/추가` 안내를 보여줍니다.
+## 여행지 전환
 
-배경 그림은 `assets/hero-vietnam.jpg`(넓은 화면)·`assets/hero-vietnam-mobile.jpg`(휴대폰 세로)와 `assets/bg-pattern.jpg`(은은한 페이지 배경)입니다.
+- 상단 스위처 **🇻🇳 하노이 | 🇹🇭 치앙마이**로 그 자리에서 모든 탭(요약·지도·환율·예약·숙소·경비·현지 정보·명소·회화·일정·준비물·의견)이 바뀝니다.
+- 마지막으로 고른 여행지는 `localStorage`(`trip_choice_dest`)에 저장되고, 주소로도 바로 열 수 있습니다: `?dest=chiangmai` 또는 `#chiangmai`.
+- 두 여행의 날씨·비행시간·예산·아이 코스·한 줄 추천은 **⚖️ 비교** 섹션(`#compare`)에 나란히 정리했습니다.
+- 회화·체크리스트·경비 계산기·의견은 여행지별로 저장 키가 분리되어 서로 섞이지 않습니다.
+
+## 페이지에 담긴 것 (두 여행 공통)
+
+1. **D-Day 배지** — `2027-07-24` 출발 기준으로 자동 계산.
+2. **📊 요약 (#summary)** — Day 1~8 일정을 장소 · 소요시간 · 이동수단 · 참고사항 표로. 아래 **요약 일정 이미지 저장** 버튼은 폰 세로 화면(1080px 폭)에 맞춘 PNG를 Canvas로 그려 내려받습니다(하노이 `하노이_7박8일_일정요약.png`, 치앙마이 `치앙마이_7박8일_일정요약.png`). KTFlow 폰트로 그립니다.
+3. **🗺️ 동선 지도 (#map)** — OpenStreetMap + Leaflet. 전체 탭 + Day 1~8 탭, 방문 순서 점선, 핀/목록 연동.
+4. **💱 환율 계산기 (#money)** — 하노이 `VND ↔ KRW`, 치앙마이 `THB ↔ KRW`. 자동 환율(open.er-api.com)로 양방향 계산, 기본 환율은 2026-12-26 기준(VND 1동=0.05149원, THB 1밧=39.34원). 물가표·암산 팁도 여행지별.
+5. **항공 & 숙소 · 예약 알림 타임라인 (#booking)** — 여행지별 준비 현황과 D-Day 타임라인.
+6. **숙소 구역 비교 (#stay)** — 하노이 3곳(호안끼엠 / 서호·롯데몰 / 하롱베이 크루즈), 치앙마이 4곳(올드타운 / 님만해민 / 핑강·리버사이드 / 항동 가족 리조트).
+7. **3인 예상 경비 계산기 (#budget)** — 여행지별 항목·프리셋, 슬라이더/입력값, 3인 합계·1인당·하루 평균·현지 통화 환산. (표준 프리셋: 하노이 585만원, 치앙마이 518만원)
+8. **현지 정보 (#about)** — 날씨, 공항 이동, 숙소 위치, 아이 코스, 안전·예절.
+9. **🏛️ 명소 (#spots)** — 여행지별 12곳. 실사진(`assets/spots/`, `assets/spots-cnx/`), 입장료·어린이 기준, 아이 동반 장점, 2026년 10~12월 확인 최신 변동·주의사항, 사진 출처·라이선스.
+10. **🗣️ 회화 (#phrase)** — 베트남어 20문장 / 태국어 20문장. 큰 글씨 보여주기 모달, `vi-VN`·`th-TH` 음성(지원 기기).
+11. **일정 (#itinerary)** — Day 1~8 카드(날짜·테마·시간별 일정)와 **일정 요약 복사** 버튼(클립보드).
+12. **준비물 체크리스트 (#checklist)** — 하노이 38항목 / 치앙마이 39항목. 체크·직접 추가·삭제(되돌리기) + `localStorage` 저장.
+13. **가족 의견 (#vote)** — 여행지별 질문 2개(하노이: 하롱베이·닌빈 / 치앙마이: 엘리펀트 네이처 파크·도이인타논).
+14. **⚖️ 비교 (#compare)** — 두 여행 카드 + 6줄 비교표 + 바로 보기 버튼.
+15. **폰 바탕화면 앱(PWA)** — `manifest.json` + `sw.js`. **이전에 홈 화면에 추가해 둔 아이콘**은 지우고 다시 추가하면 새 이름(`2027 휴가 여행 초이스`)과 새 아이콘으로 바뀝니다.
+
+## 폰트
+
+- 모든 UI에 **KTFlow**(`assets/fonts/KTFlow-Medium/Bold/Black.ttf`)를 `@font-face`로 선언해 적용했습니다. 외부 웹폰트(Pretendard·Noto Serif KR)는 더 이상 불러오지 않습니다.
+- 요약 PNG Canvas도 KTFlow로 그립니다.
 
 ## 고치거나 채우는 방법
 
-- **출발일**: `index.html`의 `var TRIP_START = '2027-07-24';`를 바꾸면 D-Day가 자동으로 다시 계산됩니다.
-- **지도 핀**: 같은 파일 `DAYS` 배열의 `spots`에 `{ n, c, lat, lng, d, w }`를 넣으면 지도·목록·동선 점선에 함께 추가됩니다(배열 순서 = 방문 순서). `c`는 `airport` / `stay` / `sight` / `food` / `move` 중 하나입니다.
-- **숙소 후보·경비 항목**: 숙소 카드는 `#stay` HTML, 경비 항목은 스크립트의 `BUD_ITEMS`(라벨·수량·최소/최대·기본값)와 `BUD_PRESETS`에서 고칩니다.
-- **일정 바꾸기(한 곳만 고치면 됨)**: `DAYS` 배열의 `time`(시간별 일정), `draft`, `spots`를 고치면 **일정 탭 카드 · 요약 표 · 요약 PNG**가 모두 같이 바뀝니다. `spots`의 `dur`(소요시간)·`mv`(이동수단)·`w`(참고사항)가 요약표 열로 들어갑니다. 예약이 끝나면 지도 핀도 실제 숙소·식당으로 교체하세요.
-- **명소 카드**: `#spots` 섹션의 HTML 카드를 고치고 사진은 `assets/spots/`에 같은 이름으로 넣으면 됩니다. 새 사진을 넣으면 `sw.js`의 `CORE` 목록에도 추가하세요.
-- **캐시 버전**: 배포 후 홈 화면 앱에 바로 반영하려면 `sw.js`의 `CACHE` 값을 올립니다(현재 `hanoi2027-v3`).
-- **준비물 추가**: 화면의 체크리스트에서 각 칸 아래 입력창에 적으면 그 폰(localStorage)에 저장됩니다. 기본 항목을 바꾸려면 스크립트의 `CK_GROUPS`를 고치세요. 저장 키는 `vn2027.checklist.v3`(이전 `vn2027.checklist.v2` 체크 상태는 첫 실행 때 자동으로 옮겨집니다).
-- **색·분위기**: 파일 위쪽 `:root`의 색 변수만 바꿔도 전체에 적용됩니다.
+- **출발일**: `index.html`의 `var TRIP_START = '2027-07-24';`
+- **일정·지도 핀**: `CNX_DAYS`(치앙마이)·`HANOI_DAYS`(하노이) 배열의 `spots`에 `{ n, c, lat, lng, d, w, dur, mv }`를 넣으면 지도·목록·요약표·요약 PNG가 함께 바뀝니다. `c`는 `airport` / `stay` / `sight` / `food` / `move`.
+- **여행지별 정적 섹션**(예약·숙소·현지 정보·명소·의견·히어로): `index.html` 아래쪽 `<template id="tpl-hanoi-*">`, `<template id="tpl-chiangmai-*">`를 고칩니다.
+- **여행지별 문구·환율·경비·체크리스트·회화**: 스크립트의 `TRIPS.hanoi` / `TRIPS.chiangmai` 설정과 `CNX_*`·`HANOI_*` 데이터 배열.
+- **캐시 버전**: 배포 후 홈 화면 앱에 바로 반영하려면 `sw.js`의 `CACHE` 값을 올립니다(현재 `tripchoice2027-v1`).
+- **저장 키**: 하노이 `vn2027.checklist.v3`(v2에서 자동 이전)·`vn2027.budget.v2`·`vn2027.vote.*`·`vn2027.fx.v1` / 치앙마이 `cm2027.checklist.v1`·`cm2027.budget.v1`·`cm2027.vote.*`·`cm2027.fx.v1` / 공통 `trip_choice_dest`.
+- **색·분위기**: `:root` 변수 + `body[data-dest="chiangmai"]` 오버라이드(초록 산림·등불·올드타운 벽돌 톤).
 
 ## 배포
 
 GitHub Pages: `Settings → Pages → Source: Deploy from a branch → main / (root)`.
-주소: <https://hamting23-jpg.github.io/vietnam-family-trip/>
 
-## 폰 바탕화면 앱(PWA)
+## 사진·일러스트 출처
 
-- `manifest.json`: `name` 하노이 가족여행 2027 · `short_name` 하노이여행 · `start_url`/`scope` `/vietnam-family-trip/` · `display: standalone`.
-- 아이콘: `assets/icon-192.png`, `assets/icon-512.png`, `assets/icon-maskable-512.png`(Android 마스크용), `assets/apple-touch-icon.png`.
-- `sw.js`: 페이지·배경·아이콘을 캐시해 비행기모드·지하에서도 열립니다(지도 타일·CDN은 네트워크).
-- Android Chrome: 상단 **📱 폰 바탕화면에 앱 추가** → 설치. 아이폰 Safari: 공유 → 홈 화면에 추가.
-- 파일을 고칠 때 `sw.js`의 `CACHE` 이름(`hanoi2027-v1`)을 올리면 폰이 새 버전을 받습니다.
+치앙마이 히어로 일러스트(`assets/hero-chiangmai.jpg`, `hero-chiangmai-mobile.jpg`)와 앱 아이콘(`assets/icon-*.png`)은 이 페이지용으로 새로 만든 AI 생성 이미지입니다. 하노이 히어로는 기존 이미지 그대로입니다.
+
+치앙마이 명소 사진은 모두 Wikimedia Commons에서 내려받아 `assets/spots-cnx/`에 넣었습니다.
+
+| 파일 | 장소 | 원본 | 저자 | 라이선스 |
+|---|---|---|---|---|
+| doi-suthep.jpg | 왓 프라탓 도이수텝 | Wat Phra That Doi Suthep (I).jpg | Supanut Arunoprayote | CC BY 4.0 |
+| doi-inthanon.jpg | 도이인타논 왕실 정원·쌍파고다 | Naphamethinidon, Naphaphonphumisiri near summit of Doi Inthanon.jpg | Lester Mathias Andersson | CC BY-SA 3.0 |
+| elephant-nature-park.jpg | 엘리펀트 네이처 파크 | Elephanteaux d'Asie (Elephant nature park, Thaïlande).jpg | Christelle EL JAMALI | CC BY 4.0 |
+| night-safari.jpg | 치앙마이 나이트 사파리 | Chiang Mai Night Safari Savanna Safari.JPG | KungDekZa | CC BY-SA 3.0 |
+| chiang-mai-zoo.jpg | 치앙마이 동물원 수족관 | DGJ 4371 - Chiang Mai Aquarium and Zoo (3739257764).jpg | Dennis G. Jarvis | CC BY-SA 2.0 |
+| wat-chedi-luang.jpg | 왓 체디루앙 (야경) | Wat Chedi Luang, Night, Chiang Mai, Thailand.jpg | Vyacheslav Argenberg | CC BY 4.0 |
+| tha-phae-gate.jpg | 선데이 워킹 스트리트 | Chiang Mai Sunday Night Market 1.jpg | Christophe95 | CC BY-SA 4.0 |
+| wat-phra-singh.jpg | 왓 프라싱 | Chiang Mai - Wat Phra Singh - 0001.jpg | Stefan Fussan | CC BY-SA 3.0 |
+| nimman.jpg | 원님만 (One Nimman) | One Nimman.jpg | F.Borromini | CC BY-SA 4.0 |
+| night-bazaar.jpg | 치앙마이 나이트 바자 | Chiang Mai Night Bazaar in 2018.jpg | Christophe95 | CC BY-SA 4.0 |
+| warorot.jpg | 와로롯 시장 | Warorot market 1.jpg | Christophe95 | CC BY-SA 4.0 |
+| huay-tung-tao.jpg | 후아이퉁타오 호수 | Huay Tueng Thao Hutjes P1300374a.jpg | FredTC | CC BY-SA 4.0 |
+
+하노이 명소 사진(`assets/spots/`)은 2026-12-02 업데이트 당시의 Wikimedia Commons 사진과 출처 표기를 그대로 유지했습니다.
+
+## 확인 기준
+
+- 하노이: 2026년 10~12월 확인 자료.
+- 치앙마이: 2026년 11~12월 확인 자료(태국관광청·태국 국립공원청 요금표, 치앙마이 동물원·수족관, 나이트 사파리, 엘리펀트 네이처 파크 공식 예약 페이지, 치앙마이시 안내, 2026년 11~12월 현지 가이드). 환율 기본값 2026-12-26.
+- 직항 스케줄(에어부산·이스타항공 주 6~7회)은 2026년 12월 기준이며 2027년 여름 운항 계획·운임은 미확인입니다.
 
 ## 주의
 

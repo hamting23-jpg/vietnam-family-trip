@@ -1,11 +1,13 @@
-/* 하노이 가족여행 2027 — 최소 서비스워커 (오프라인에서도 여행 페이지·회화 열기) */
-var CACHE = 'hanoi2027-v3';
+/* 2027 휴가 여행 초이스 (하노이·하롱베이 + 치앙마이) — 최소 서비스워커 (오프라인에서도 여행 페이지·회화 열기) */
+var CACHE = 'tripchoice2027-v1';
 var CORE = [
   './',
   './index.html',
   './manifest.json',
   './assets/hero-vietnam.jpg',
   './assets/hero-vietnam-mobile.jpg',
+  './assets/hero-chiangmai.jpg',
+  './assets/hero-chiangmai-mobile.jpg',
   './assets/bg-pattern.jpg',
   './assets/icon-192.png',
   './assets/icon-512.png',
@@ -21,7 +23,19 @@ var CORE = [
   './assets/spots/thang-long-citadel.jpg',
   './assets/spots/halong-bay.jpg',
   './assets/spots/trang-an.jpg',
-  './assets/spots/tran-quoc-pagoda.jpg'
+  './assets/spots/tran-quoc-pagoda.jpg',
+  './assets/spots-cnx/doi-suthep.jpg',
+  './assets/spots-cnx/doi-inthanon.jpg',
+  './assets/spots-cnx/elephant-nature-park.jpg',
+  './assets/spots-cnx/night-safari.jpg',
+  './assets/spots-cnx/chiang-mai-zoo.jpg',
+  './assets/spots-cnx/wat-chedi-luang.jpg',
+  './assets/spots-cnx/tha-phae-gate.jpg',
+  './assets/spots-cnx/wat-phra-singh.jpg',
+  './assets/spots-cnx/nimman.jpg',
+  './assets/spots-cnx/night-bazaar.jpg',
+  './assets/spots-cnx/warorot.jpg',
+  './assets/spots-cnx/huay-tung-tao.jpg'
 ];
 
 self.addEventListener('install', function (event) {
