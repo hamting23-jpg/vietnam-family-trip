@@ -1,5 +1,5 @@
-/* 2027 휴가 여행 초이스 (하노이·하롱베이 + 치앙마이 + 이탈리아) — 최소 서비스워커 (오프라인에서도 여행 페이지·회화 열기) */
-var CACHE = 'tripchoice2027-v2';
+/* 2027 휴가 여행 초이스 (하노이·하롱베이 + 치앙마이 + 이탈리아 + 이탈리아 2 남부·경유) — 최소 서비스워커 (오프라인에서도 여행 페이지·회화 열기) */
+var CACHE = 'tripchoice2027-v3';
 var CORE = [
   './',
   './index.html',
@@ -10,6 +10,8 @@ var CORE = [
   './assets/hero-chiangmai-mobile.jpg',
   './assets/hero-italy.jpg',
   './assets/hero-italy-mobile.jpg',
+  './assets/hero-italy2.jpg',
+  './assets/hero-italy2-mobile.jpg',
   './assets/bg-pattern.jpg',
   './assets/icon-192.png',
   './assets/icon-512.png',
@@ -49,7 +51,19 @@ var CORE = [
   './assets/spots-ita/uffizi.jpg',
   './assets/spots-ita/pisa-tower.jpg',
   './assets/spots-ita/st-marks-basilica.jpg',
-  './assets/spots-ita/doges-palace.jpg'
+  './assets/spots-ita/doges-palace.jpg',
+  './assets/spots-ita2/colosseum.jpg',
+  './assets/spots-ita2/roman-forum.jpg',
+  './assets/spots-ita2/vatican-sistine.jpg',
+  './assets/spots-ita2/st-peters.jpg',
+  './assets/spots-ita2/pantheon.jpg',
+  './assets/spots-ita2/pompeii.jpg',
+  './assets/spots-ita2/vesuvius.jpg',
+  './assets/spots-ita2/sorrento.jpg',
+  './assets/spots-ita2/positano.jpg',
+  './assets/spots-ita2/amalfi.jpg',
+  './assets/spots-ita2/capri.jpg',
+  './assets/spots-ita2/naples.jpg'
 ];
 
 self.addEventListener('install', function (event) {

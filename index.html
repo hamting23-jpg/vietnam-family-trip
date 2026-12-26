@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>2027 휴가 여행 초이스</title>
-<meta name="description" content="2027년 7월 24일~31일, 7박 8일 가족여행 선택 페이지. 🇻🇳 하노이·하롱베이, 🇹🇭 치앙마이, 🇮🇹 이탈리아(로마·피렌체·피사·베네치아) 세 여행을 한 앱에서 비교하고 고릅니다. 일정 요약표와 저장용 이미지, 최신 명소 사진·입장료, 일자별 동선 지도, 숙소 비교, 3인 예상 경비 계산기, 동·바트·유로 환율, 현지 회화, 준비물 체크리스트까지 한 페이지에.">
+<meta name="description" content="2027년 7월 24일~31일, 7박 8일 가족여행 선택 페이지. 🇻🇳 하노이·하롱베이, 🇹🇭 치앙마이, 🇮🇹 이탈리아(로마·피렌체·피사·베네치아), 🇮🇹 이탈리아 2(상하이 경유 가성비 항공 + 로마·소렌토·아말피·폼페이 남부) 네 여행을 한 앱에서 비교하고 고릅니다. 일정 요약표와 저장용 이미지, 최신 명소 사진·입장료, 일자별 동선 지도, 숙소 비교, 3인 예상 경비 계산기, 동·바트·유로 환율, 현지 회화, 준비물 체크리스트까지 한 페이지에.">
 <meta name="theme-color" content="#0b4f4a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="2027 휴가 여행 초이스 · 하노이 / 치앙마이 / 이탈리아">
-<meta property="og:description" content="7박 8일, 3명·초등 아이 동반. 하노이와 치앙마이, 이탈리아 세 여행을 한 앱에서 비교하고 고르세요.">
+<meta property="og:title" content="2027 휴가 여행 초이스 · 하노이 / 치앙마이 / 이탈리아 / 이탈리아 2(남부·경유)">
+<meta property="og:description" content="7박 8일, 3명·초등 아이 동반. 하노이, 치앙마이, 이탈리아, 가성비 경유+남부 이탈리아 2 네 여행을 한 앱에서 비교하고 고르세요.">
 <meta property="og:url" content="https://hamting23-jpg.github.io/vietnam-family-trip/">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -985,6 +985,7 @@
   }
   body[data-dest="chiangmai"] .destbar{background:linear-gradient(180deg,#124a37,#1f7a57)}
   body[data-dest="italy"] .destbar{background:linear-gradient(180deg,#742810,#a1442a)}
+  body[data-dest="italy2"] .destbar{background:linear-gradient(180deg,#0b4266,#1a7fa6)}
   .destbar__inner{
     max-width:var(--wrap);margin:0 auto;padding:.42rem .8rem;
     display:flex;align-items:center;gap:.6rem;flex-wrap:nowrap;
@@ -1010,6 +1011,7 @@
   .dest-btn.is-on{background:#fff;color:#0b4f4a;box-shadow:0 4px 14px rgba(0,0,0,.22)}
   body[data-dest="chiangmai"] .dest-btn.is-on{color:#14523c}
   body[data-dest="italy"] .dest-btn.is-on{color:#7a2f16}
+  body[data-dest="italy2"] .dest-btn.is-on{color:#0e4566}
   .dest-compare{
     display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap;flex:0 0 auto;
     color:#fff;font-size:.78rem;font-weight:900;background:rgba(255,255,255,.14);
@@ -1030,6 +1032,17 @@
   @media (max-width:340px){
     .dest-btn{font-size:.74rem;padding:.3rem .38rem}
     .dest-compare{padding:.3rem .4rem;font-size:.66rem}
+  }
+  /* 네 곳 스위처(하노이·치앙마이·이탈리아·이탈리아 2): 360px에서도 한 줄에 들어가도록 깃발을 줄이고 글자·여백을 압축 */
+  @media (max-width:440px){
+    .dest-btn{font-size:.78rem;padding:.3rem .44rem;gap:0}
+    .dest-btn .flag{display:none}
+    .dest-switch{gap:.1rem}
+    .dest-compare{padding:.3rem .42rem}
+  }
+  @media (max-width:350px){
+    .dest-btn{font-size:.72rem;padding:.28rem .34rem}
+    .dest-compare{padding:.28rem .34rem;font-size:.66rem}
   }
 
   section{scroll-margin-top:calc(var(--navH, 96px) + 12px)}
@@ -1143,12 +1156,71 @@
     }
   }
 
-  /* ---------- 세 여행 한눈에 비교 ---------- */
-  .cmp-cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-bottom:1.1rem}
+  /* ---------- 이탈리아 2 테마 (아말피 코발트 바다 · 레몬 · 베수비오 톤) ---------- */
+  body[data-dest="italy2"]{
+    --sand:#fbf9f2;
+    --sand-2:#f5f1e4;
+    --line:#e4dcc6;
+    --linesoft:#efeada;
+    --ink:#1f2d38;
+    --ink-soft:#4d5c68;
+    --ink-faint:#8a97a0;
+    --sea:#14628f;
+    --sea-2:#1f8fb5;
+    --sea-ink:#0e4566;
+    --coral:#e0703e;
+    --sun:#e8c341;
+  }
+  body[data-dest="italy2"]{
+    background-color:#fbf9f2;
+    background-image:
+      radial-gradient(110% 60% at 100% 0, rgba(232,195,65,.16), rgba(232,195,65,0) 60%),
+      radial-gradient(90% 50% at 0 30%, rgba(31,143,181,.12), rgba(31,143,181,0) 60%),
+      linear-gradient(180deg,#fbf9f2 0%,#f4f5ef 100%);
+    background-attachment:fixed;
+  }
+  body[data-dest="italy2"] section.alt{background:linear-gradient(180deg,rgba(255,253,246,.94),rgba(251,249,242,.94))}
+  body[data-dest="italy2"] .hero{
+    background-color:#0e4d70;
+    background-image:
+      linear-gradient(100deg,rgba(6,28,44,.9) 0%,rgba(6,28,44,.64) 42%,rgba(6,28,44,.08) 76%,rgba(6,28,44,.36) 100%),
+      linear-gradient(180deg,rgba(6,28,44,.26) 0%,rgba(6,28,44,.02) 40%,rgba(6,28,44,.56) 100%),
+      url("assets/hero-italy2.jpg");
+    background-size:auto,auto,cover;
+    background-position:center,center,right 58%;
+    background-repeat:no-repeat,no-repeat,no-repeat;
+  }
+  body[data-dest="italy2"] .hero__wave path{fill:#fbf9f2}
+  body[data-dest="italy2"] .stay__tags i{color:#0e4566;background:#eef6fa;border-color:#cfe3ee}
+  body[data-dest="italy2"] .stay__pick{color:#0e4566;background:linear-gradient(135deg,#eef7fb,#fbfaf3);border-color:#cfe3ee}
+  body[data-dest="italy2"] .spot__badge{background:rgba(14,69,102,.84)}
+  body[data-dest="italy2"] .tl__d{background:#eaf4f9}
+  body[data-dest="italy2"] .timeline::before{background:linear-gradient(180deg,var(--sea-2),#d3e6ef 85%,rgba(211,230,239,0))}
+  body[data-dest="italy2"] .tl::before{box-shadow:0 0 0 3px #f7fbfd}
+  body[data-dest="italy2"] .tl--now::before{box-shadow:0 0 0 3px #dceef6}
+  body[data-dest="italy2"] #phrase{
+    background:linear-gradient(168deg,#e9f4fa 0%,#fbf9f2 46%,#fdf3d4 100%);
+  }
+  body[data-dest="italy2"] .flight-rank{background:#14628f}
+  body[data-dest="italy2"] .flight-card--pick{border-color:#9fd0e6;background:linear-gradient(180deg,#f2fafd,#fbfdfe);box-shadow:0 6px 20px rgba(20,98,143,.10)}
+  body[data-dest="italy2"] .flight-pick{color:#0e4566;background:#e8f4fa}
+  @media (max-width:640px){
+    body[data-dest="italy2"] .hero{
+      background-image:
+        linear-gradient(180deg,rgba(4,22,36,.74) 0%,rgba(4,22,36,.52) 26%,rgba(4,22,36,.28) 50%,rgba(4,22,36,.82) 100%),
+        url("assets/hero-italy2-mobile.jpg");
+      background-size:auto,cover;
+      background-position:center,center 42%;
+    }
+  }
+
+  /* ---------- 네 여행 한눈에 비교 ---------- */
+  .cmp-cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-bottom:1.1rem}
   .cmp-card{padding:1.05rem 1.1rem 1.15rem;border-top:4px solid var(--sea);display:flex;flex-direction:column;gap:.45rem}
   .cmp-card--vn{border-top-color:#0f6f6a}
   .cmp-card--th{border-top-color:#c9681c}
   .cmp-card--it{border-top-color:#a1442a}
+  .cmp-card--it2{border-top-color:#14628f}
   .cmp-card__flag{font-size:1.6rem;line-height:1}
   .cmp-card h3{margin:.1rem 0 0;font-family:var(--serif);font-size:1.08rem;letter-spacing:-.01em}
   .cmp-card p{margin:0;font-size:.82rem;color:var(--ink-soft);line-height:1.6}
@@ -1157,7 +1229,7 @@
   .cmp-card .btn{margin-top:auto;align-self:flex-start}
   .cmp-rows{display:grid;gap:.6rem}
   .cmp-row{
-    display:grid;grid-template-columns:7.2rem minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:.55rem;align-items:stretch;
+    display:grid;grid-template-columns:7.2rem minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:.55rem;align-items:stretch;
     background:#fff;border:1px solid var(--line);border-radius:16px;padding:.72rem .75rem;box-shadow:var(--shadow-sm);
   }
   .cmp-k{font-weight:900;font-size:.82rem;color:var(--sea-ink);display:flex;align-items:center;gap:.3rem}
@@ -1166,12 +1238,36 @@
   .cmp-v--vn b{color:#0b4f4a}
   .cmp-v--th b{color:#8a4a12}
   .cmp-v--it b{color:#7a2f16}
+  .cmp-v--it2 b{color:#0e4566}
+  .cmp-v--it2{background:#f3f8fb}
   .cmp-v em{font-style:normal;font-weight:800;color:var(--ink)}
   @media (max-width:900px){
     .cmp-row{grid-template-columns:1fr;gap:.45rem;padding:.65rem .7rem}
     .cmp-k{padding:.05rem .1rem}
   }
   .cmp-foot{margin:.9rem 0 0;font-size:.76rem;color:var(--ink-faint);line-height:1.6}
+
+  /* ---------- 경유 항공편 비교 카드 (이탈리아 2 예약 탭) ---------- */
+  .flight-wrap{margin:1.1rem 0 1.1rem;padding:1.15rem 1.1rem 1.25rem}
+  .flight-title{margin:0 0 .25rem;font-family:var(--serif);font-size:1.05rem}
+  .flight-lead{margin:0 0 .95rem;font-size:.82rem;color:var(--ink-soft);line-height:1.6}
+  .flight-grid{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:.9rem}
+  .flight-card{border:1px solid var(--line);border-radius:14px;padding:.8rem .85rem;background:#fbfaf5;min-width:0}
+  .flight-card--pick{border-color:#9fd0e6;background:linear-gradient(180deg,#f2fafd,#fbfdfe);box-shadow:0 6px 20px rgba(20,98,143,.10)}
+  .flight-card__top{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-bottom:.4rem}
+  .flight-card__top h4{margin:0;font-family:var(--serif);font-size:.92rem;line-height:1.35;color:var(--ink)}
+  .flight-rank{font-size:.68rem;font-weight:900;color:#fff;background:#14628f;border-radius:999px;padding:.16rem .5rem;white-space:nowrap}
+  .flight-rank--b{background:#1f9d6b}
+  .flight-rank--c{background:#8a97a0}
+  .flight-card dl{margin:0;display:grid;gap:.36rem}
+  .flight-card dl>div{font-size:.78rem;line-height:1.55;color:var(--ink-soft);min-width:0}
+  .flight-card dt{display:inline-block;font-weight:900;font-size:.7rem;color:var(--sea-ink);background:#eef6fa;border-radius:6px;padding:.02rem .38rem}
+  .flight-card dd{margin:.15rem 0 0;display:block;overflow-wrap:anywhere}
+  .flight-card dd b{color:var(--ink)}
+  .flight-pick{margin:.55rem 0 0;font-size:.76rem;color:#0e4566;background:#e8f4fa;border-radius:9px;padding:.4rem .55rem;line-height:1.5}
+  .flight-extra{margin-top:.25rem;border-top:1px dashed var(--line);padding-top:.7rem}
+  .flight-extra p{margin:.35rem 0;font-size:.8rem;line-height:1.65;color:var(--ink-soft)}
+  .flight-extra p b{color:var(--ink)}
 
 </style>
 </head>
@@ -1187,8 +1283,9 @@
         <button class="dest-btn is-on" type="button" data-dest="hanoi" aria-pressed="true"><span class="flag" aria-hidden="true">🇻🇳</span>하노이</button>
         <button class="dest-btn" type="button" data-dest="chiangmai" aria-pressed="false"><span class="flag" aria-hidden="true">🇹🇭</span>치앙마이</button>
         <button class="dest-btn" type="button" data-dest="italy" aria-pressed="false"><span class="flag" aria-hidden="true">🇮🇹</span>이탈리아</button>
+        <button class="dest-btn" type="button" data-dest="italy2" aria-pressed="false"><span class="flag" aria-hidden="true">🇮🇹</span>이탈리아 2</button>
       </div>
-      <a class="dest-compare" href="#compare"><span aria-hidden="true">⚖️</span><span class="dc-long">세 곳 비교</span><span class="dc-short">비교</span></a>
+      <a class="dest-compare" href="#compare"><span aria-hidden="true">⚖️</span><span class="dc-long">네 곳 비교</span><span class="dc-short">비교</span></a>
     </div>
   </div>
   <nav class="tabs" aria-label="페이지 목차">
@@ -1252,8 +1349,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Compare</span>
-      <h2>하노이 vs 치앙마이 vs 이탈리아, 가족이 고르기 쉽게 한눈에</h2>
-      <p>같은 날짜(2027.7.24–7.31, 7박 8일)로 세 곳 모두 짜 두었습니다. 아래에서 날씨·이동·예산·아이 코스를 나란히 보고, 가족 투표로 한 곳을 고르면 돼요.</p>
+      <h2>하노이 vs 치앙마이 vs 이탈리아 vs 이탈리아 2(남부·경유), 가족이 고르기 쉽게 한눈에</h2>
+      <p>같은 날짜(2027.7.24–7.31, 7박 8일)로 네 곳 모두 짜 두었습니다. 아래에서 날씨·이동·예산·아이 코스를 나란히 보고, 가족 투표로 한 곳을 고르면 돼요. 이탈리아 2는 <b>상하이 1회 경유</b>로 항공료를 아끼고 남부(폼페이·소렌토·아말피)를 더한 일정이라, 이탈리아 1과는 예산·이동·귀국 일정에서 차이가 납니다.</p>
     </div>
 
     <div class="cmp-cards">
@@ -1290,6 +1387,17 @@
         </ul>
         <button class="btn btn--solid" type="button" data-goto-dest="italy"><span class="flag">🇮🇹</span> 이탈리아 일정 보기</button>
       </article>
+      <article class="card cmp-card cmp-card--it2">
+        <span class="cmp-card__flag" aria-hidden="true">🇮🇹</span>
+        <h3>이탈리아 2 · 가성비 경유 + 남부(로마·소렌토·아말피)</h3>
+        <p>상하이 1회 경유로 항공료를 아끼고, 로마 4박(3+1)·소렌토 3박으로 폼페이·베수비오·포지타노·아말피 해안을 페리와 기차로 잇는 남부 중심 7박 8일. 단, 귀국이 하루 더 걸려요(8/2 부산 도착).</p>
+        <ul>
+          <li><b>아이 코스</b> 콜로세움·바티칸 박물관·시스티나 천장화·폼페이 유적·포지타노·아말피 해변 수영·카프리(선택)</li>
+          <li><b>분위기</b> 코발트 빛 남부 바다와 레몬 골목, 7월 말 28~38℃(폼페이는 그늘 없음)</li>
+          <li><b>예산(표준)</b> 3인 약 <b>906만원</b> (이탈리아 1보다 약 208만원 절약)</li>
+        </ul>
+        <button class="btn btn--solid" type="button" data-goto-dest="italy2"><span class="flag">🇮🇹</span> 이탈리아 2 일정 보기</button>
+      </article>
     </div>
 
     <div class="cmp-rows">
@@ -1298,46 +1406,53 @@
         <div class="cmp-v cmp-v--vn"><b><span class="flag">🇻🇳</span> 하노이</b>33~36℃ 한여름 우기. 습도가 높고 소나기·태풍 변수. 오전 야외·한낮 실내 필수.</div>
         <div class="cmp-v cmp-v--th"><b><span class="flag">🇹🇭</span> 치앙마이</b>24~32℃ 우기. 비 오는 날이 약 19일이고 늦은 오후~저녁 스콜이 잦지만 금방 그침. 아침·저녁은 선선.</div>
         <div class="cmp-v cmp-v--it"><b><span class="flag">🇮🇹</span> 이탈리아</b>평년 낮 최고 로마 31℃·피렌체 32℃·베네치아 28℃, 건조한 햇볕. 폭염 땐 35~40℃(2026년 7월 로마 35~38℃). 오전 야외·한낮 실내·저녁 산책.</div>
+        <div class="cmp-v cmp-v--it2"><b><span class="flag">🇮🇹</span> 이탈리아 2</b>평년 낮 최고 소렌토 29℃·로마 31℃, 폼페이·나폴리 내륙은 35~38℃까지 오르고 <b>폼페이 유적은 그늘이 거의 없어요</b>. 해안은 바다 바람이 있지만 습도가 높아요. 오전 야외·한낮 실내/바다·저녁 산책.</div>
       </div>
       <div class="cmp-row">
         <div class="cmp-k">✈️ 비행시간 · 경유</div>
         <div class="cmp-v cmp-v--vn"><b><span class="flag">🇻🇳</span> 하노이</b>김해–하노이 <em>직항 약 4시간 35분</em>. 비엣젯 직항 주간 운항(최저가 조회 중).</div>
         <div class="cmp-v cmp-v--th"><b><span class="flag">🇹🇭</span> 치앙마이</b>김해–치앙마이 <em>직항 약 6시간</em>. 2026.12 기준 에어부산·이스타항공 주 6~7회(2027 여름 스케줄·운임 미확인).</div>
         <div class="cmp-v cmp-v--it"><b><span class="flag">🇮🇹</span> 이탈리아</b>김해–인천 1시간 10분 + 인천–로마 <em>직항 13시간 10분</em> = 총 17~19시간. 시차 7시간. 귀국은 베네치아 출발 환승 1회 또는 밀라노(MXP) 직항. 2027 여름 스케줄·운임 미확인.</div>
+        <div class="cmp-v cmp-v--it2"><b><span class="flag">🇮🇹</span> 이탈리아 2</b>김해–상하이 <em>1시간 55분</em> + 상하이–로마 <em>12시간 45분</em>, 환승 2시간 55분 = 총 <em>17시간 35분</em>. 귀국은 로마 20:40 → 상하이 15:05(+1) → <b>환승 1박(17시간 45분)</b> → 8/2(월) 부산 11:35 도착(총 30시간 55분). 시차 7시간. 2027 여름 스케줄·운임 미확인.</div>
       </div>
       <div class="cmp-row">
         <div class="cmp-k">💰 예산 감각 (3인)</div>
         <div class="cmp-v cmp-v--vn"><b>🇻🇳 하노이 (표준 기준)</b>항공·숙소 6박·하롱베이 1박·식비·투어 포함 약 <em>585만원</em>. 알뜰 약 420만원~여유 807만원.</div>
         <div class="cmp-v cmp-v--th"><b>🇹🇭 치앙마이 (표준 기준)</b>항공·숙소 7박·식비·체험·이동 포함 약 <em>518만원</em>. 알뜰 약 354만원~여유 753만원.</div>
         <div class="cmp-v cmp-v--it"><b>🇮🇹 이탈리아 (표준 기준)</b>항공·숙소 7박·고속열차·입장료·식비 포함 약 <em>1,114만원</em>. 알뜰 약 722만원~여유 1,568만원. 2027 여름 운임·요금 미확인 추정.</div>
+        <div class="cmp-v cmp-v--it2"><b>🇮🇹 이탈리아 2 (표준 기준)</b>항공(상하이 경유)·숙소 7박·남부 이동/페리·입장료·식비 포함 약 <em>906만원</em>. 알뜰 약 587만원~여유 1,317만원. 이탈리아 1보다 약 208만원 절약(항공 3인 −180만원). 2027 여름 운임 미확인 추정.</div>
       </div>
       <div class="cmp-row">
         <div class="cmp-k">🧒 아이 흥미 포인트</div>
         <div class="cmp-v cmp-v--vn"><b><span class="flag">🇻🇳</span> 하노이</b>탕롱 수상인형극(50분)·기찻길 마을·롯데 아쿠아리움·하롱베이 크루즈의 카약·동굴.</div>
         <div class="cmp-v cmp-v--th"><b><span class="flag">🇹🇭</span> 치앙마이</b>등 안 타는 코끼리 보호구역·나이트 사파리 트램·동물원 수족관 터널·호수 대나무 가옥·태국 쿠킹클래스.</div>
         <div class="cmp-v cmp-v--it"><b><span class="flag">🇮🇹</span> 이탈리아</b>콜로세움 검투사 이야기·시스티나 천장화·미켈란젤로 다비드·피사 사탑 오르기(251계단)·곤돌라·매일 먹는 젤라토.</div>
+        <div class="cmp-v cmp-v--it2"><b><span class="flag">🇮🇹</span> 이탈리아 2</b>콜로세움 검투사·시스티나 천장화·폼페이 ‘화산재에 멈춘 도시’와 석고 주형·(선택) 베수비오 분화구·페리 타고 아말피 해변 수영·카프리 보트.</div>
       </div>
       <div class="cmp-row">
         <div class="cmp-k">🚉 이동 난이도</div>
         <div class="cmp-v cmp-v--vn"><b><span class="flag">🇻🇳</span> 하노이 — 쉬움</b>직항 4시간 35분. 시내는 그랩·택시, 하롱베이만 차로 편도 2~2.5시간. 숙소 이동 2번.</div>
         <div class="cmp-v cmp-v--th"><b><span class="flag">🇹🇭</span> 치앙마이 — 쉬움</b>직항 6시간. 시내 그랩 10~20분, 도이인타논만 차로 편도 2시간. 숙소 이동 1번.</div>
         <div class="cmp-v cmp-v--it"><b><span class="flag">🇮🇹</span> 이탈리아 — 어려움</b>총 17~19시간 장거리·시차 7시간. 도시 간 고속열차 1.5~2시간으로 큰 짐 들고 <b>3개 도시</b> 이동. 계단·자갈길·폭염까지 — 셋 중 체력 소모가 가장 큼.</div>
+        <div class="cmp-v cmp-v--it2"><b><span class="flag">🇮🇹</span> 이탈리아 2 — 어려움(경유)</b>편도 17시간 35분 경유 + <b>귀국 환승 1박</b>(30시간 55분). 로마→나폴리 고속열차 1시간 10분, 소렌토↔폼페이 30~35분, 해안 페리. 큰 짐은 로마↔소렌토에서 <b>2번</b>만 옮겨 이탈리아 1보다 짐 이동은 적지만, 경유 비행·환승 1박이 체력 부담.</div>
       </div>
       <div class="cmp-row">
         <div class="cmp-k">🗣️ 현지 회화</div>
         <div class="cmp-v cmp-v--vn"><b><span class="flag">🇻🇳</span> 하노이</b>베트남어 20문장(인사·식당·이동·쇼핑) 큰 글씨 화면 + 음성.</div>
         <div class="cmp-v cmp-v--th"><b><span class="flag">🇹🇭</span> 치앙마이</b>태국어 20문장(인사·식당·이동·쇼핑) 큰 글씨 화면 + 음성.</div>
         <div class="cmp-v cmp-v--it"><b><span class="flag">🇮🇹</span> 이탈리아</b>이탈리아어 20문장(인사·식당·이동·쇼핑) 큰 글씨 화면 + 음성.</div>
+        <div class="cmp-v cmp-v--it2"><b><span class="flag">🇮🇹</span> 이탈리아 2</b>이탈리아어 20문장 — 남부 페리·바다·멀미·식당 실전 문장 포함. 큰 글씨 화면 + 음성.</div>
       </div>
       <div class="cmp-row">
         <div class="cmp-k">⭐ 한 줄 추천</div>
         <div class="cmp-v cmp-v--vn"><b>🇻🇳 하노이 — 이럴 때</b>“이동은 짧게(직항 4시간 35분), 도시 산책 + 하롱베이 배 1박을 한 번에 담고 싶을 때.”</div>
         <div class="cmp-v cmp-v--th"><b>🇹🇭 치앙마이 — 이럴 때</b>“한여름 더위를 피해 초록 산·코끼리·야시장·수영장 리조트로 여유롭게 가고 싶을 때.”</div>
         <div class="cmp-v cmp-v--it"><b>🇮🇹 이탈리아 — 이럴 때</b>“로마·피렌체·베네치아를 기차로 잇는 ‘한 번쯤’ 유럽 가족여행. 체력·예산에 여유가 있고, 아이가 역사·미술·지리에 관심을 보일 때.”</div>
+        <div class="cmp-v cmp-v--it2"><b>🇮🇹 이탈리아 2 — 이럴 때</b>“이탈리아를 가고 싶은데 예산을 200만 원 넘게 아끼고 싶고, 로마 유적과 지중해 해변(폼페이·소렌토·아말피)을 함께 담고 싶을 때. 경유 17시간과 귀국 환승 1박을 감수할 수 있다면.”</div>
       </div>
     </div>
 
-    <p class="cmp-foot">예산은 세 여행의 ‘경비’ 탭 표준 프리셋 값으로 계산한 참고 금액(환율·시즌·예약 시점에 따라 달라짐)입니다. 이탈리아 기본 환율은 2026-12-26 기준 1유로≈1,430원. 날씨는 1991~2020 기상 통계와 2026년 11~12월 확인 자료 기준이에요.</p>
+    <p class="cmp-foot">예산은 네 여행의 ‘경비’ 탭 표준 프리셋 값으로 계산한 참고 금액(환율·시즌·예약 시점에 따라 달라짐)입니다. 이탈리아 기본 환율은 2026-12-26 기준 1유로≈1,430원. 날씨는 1991~2020 기상 통계와 2026년 11~12월 확인 자료 기준이고, 이탈리아 2의 항공은 2026년 12월 조회한 부산–상하이 경유 스케줄·최저가 사례로 추정한 값(2027년 여름 운임 미확인)입니다.</p>
   </div>
 </section>
 
@@ -1612,7 +1727,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <footer>
-  <p id="footL1">2027 휴가 여행 초이스 · 하노이·하롱베이 / 치앙마이 / 이탈리아(로마·피렌체·피사·베네치아) 가족여행 준비 페이지 · 7.24(토)–7.31(토), 7박 8일</p>
+  <p id="footL1">2027 휴가 여행 초이스 · 하노이·하롱베이 / 치앙마이 / 이탈리아(로마·피렌체·피사·베네치아) / 이탈리아 2(가성비 경유·로마·소렌토·아말피·폼페이) 가족여행 준비 페이지 · 7.24(토)–7.31(토), 7박 8일</p>
   <p>지도 타일 © OpenStreetMap contributors · 환율은 참고용입니다. 비행시간·요금·운영시간·입국 규정은 시점에 따라 달라질 수 있으니 예약 전에 공식 안내를 다시 확인해 주세요.</p>
   <p>개인정보(이름·연락처·생일)는 이 페이지에 담지 않았습니다.</p>
   <p id="footL4">명소 정보·요금은 2026년 10~12월에 확인한 자료 기준입니다 · 마지막 정리: 2026년 12월 26일</p>
@@ -3802,6 +3917,879 @@
   </div>
 </template>
 
+<template id="tpl-italy2-hero">
+<div class="hero__sun" aria-hidden="true"></div>
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <p class="eyebrow">Italy 2 · Rome · Sorrento · Amalfi · Pompeii · 2027 Summer</p>
+    <h1>2027 이탈리아 <em>남부</em> 가족여행</h1>
+    <p class="hero__sub">7월 24일 토요일부터 7박 8일. 상하이 1회 경유로 아끼는 항공료, 로마 4박(3+1)과 소렌토 3박. 콜로세움·바티칸의 로마와 폼페이·베수비오·포지타노·아말피 해안(카프리 선택)을 고속열차와 페리로 잇는 ‘가성비 경유 + 남부’ 일정입니다.</p>
+    <div class="hero__chips">
+      <span class="hchip hchip--accent" id="ddayChip">D-210</span>
+      <span class="hchip"><b>3명</b> · 초등 아이 동반</span>
+      <span class="hchip"><b>7.24(토)–7.31(토)</b> · 7박 8일 (현지 7박)</span>
+      <span class="hchip">상하이 <b>1회 경유</b> · 편도 17시간 35분</span>
+      <span class="hchip">시차 <b>7시간</b> (한국이 빠름)</span>
+      <span class="hchip"><b>로마 3박 → 소렌토 3박 → 로마 1박</b></span>
+      <span class="hchip">이탈리아 1 대비 약 <b>208만원 절약</b>(표준)</span>
+    </div>
+    <div class="hero__actions">
+      <a class="hbtn" href="#summary">📊 일정 요약</a>
+      <a class="hbtn hbtn--ghost" href="#map">동선 지도 보기</a>
+      <a class="hbtn hbtn--ghost" href="#booking">✈️ 경유 항공 비교</a>
+      <a class="hbtn hbtn--ghost" href="#phrase">🗣️ 이탈리아어 회화</a>
+      <a class="hbtn hbtn--ghost" href="#money">환율 계산기</a>
+      <button class="hbtn hbtn--ghost" type="button" data-share>가족에게 요약 복사</button>
+    </div>
+  </div>
+  <p class="hero__note">2027년 7월 24일(토) 부산 08:35 출발 → 같은 날 19:10 로마 도착(상하이 푸둥 1회 경유, 총 17시간 35분) · 현지 7박(로마 3박 → 소렌토 3박 → 로마 1박) → 7월 31일(토) 20:40 로마 출발·기내 1박 → 8월 1일(일) 15:05 상하이 도착, 상하이에서 환승 1박 → 8월 2일(월) 08:50 출발, 부산 11:35 도착. 최저가 경유 노선이라 귀국이 하루 더 걸립니다 — 대안과 운임 비교는 ‘예약’ 탭에 있습니다. 2027년 여름 스케줄·운임은 미확인입니다.</p>
+</template>
+<template id="tpl-italy2-booking">
+<div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Booking</span>
+      <h2>경유 항공 &amp; 숙소 · 예약 알림</h2>
+      <p>날짜는 <b>2027.07.24(토)–07.31(토), 현지 7박 8일</b>입니다. 부산(김해)에서 로마 피우미치노(FCO)까지 <b>상하이 1회 경유</b>로 아끼는 가성비 노선이에요. 맨 아래 <b>경유 항공편 비교</b>에서 4개 노선과 대안(인천 직항)을 나란히 보세요. 2027년 여름 실제 스케줄·운임은 미확인입니다.</p>
+    </div>
+
+    <div class="status-grid">
+      <div class="card stat">
+        <span class="badge">준비 중</span>
+        <div class="num">01</div>
+        <h3>항공권</h3>
+        <div class="val">미정 · 부산–상하이 경유–로마 FCO 왕복</div>
+        <p>중국동방항공(MU) <b>KE2071 + MU787</b>(부산 08:35 → 상하이 09:30 → 로마 19:10, 총 17시간 35분) / 귀국 <b>MU788 + MU5043</b>(로마 20:40 → 상하이 15:05+1 → 부산 11:35+2, 총 30시간 55분). 2026년 12월 조회 기준 부산–로마 왕복 최저 73~85만 원(1월 출발), 계절 중간값 83~160만 원. <b>2027년 7월 운임은 미확인</b>이며 성수기 1인 100~150만 원으로 추정합니다.</p>
+      </div>
+      <div class="card stat">
+        <span class="badge">준비 중</span>
+        <div class="num">02</div>
+        <h3>숙소</h3>
+        <div class="val">미정 · 로마 3박 → 소렌토 3박 → 로마 1박</div>
+        <p>로마는 <b>테르미니역 도보 5~10분</b>(Day 4 나폴리행 열차, Day 8 공항열차), 소렌토는 <b>타소 광장 주변</b>(기차역·페리 항구 도보 10~15분). <b>패밀리룸(3인)·엘리베이터·에어컨</b>이 핵심. 7월 말 성수기라 취소 무료 요금으로 먼저 잡아 두고 가격을 봅니다.</p>
+      </div>
+      <div class="card stat">
+        <span class="badge">확인 필요</span>
+        <div class="num">03</div>
+        <h3>여권</h3>
+        <div class="val">3명 모두 점검</div>
+        <p>2027-07-31 출국 기준 <b>최소 3개월 이상 유효(2027-10-31 이후)</b>, 10년 이내에 발급된 여권이어야 합니다. 항공사·여행사는 6개월을 권하기도 해요. 아이 여권도 따로 확인하세요. 중국 환승·무비자 경유 때도 여권 유효기간 3개월 이상이 필요합니다.</p>
+      </div>
+      <div class="card stat">
+        <span class="badge ok">최신 확인 필요</span>
+        <div class="num">04</div>
+        <h3>입국</h3>
+        <div class="val">무비자 90일 · ETIAS 확인</div>
+        <p>한국 여권은 솅겐 <b>무비자 90일</b>(180일 내). 2026년 12월 기준 <b>ETIAS는 시행 전</b>이며, EU 집행위원회는 2026-12-01 문서에서 <b>2027년 2분기(4~6월) 시행 예정</b>이라고 밝혔습니다. 출발 전 공식 사이트에서 확인. EES 생체등록은 2026-04-10부터 전면 시행 중입니다.</p>
+      </div>
+    </div>
+
+    <!-- 경유 항공편 비교 -->
+    <div class="card flight-wrap">
+      <h3 class="flight-title">✈️ 경유 항공편 비교 — 부산(김해) ↔ 로마 피우미치노(FCO)</h3>
+      <p class="flight-lead">2026년 12월에 조회한 <b>항공사·스케줄(2027년 3월 28일~10월 30일 여름 시즌편 포함)</b>과 최저가 사례를 정리했습니다. <b>2027년 7월 24~31일 실제 운임·스케줄은 아직 열리지 않았거나 미확인</b>이라 “가격 감각”은 참고치예요. 부산–로마 직항은 없습니다.</p>
+      <div class="flight-grid">
+        <article class="flight-card flight-card--pick">
+          <div class="flight-card__top"><span class="flight-rank">추천 1</span><h4>중국동방항공(MU) · 상하이 푸둥(PVG) 1회 경유</h4></div>
+          <dl>
+            <div><dt>가는 편</dt><dd><b>KE2071</b>(중국동방 공동운항) 부산 08:35 → 상하이 09:30 (1시간 55분) + <b>MU787</b> 상하이 12:25 → 로마 19:10 (12시간 45분) · 환승 <b>2시간 55분</b> · 총 <b>17시간 35분</b></dd></div>
+            <div><dt>오는 편</dt><dd><b>MU788</b> 로마 20:40 → 상하이 15:05(+1) (11시간 25분) + <b>MU5043</b> 상하이 08:50 → 부산 11:35 (1시간 45분) · 환승 <b>17시간 45분</b> · 총 <b>30시간 55분</b> → <b>8/2(월) 도착</b></dd></div>
+            <div><dt>가격 감각</dt><dd>2026년 12월 KAYAK 조회 부산–로마 왕복 최저 81만 원(중국동방, 1월 출발) · 계절 중간값 83~160만 원. <b>2027년 7월 성수기 1인 100~150만 원 추정(미확인)</b></dd></div>
+            <div><dt>장점</dt><dd>부산 출발 <b>당일 저녁 로마 도착</b>(현지 7박 꽉 채움) · 상하이 T1에서 같은 터미널 환승 · 위탁수하물·기내식 포함 · 부산–로마 1회 경유 중 가장 짧은 편</dd></div>
+            <div><dt>주의</dt><dd>귀국 때 상하이에서 <b>17시간 45분 환승 1박</b>(부산 8/2 도착) — 푸둥공항 인근 공항호텔 1박 비용이 추가되거나, 240시간 무비자 경유로 시내에서 하룻밤. 기내식·서비스 평은 갈리는 편</dd></div>
+          </dl>
+          <p class="flight-pick"><b>이 일정표의 기준 노선.</b> 항공료를 3인 약 180만 원 아끼는 대신 귀국이 하루 더 길어집니다.</p>
+        </article>
+
+        <article class="flight-card">
+          <div class="flight-card__top"><span class="flight-rank flight-rank--b">대안</span><h4>중화항공(CI) · 타이베이(TPE) 1회 경유</h4></div>
+          <dl>
+            <div><dt>가는 편</dt><dd>부산 20:05 → 타이베이 → <b>CI75</b> 타이베이 23:55 → 로마 07:30(+1) · 총 <b>18시간 50분</b> (2026년 여름 스케줄: 타이베이 출발 <b>화·토</b> 주 2회)</dd></div>
+            <div><dt>오는 편</dt><dd><b>CI76</b> 로마 11:15 → 타이베이 05:40(+1) → 부산 11:15(+1) · 총 <b>17시간</b> → <b>8/1(일) 도착</b></dd></div>
+            <div><dt>가격 감각</dt><dd>2027년 6월 부산–로마 왕복 <b>137~152만 원</b>(중화항공 공식 최저가) · 7월 말 운임 <b>미확인</b></dd></div>
+            <div><dt>장점</dt><dd>귀국이 <b>8/1(일) 부산 도착</b>으로 하루 빠름 · 풀서비스(수하물 2개·기내식·엔터테인먼트) 평이 좋음 · 야간 비행이라 도착일 아침 로마에 바로 도착</dd></div>
+            <div><dt>주의</dt><dd>7/24(토) 20:05 출발 → 7/25(일) 07:30 도착이라 <b>현지 6박</b>(도착일이 하루 늦어짐). 2026년 스케줄 기준 로마 출발이 <b>화·일</b> 운항이라 7/31(토) 귀국편이 없음 → 2027년 스케줄·요일 확인 필수</dd></div>
+          </dl>
+          <p class="flight-pick"><b>하루를 아끼고 싶다면.</b> 7/31(토) 귀국편 운항 요일이 열리면 이 노선이 더 편할 수 있어요.</p>
+        </article>
+
+        <article class="flight-card">
+          <div class="flight-card__top"><span class="flight-rank flight-rank--c">최저가</span><h4>중국국제항공(CA) · 베이징(PEK) 1회 경유</h4></div>
+          <dl>
+            <div><dt>가는 편</dt><dd>부산 12:45 → 베이징 → 로마 17:50 · 총 <b>37시간 05분</b>(2026년 12월 조회)</dd></div>
+            <div><dt>오는 편</dt><dd>로마 19:50 → 베이징 → 부산 11:45 · 총 <b>31시간 55분</b></dd></div>
+            <div><dt>가격 감각</dt><dd>2026년 12월 조회 부산–로마 왕복 <b>73~75만 원</b>(1월 출발) — 부산–로마 최저가 항공사</dd></div>
+            <div><dt>장점</dt><dd>가장 저렴 · 베이징 서우두 경유는 부산–로마 인기 경유지</dd></div>
+            <div><dt>주의</dt><dd>환승 대기가 <b>20시간 안팎</b>(총 31~37시간)으로 아이 동반엔 피로 · 2027년 여름 스케줄·운임 <b>미확인</b></dd></div>
+          </dl>
+          <p class="flight-pick"><b>최저가만 원하면.</b> 하루 더 여유가 필요해요.</p>
+        </article>
+
+        <article class="flight-card">
+          <div class="flight-card__top"><span class="flight-rank flight-rank--c">참고</span><h4>캐세이퍼시픽(CX) · 홍콩(HKG) 1회 경유</h4></div>
+          <dl>
+            <div><dt>가는 편</dt><dd>부산 14:20 → 홍콩 → 로마 08:05(+1) · 총 <b>24시간 45분</b></dd></div>
+            <div><dt>오는 편</dt><dd>로마 13:00 → 홍콩 → 부산 06:45(+2) · 총 <b>34시간 45분</b></dd></div>
+            <div><dt>가격 감각</dt><dd>2027년 6월 왕복 <b>159만 원</b> · 2027년 4월 123만 원(조회 기준) · 7월 <b>미확인</b></dd></div>
+            <div><dt>특징</dt><dd>홍콩–로마 노선 2027년 3월 신규 취항 · 환승 대기가 길어(총 24~34시간) 가성비 순위는 낮음</dd></div>
+          </dl>
+          <p class="flight-pick"><b>참고용.</b> 홍콩에서 하루 묵고 싶으면 검토해 볼 노선.</p>
+        </article>
+      </div>
+
+      <div class="flight-extra">
+        <p><b>비교 — 인천 직항(이탈리아 1 방식):</b> 부산→인천 1시간 10분 + 인천→로마 직항 13시간 10분 = 총 17~19시간, 8/1(일) 오후 인천·부산 도착. 경비 표준 <b>1인 180만 원(3인 540만 원)</b> → 이 페이지의 경유 노선 표준 <b>1인 120만 원(3인 360만 원)</b>보다 3인 <b>약 180만 원</b> 비쌉니다.</p>
+        <p><b>중동·튀르키예·유럽 경유는?</b> 카타르·에티하드·터키항공·루프트한자 등은 <b>부산 직항이 없어</b> 인천으로 먼저 가야 해요. ‘부산 출발 가성비’에서는 중국·타이베이 경유보다 불리합니다.</p>
+        <p><b>환승 팁 —</b> <b>단일 발권</b>(같은 예약)은 위탁수하물이 부산→로마까지 자동으로 연결되고, 연결편을 놓치면 항공사가 다음 편으로 재예약해 줘요. <b>분리 발권</b>(가는 편·오는 편 또는 다른 항공사를 따로)은 짐을 다시 찾아 체크인해야 하고 지연·결항 때 보호가 없으니, 성수기엔 단일 발권을 권합니다. (참고: MU788이 상하이에 15:05 도착한 뒤 같은 날 18:05 춘추항공 9C6899 푸둥→부산(20:55) 편을 따로 사면 8/1 밤 귀국도 가능하지만, 3시간 안에 입국·수속·체크인을 해야 해 지연 위험이 커요.)</p>
+        <p><b>상하이 환승 1박 —</b> 입국 심사를 지나 푸둥공항 인근 공항호텔에서 자거나(유료), 한국은 중국 <b>240시간 무비자 경유</b> 대상국(57개국)이라 <b>이탈리아→중국→한국</b> 경유로 최대 10일 상하이시 안에 머물 수 있어요. 제3국행 확정 항공권(좌석·날짜)과 여권 유효기간 3개월 이상이 조건이고, 입국 때 경유 카드를 씁니다. 규정은 바뀔 수 있으니 출발 전에 확인하세요.</p>
+      </div>
+    </div>
+
+    <div class="card" style="padding:1.15rem 1.1rem 1.25rem">
+      <h3 style="margin:0 0 .2rem;font-size:1rem;font-family:var(--serif)">출국 전 챙길 일정</h3>
+      <p style="margin:0 0 1.1rem;font-size:.8rem;color:var(--ink-faint)">2027년 7월 24일 출발 기준으로 거꾸로 정리했습니다. 항공권은 보통 출발 6~12개월 전에 열립니다(항공사별 차이).</p>
+      <ol class="timeline">
+        <li class="tl tl--now">
+          <span class="tl__d">지금 ~ 2026.12 · D-210</span>
+          <h3>경유 항공권 오픈 모니터링 · ETIAS 공지 확인 <span class="pill">진행 중</span></h3>
+          <p>부산–상하이(중국동방 MU)·타이베이(중화항공 CI) 노선의 2027년 여름 운임이 열리는지 가격 알림을 걸어 둡니다. ETIAS는 아직 신청할 수 없으니 공식 사이트(travel-europe.europa.eu)의 시작일 발표만 지켜봅니다.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">2027.01 ~ 02 · D-6~5개월</span>
+          <h3>항공권 3명 예약 <span class="pill">대기</span></h3>
+          <p>KE2071+MU787 / MU788+MU5043 <b>단일 발권</b>으로 잡고, 수하물이 부산→로마까지 연결되는지·좌석 3명 함께 지정되는지 확인합니다. 귀국 상하이 환승 1박 공항호텔 후보도 함께 봅니다.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">2027.02 ~ 03 · D-5~4개월</span>
+          <h3>숙소 3구간 예약 <span class="pill">대기</span></h3>
+          <p>로마 3박(테르미니·몬티·나보나), 소렌토 3박(타소 광장·마리나 그란데·산탄넬로), 로마 1박(테르미니). 도시세(city tax)는 현장 지불인 곳이 많으니 확인.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">2027.03 ~ 04 · D-4~3개월</span>
+          <h3>여권 점검 · 고속열차 조기 예매 · 나폴리↔소렌토 이동 결정 <span class="pill">대기</span></h3>
+          <p>여권 유효기간 확인. Trenitalia·Italo 조기 운임은 2~6개월 전부터 열려요 — 로마↔나폴리(1시간 10분)를 두 회사 비교해 예매합니다. 나폴리↔소렌토는 프라이빗 픽업·알리베로 페리·서컴베수비아나 중 골라 예약.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">2027.05 ~ 06 · D-2~1개월</span>
+          <h3>입장권·페리 예약 <span class="pill">대기</span></h3>
+          <p>콜로세움(방문 30일 전 오픈·시간지정·실명), 바티칸 박물관(공식 온라인·08:00 첫 시간), 폼페이(시간대·이름 표기), (선택) 베수비오 화산(30일 전 오픈). 여름 페리(소렌토↔포지타노·아말피 또는 카프리)는 시간표가 나오면 온라인 예매.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">2027.06 하순 ~ 07.07 · D-30~17</span>
+          <h3>돈 · 통신 · 보험 · 환승 1박 호텔 <span class="pill">대기</span></h3>
+          <p>트래블카드 해외 사용 등록, 소액 유로 현금, eSIM, 어댑터(C/F·L). 여행자 보험 3명. 상하이 푸둥공항 인근 공항호텔 1박을 예약하고, 240시간 무비자 경유 요건(제3국행 확정 항공권)을 확인합니다.</p>
+        </li>
+        <li class="tl">
+          <span class="tl__d">2027.07.21 ~ 23 · D-3~1</span>
+          <h3>온라인 체크인 · QR 저장 · 짐 최종 확인 <span class="pill">대기</span></h3>
+          <p>국제선 출발 24시간 전 체크인(KE2071·MU787 좌석 3명). 항공·숙소·열차·페리·미술관 티켓 QR을 오프라인으로 저장. 물병·성당 복장(어깨·무릎)·운동화·아쿠아슈즈·멀미약을 마지막으로 챙깁니다.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="note">
+      <b>참고</b> — 무비자 90일·EES·ETIAS는 2026년 12월에 확인한 유럽연합·외교부 공식 발표 기준입니다. 항공 스케줄·요금은 2026년 12월 26일 조회 기준(중국동방 KE2071·MU787·MU788·MU5043, 중화항공 CI75·CI76, 중국국제항공, 캐세이퍼시픽)이며 <b>2027년 여름 운항 계획·운임은 미확인</b>입니다. 240시간 무비자 경유는 2026년 8월 20일 중국 국가이민관리국 공지 기준으로 정리했고, 출발 전 최신 공지를 다시 확인하세요.
+    </div>
+  </div>
+</template>
+<template id="tpl-italy2-stay">
+<div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Where to stay</span>
+      <h2>숙소 구역 여덟 곳, 3인 기준 비교</h2>
+      <p>3명(어른 2 + 초등 1)이 <b>로마 3박 → 소렌토 3박 → 로마 1박</b>으로 움직입니다. 큰 캐리어는 로마↔소렌토에서 <b>딱 두 번</b>만 옮겨요. 로마는 <b>테르미니역 도보 10분</b>, 소렌토는 <b>타소 광장·기차역 도보 10~15분</b>이 핵심입니다. 요금은 2026년 여름 성수기 감각의 3인 1박 대략치예요.</p>
+    </div>
+
+    <div class="stay-grid">
+      <article class="card stay" style="--stay:#14628f">
+        <div class="stay__head">
+          <span class="stay__badge">A</span>
+          <h3>로마 · 테르미니<span>기차역·공항열차 허브 / 3~4성</span></h3>
+        </div>
+        <div class="stay__tags"><i>공항열차 32분</i><i>나폴리행 고속열차</i><i>지하철 A·B</i><i>첫날 늦은 도착</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>트리플·패밀리룸이 많은 대형 호텔 구역, 엘리베이터 대부분 있음</dd></div>
+          <div><dt>에어컨</dt><dd>4성급은 대부분 완비. 오래된 건물은 냉방 약한 경우가 있어 확인</dd></div>
+          <div><dt>명소</dt><dd>콜로세움 지하철 1정거장, 판테온·트레비까지 도보 15~25분</dd></div>
+          <div><dt>이동</dt><dd>FCO 공항열차 <b>32분</b> · Day 4 나폴리행 고속열차 · Day 7 귀환 · Day 8 공항열차까지 <b>네 번 다 문 앞</b></dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>25~45만원</b> (3인·조식 포함, 대략)</dd></div>
+          <div><dt>아이</dt><dd>역 안에 마트·식당, 늦은 도착에도 저녁 해결이 쉬움</dd></div>
+          <div><dt>주의</dt><dd>역 앞·주변 유동인구 많고 소매치기 주의 — 가방은 몸 앞으로</dd></div>
+        </dl>
+        <p class="stay__pick"><b>로마 3박 + 마지막 1박은 여기.</b> 짐을 옮기는 날마다 역이 문 앞이라 가장 편합니다.</p>
+      </article>
+
+      <article class="card stay" style="--stay:#e0703e">
+        <div class="stay__head">
+          <span class="stay__badge">B</span>
+          <h3>로마 · 몬티·에스퀼리노<span>골목 카페·레스토랑 / 부티크</span></h3>
+        </div>
+        <div class="stay__tags"><i>콜로세움 도보 10분</i><i>현지 골목</i><i>저녁 식당</i><i>조용함</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>부티크 호텔은 패밀리룸 확인 필수, 아파트형은 넓고 가성비 좋음</dd></div>
+          <div><dt>에어컨</dt><dd>아파트형은 에어컨 유무·요금 별도 확인</dd></div>
+          <div><dt>명소</dt><dd>콜로세움·포로 로마노 <b>도보 10~15분</b>, 트레비·판테온 도보 20분</dd></div>
+          <div><dt>이동</dt><dd>테르미니 역 도보 10~15분 · FCO 공항열차 후 도보 또는 택시 10분</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>30~50만원</b> (3인 기준, 대략)</dd></div>
+          <div><dt>아이</dt><dd>골목이 조용해 저녁 산책·젤라토 찾기 좋아요</dd></div>
+          <div><dt>주의</dt><dd>오르막·자갈길, 큰 캐리어는 택시를 권합니다</dd></div>
+        </dl>
+        <p class="stay__pick"><b>로마다운 골목 저녁을 원하면.</b> Day 2 콜로세움을 아침 첫 시간대로 잡았을 때 도보로 출발하기 좋습니다.</p>
+      </article>
+
+      <article class="card stay" style="--stay:#6f5bb5">
+        <div class="stay__head">
+          <span class="stay__badge">C</span>
+          <h3>로마 · 나보나·판테온<span>중심 광장 / 4성·부티크</span></h3>
+        </div>
+        <div class="stay__tags"><i>판테온·트레비 도보</i><i>저녁 분위기</i><i>광장 산책</i><i>관광 중심</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>4성·부티크 패밀리룸, 성수기엔 가격이 크게 오름</dd></div>
+          <div><dt>에어컨</dt><dd>대부분 완비, 오래된 건물은 객실 크기 확인</dd></div>
+          <div><dt>명소</dt><dd>판테온·나보나 광장 <b>도보 3분</b>, 트레비 분수 도보 10분, 캄포 데이 피오리 도보 5분</dd></div>
+          <div><dt>이동</dt><dd>테르미니 역까지 도보 25~30분 또는 버스·택시 10분 — Day 4·8엔 짐 들고 택시 10분</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>35~60만원</b> (3인 기준, 대략)</dd></div>
+          <div><dt>아이</dt><dd>광장 분수·거리 공연·젤라토 가게가 문 앞에 있어요</dd></div>
+          <div><dt>주의</dt><dd>관광객이 몰려 밤에도 시끄럽고, 식당은 중심가 물가</dd></div>
+        </dl>
+        <p class="stay__pick"><b>저녁 산책을 사랑한다면.</b> Day 2·3 저녁과 Day 4 판테온 아침이 모두 도보권입니다.</p>
+      </article>
+
+      <article class="card stay" style="--stay:#1f9d6b">
+        <div class="stay__head">
+          <span class="stay__badge">D</span>
+          <h3>소렌토 · 타소 광장·코르소 이탈리아<span>중심가 / 3~4성·부티크</span></h3>
+        </div>
+        <div class="stay__tags"><i>기차역 도보 8분</i><i>페리 항구 도보 12분</i><i>식당·상점</i><i>저녁 산책</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>패밀리룸·트리플이 많은 구역, 오래된 건물은 엘리베이터·객실 크기 확인</dd></div>
+          <div><dt>에어컨</dt><dd>여름 필수 — 완비 여부·작동 확인</dd></div>
+          <div><dt>명소</dt><dd>빌라 코무날레 전망대 <b>도보 5분</b>, 마리나 그란데 도보 15분(버스 5분)</dd></div>
+          <div><dt>이동</dt><dd>소렌토 역(폼페이·나폴리 방면) <b>도보 8분</b> · 마리나 피콜라 페리 항구 도보 12분(엘리베이터 약 €1)</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>35~60만원</b> (7월 말 성수기 3인, 대략 — 소렌토는 7~8월이 최고가)</dd></div>
+          <div><dt>아이</dt><dd>타소 광장·젤라토·레몬 가게가 바로 앞, 식당 선택 많음</dd></div>
+          <div><dt>주의</dt><dd>성수기 저녁은 광장이 북적이고, 중심가 호텔은 방이 작은 곳이 있어요</dd></div>
+        </dl>
+        <p class="stay__pick"><b>소렌토 3박은 여기.</b> Day 5 폼페이 열차·Day 6 해안 페리·Day 7 나폴리 이동이 모두 도보권입니다.</p>
+      </article>
+
+      <article class="card stay" style="--stay:#1f8fb5">
+        <div class="stay__head">
+          <span class="stay__badge">E</span>
+          <h3>소렌토 · 마리나 그란데·산탄넬로<span>바다 쪽 / 리조트·아파트</span></h3>
+        </div>
+        <div class="stay__tags"><i>수영장 리조트</i><i>해변 도보</i><i>조용함</i><i>가족룸</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>수영장 있는 4성 리조트·아파트가 넓고, 가족 단위가 많아요</dd></div>
+          <div><dt>에어컨</dt><dd>대부분 완비</dd></div>
+          <div><dt>명소</dt><dd>마리나 그란데 어부 마을 <b>도보 5~10분</b>, 타소 광장 도보 15~20분(또는 버스)</dd></div>
+          <div><dt>이동</dt><dd>소렌토 역·페리 항구까지 도보 15~25분(버스 5~10분, 1인 €1.5~)</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>40~70만원</b> (수영장·조식 포함, 대략)</dd></div>
+          <div><dt>아이</dt><dd>호텔 수영장+해변+저녁 노을까지 — 오후 휴식이 가장 편한 구역</dd></div>
+          <div><dt>주의</dt><dd>역·항구에서 걸어오면 내리막(돌아올 땐 오르막) — 큰 짐은 택시·픽업</dd></div>
+        </dl>
+        <p class="stay__pick"><b>오후 수영을 최우선으로.</b> 폼페이·해안 페리에서 돌아온 뒤 아이가 바로 물에 들어갈 수 있어요.</p>
+      </article>
+
+      <article class="card stay" style="--stay:#b98a2e">
+        <div class="stay__head">
+          <span class="stay__badge">F</span>
+          <h3>살레르노 · 항구·역 주변<span>가성비 대안 / 아말피 해안 동쪽</span></h3>
+        </div>
+        <div class="stay__tags"><i>숙박비 절감</i><i>페리·기차 편함</i><i>물가 낮음</i><i>아말피 페리 25~35분</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>현대식 호텔 패밀리룸이 소렌토보다 30~40% 저렴한 편</dd></div>
+          <div><dt>에어컨</dt><dd>대부분 완비</dd></div>
+          <div><dt>명소</dt><dd>아말피·포지타노까지 페리 25~40분, 폼페이까지 기차+버스로 이동</dd></div>
+          <div><dt>이동</dt><dd>나폴리에서 고속열차로 30~40분 · 아말피 해안 페리·버스 출발점</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>20~35만원</b> (3인·조식 포함, 대략)</dd></div>
+          <div><dt>아이</dt><dd>해변 산책로·큰 슈퍼·저녁 여유 — 관광객 붐이 덜해요</dd></div>
+          <div><dt>주의</dt><dd>폼페이·소렌토·카프리로의 짧은 이동이 늘고, 소렌토의 분위기는 덜해요</dd></div>
+        </dl>
+        <p class="stay__pick"><b>예산을 더 줄이고 싶다면.</b> 소렌토 대신 살레르노 3박으로 바꾸는 대안이에요(동선은 재조정 필요).</p>
+      </article>
+
+      <article class="card stay" style="--stay:#c23530">
+        <div class="stay__head">
+          <span class="stay__badge">G</span>
+          <h3>나폴리 · 첸트랄레 역 주변<span>가성비 / 주의 — 1박 경유로만</span></h3>
+        </div>
+        <div class="stay__tags"><i>역 바로 앞</i><i>최저가</i><i>소매치기 주의</i><i>밤 분위기</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>역 앞 대형 호텔은 패밀리룸·엘리베이터가 확실하지만 번화가 안쪽이 낫습니다</dd></div>
+          <div><dt>에어컨</dt><dd>대부분 완비</dd></div>
+          <div><dt>명소</dt><dd>갈레리아 움베르토 1세·플레비시토 광장 도보 15~20분, 폼페이 열차 출발역</dd></div>
+          <div><dt>이동</dt><dd>로마→나폴리 고속열차 1시간 10분, 소렌토까지 서컴베수비아나 72분</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>18~30만원</b> (3인 기준, 대략)</dd></div>
+          <div><dt>아이</dt><dd>역 안·주변에 식당·슈퍼가 많아 잠깐 머물긴 편하지만 아이와 밤 산책은 비추</dd></div>
+          <div><dt>주의</dt><dd><b>역 주변·서컴베수비아나는 소매치기 다발 구역</b> — 가방은 몸 앞으로, 늦은 밤 이동은 택시. 이 일정은 나폴리에 묵지 않고 소렌토 베이스를 권해요</dd></div>
+        </dl>
+        <p class="stay__pick"><b>길이 아주 급할 때만.</b> 소렌토 3박이 이 일정의 핵심이라 나폴리 숙박은 대안으로만 적어 둡니다.</p>
+      </article>
+
+      <article class="card stay" style="--stay:#8a6a4f">
+        <div class="stay__head">
+          <span class="stay__badge">H</span>
+          <h3>로마 · 피우미치노 공항권<span>마지막 1박 대안 / 공항 셔틀</span></h3>
+        </div>
+        <div class="stay__tags"><i>공항 10~15분</i><i>새벽 출발 편함</i><i>가성비</i><i>테르미니보다 저렴</i></div>
+        <dl>
+          <div><dt>3인 적합</dt><dd>공항 주변 현대식 호텔 패밀리룸이 넉넉</dd></div>
+          <div><dt>에어컨</dt><dd>대부분 완비</dd></div>
+          <div><dt>명소</dt><dd>시내 관광은 없음 — Day 7 저녁 로마 시내 식사 후 이동하거나 공항 몰에서 저녁</dd></div>
+          <div><dt>이동</dt><dd>FCO까지 무료·유료 셔틀 10~15분 · Day 8 20:40 비행이면 오후에 천천히 이동</dd></div>
+          <div><dt>1박 요금</dt><dd>약 <b>22~40만원</b> (3인·조식 포함, 대략)</dd></div>
+          <div><dt>아이</dt><dd>공항 호텔 물놀이·큰 방에서 마지막 밤을 편하게</dd></div>
+          <div><dt>주의</dt><dd>로마 시내까지 30분 이상(공항열차+택시) — 마지막 저녁을 시내에서 먹으려면 테르미니가 편해요</dd></div>
+        </dl>
+        <p class="stay__pick"><b>공항까지 편함을 우선하면.</b> Day 8 20:40 비행이 아니라면 특히 좋은 선택입니다.</p>
+      </article>
+    </div>
+
+    <div class="stay-combo">
+      <b>추천 조합 — 짐은 두 번만, 역·항구는 늘 도보권.</b>
+      <ol>
+        <li><b>7/24–7/27 (3박)</b> 로마 A 테르미니 — 공항열차·지하철·나폴리행 고속열차 모두 문 앞</li>
+        <li><b>7/27–7/30 (3박)</b> 소렌토 D 타소 광장(또는 E 마리나 그란데·수영장) — 폼페이 열차·아말피 페리·나폴리 이동의 베이스</li>
+        <li><b>7/30–7/31 (1박)</b> 로마 A 테르미니(또는 H 공항권) — 마지막 저녁 산책과 공항열차 32분</li>
+      </ol>
+      소렌토 3박에는 7월 말 성수기 요금이 가장 비싸요. 취소 무료 요금으로 먼저 잡아 두고 2027년 3~5월에 가격을 다시 보세요.
+    </div>
+
+    <div class="note">
+      <b>3인 투숙은 꼭 미리 알리세요</b> — 요금·정책은 2026년 성수기 감각의 대략치입니다. 이탈리아 호텔은 “2 adults, 1 child”로 예약하고, 3인 침대 구성(더블+엑스트라베드/소파베드)·조식 요금을 확인하세요. 로마·소렌토 모두 <b>도시세(city tax)</b>가 1인 1박 몇 유로씩 별도이며 보통 현장에서 현금으로 냅니다(요금에 미포함). 구시가 오래된 건물은 엘리베이터가 없거나 작은 곳이 많으니 엘리베이터·에어컨·금연 여부를 꼭 확인하세요.
+    </div>
+  </div>
+</template>
+<template id="tpl-italy2-about">
+<div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">South Italy Guide</span>
+      <h2>경유로 가는 7월의 남부 이탈리아, 이만큼 알아 두면 편해요</h2>
+      <p>초등 아이와 함께, 상하이 경유로 로마·소렌토·아말피 해안을 도는 기준으로 꼭 필요한 것만 골랐습니다. 입국 규정·폭염·해안 이동·소매치기·투어 유형·콘센트까지.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="card info">
+        <div class="num">01</div>
+        <h3>솅겐 무비자 90일 &amp; ETIAS · EES + 상하이 240시간 무비자 경유 (2026.12 기준)</h3>
+        <p>한국 여권은 솅겐 지역 <b>관광 무비자 90일</b>(180일 안에서 합산)입니다. 여권은 출국일(7/31) 기준 <b>최소 3개월 이상 유효</b>(2027-10-31 이후)하고 10년 이내에 발급돼야 해요. 항공사·여행사는 6개월을 권하기도 합니다.</p>
+        <p><b>ETIAS</b> — 2026년 12월 현재 <b>시행 전이고 신청을 받지 않습니다.</b> EU 집행위원회는 2026-12-01 문서에서 “<b>2027년 2분기(4~6월) 시행 예정</b>”이라고 밝혔고 정확한 날짜는 아직 없습니다. 7월 출발 전 공식 사이트(travel-europe.europa.eu)에서 확인하고, 비슷한 이름의 유료 대행 사이트에 주의하세요.</p>
+        <p><b>EES</b>(전자 입출국) — 2025-10-12 시작해 <b>2026-04-10부터 전면 시행</b> 중입니다. 첫 입국 때 얼굴 사진과 지문(4개)을 등록하고, 12세 미만은 지문을 찍지 않습니다.</p>
+        <p><b>중국 경유</b> — 가는 편(환승 2시간 55분)은 공항 안에서만 갈아타면 됩니다. 귀국 때 상하이에서 <b>17시간 45분 환승 1박</b>이 있어요. 한국은 중국 <b>240시간 무비자 경유</b> 대상국(57개국·2026-08-20 국가이민관리국 공지)이라 <b>이탈리아→중국→한국</b> 경유로 상하이시 안에서 하룻밤 묵을 수 있습니다. 조건은 유효한 여권(3개월 이상)과 <b>제3국행 확정 항공권</b>(좌석·날짜), 입국 때 외국인 경유 카드 작성. 규정은 바뀔 수 있으니 출발 전 공지 확인.</p>
+      </div>
+      <div class="card info">
+        <div class="num">02</div>
+        <h3>7월 말 남부 폭염 · 폼페이는 그늘이 없어요 · 바다 수영·아쿠아슈즈</h3>
+        <p>7월 평년 낮 최고는 소렌토 29℃·로마 31℃지만, 폼페이·나폴리 내륙은 <b>35~38℃</b>까지 올라요. 폼페이 유적(포룸·아부단차 거리)은 <b>그늘이 거의 없고 돌바닥이 열을 품습니다</b> — <b>9시 첫 입장</b>으로 오전에 보고, 11시 넘으면 물·그늘 휴식을 끼워 <b>12시 전에 나오는</b> 일정이에요.</p>
+        <p><b>장비</b> — 양산·모자·선글라스·쿨토시·휴대용 선풍기·선크림, <b>물 1L 이상</b>(폼페이 입구·포룸 주변 식수대와 로마 나소네(무료 식수대, 약 2,500개)에서 채우기). 아이 물병은 늘 채워 두세요.</p>
+        <p><b>바다</b> — 포지타노 스팔리아 그란데·아말피 해변은 <b>자갈·몽돌 해변</b>이라 <b>아쿠아슈즈</b>가 필수예요. 수영복·래시가드·수건·방수팩을 챙기고, 무료 해변(spiaggia libera)과 유료 비치(stabilimento)를 구분해 이용하세요. 한낮 12~16시는 실내(바티칸 박물관·숙소·카페 그늘)나 바다에서 쉬고, 저녁 18시 이후 산책(7월 말 로마·남부는 20:30경까지 밝음).</p>
+        <p><b>아말피 해안 멀미</b> — 해안 도로(SS163) 버스는 굽이길이 많아요. <b>멀미약은 타기 30분 전에</b>, 가능하면 <b>페리</b>로 바다에서 절벽 마을을 봅니다(소렌토↔포지타노 40분·€19~21.5). 거친 바다에선 고속 페리가 결항할 수 있으니 그날 아침 운항 확인.</p>
+      </div>
+      <div class="card info">
+        <div class="num">03</div>
+        <h3>아말피 해안 이동 — 페리·기차·버스, 시간표와 마지막 배</h3>
+        <p><b>페리</b> — 소렌토 마리나 피콜라에서 포지타노 40분(€18~21.5), 아말피 약 1시간(€17.5~24.5), 포지타노↔아말피 20~25분(€10~13). 2026년 여름 시간표 기준 <b>마지막 배는 아말피 16:45~17:10, 포지타노 17:45~18:40</b>이니 그날 시간표를 아침에 확인하세요. 여름엔 매진이 잦아 <b>온라인 예매</b>(NLG는 포지타노에 매표소 없음)를 권하고, 출발 30분 전 승강장 도착.</p>
+        <p><b>서컴베수비아나(폼페이행)</b> — 소렌토↔폼페이 스카비 30~35분·편도 약 €2.40~3.30, <b>30분 간격</b>(소렌토 08:00 → 08:35 도착). 통근 열차라 붐비고 소매치기가 있어요. 2026년 10월부터 관광열차 <b>캄파니아 익스프레스는 운휴</b> 상태(재개 미정).</p>
+        <p><b>고속열차</b> — 로마 테르미니↔나폴리 첸트랄레 Frecciarossa·Italo <b>약 1시간 10분</b>, 조기 예매 1인 €15~30(당일 €40+). 4~14세 50%, 출발 15일 전까지 FrecciaFAMILY·Italo Family(아이 무료·어른 50%).</p>
+        <p><b>SITA 버스 5070</b>(소렌토↔포지타노↔아말피)는 소렌토–포지타노 편도 €2.50, 소렌토–아말피 €3.60, 하루권 €10. 2026년 11월 산사태로 해안도로 일부가 막혀 우회 운행 중이었어요 — 2027년 운행 전 체크. 아이와 짐이 있으면 페리를 추천합니다.</p>
+      </div>
+      <div class="card info">
+        <div class="num">04</div>
+        <h3>소매치기 · ZTL · 렌터카는 비추천</h3>
+        <p>소매치기 다발 구역은 <b>나폴리 첸트랄레 역·서컴베수비아나 열차, 로마 테르미니 역·지하철 A/B, 콜로세움·트레비·바티칸 대기줄, 페리 승강장·혼잡한 배 안</b>이에요. 가방은 <b>몸 앞으로</b>, 지갑·휴대폰은 다른 주머니에 나눠 넣고, 아이에게는 부모 전화번호를 적은 카드를 챙겨 주세요. 친절하게 접근해 서명·도움을 요청하거나 경찰을 사칭하는 수법도 있으니 <b>공식 제복·신분증</b>을 확인하세요.</p>
+        <p><b>ZTL(차량 제한 구역)</b> — 이 여행은 고속열차·페리·서컴베수비아나·도보만 써서 해당 없음. <b>렌터카는 비추천</b> — 좁은 해안도로·주차난·ZTL 카메라 단속(로마·피렌체 무단 진입 시 €83 이상)·나폴리 차량 도난 위험까지 있어요. 차를 꼭 써야 하면 ZTL 안 호텔의 번호판 등록 여부를 미리 확인하세요.</p>
+        <p><b>나폴리 주의</b> — 역 주변·골목은 밤에 어두운 곳이 있어요. 환승할 땐 큰 길·택시를 쓰고 아이와 늦은 밤 산책은 피하세요. 사고 시 이탈리아 통합 긴급번호 <b>112</b>, 주이탈리아 한국대사관 긴급전화 +39-335-185-0499, 영사안전콜센터 +82-2-3210-0404.</p>
+      </div>
+      <div class="card info">
+        <div class="num">05</div>
+        <h3>남부 투어 유형 비교 — 한국인 버스투어 vs 자유 기차+페리 vs 현지 투어</h3>
+        <p><b>① 로마 출발 한국인 전용 버스투어(당일)</b> — 06:20경 테르미니역 근처 출발, 폼페이→소렌토 전망대→아말피 해안도로→포지타노→페리→로마 22시 도착. 2026년 12월 온라인 판매가 <b>1인 ₩160,000~215,000</b> + 현장 현금(폼페이 입장료 €20·점심 €15·포지타노 미니버스 €10·페리 €17·수신기 €3 ≈ <b>€50~65</b>). 편하지만 하루 12~16시간 차 이동, 아침 6시 출발·밤 10시 귀환.</p>
+        <p><b>② 1박 2일 한국인 투어</b> — 폼페이·포지타노·소렌토·카프리, <b>1인 ₩250,000~</b> + 현장비(폼페이 €25·미니버스 €15·페리·카프리 €130 등). 소렌토에서 직접 자는 대신 짐 정리 부담이 적어요.</p>
+        <p><b>③ 자유 여행(이 페이지 일정)</b> — 고속열차 로마↔나폴리(3인 약 €90~180) + 소렌토 3박 숙소 + 서컴베수비아나(3인 왕복 약 €15~20) + 해안 페리(3인 왕복 포지타노·아말피 약 €120~150). <b>아이 페이스대로 쉬고 수영</b>할 수 있고, 폼페이대화·아말피에서 원하는 만큼 머무는 게 장점. 단, 열차·페리 시간표를 아침마다 확인해야 해요.</p>
+        <p><b>④ 현지 반일 투어(카프리 보트투어 등)</b> — 소렌토 항구에서 출발하는 카프리 섬 일주 보트투어는 1인 €80~130. 우리 일정은 카프리를 <b>Day 6 대안</b>으로 넣었어요(페리 20분·입도세 €5·블루 그로토는 입장 €6 + 쪽배 €12).</p>
+      </div>
+      <div class="card info">
+        <div class="num">06</div>
+        <h3>콘센트(C/F·L) · 화장실 · 시차 7시간 · 자리세</h3>
+        <p><b>전원</b> — 이탈리아는 <b>230V/50Hz</b>, 플러그는 C·F·L형. 한국의 C·F 플러그는 대부분 그대로 꽂히고(L형만 있는 오래된 소켓은 어댑터 필요), 요즘 이탈리아 소켓은 L·F 겸용이 많아요. 만일을 위해 <b>C/F·L 겸용 어댑터</b> 하나와 멀티탭을 챙기면 호텔 콘센트가 부족할 때 편합니다(기내 1박·환승 1박에 보조배터리 필수).</p>
+        <p><b>화장실</b> — 길거리 공공 화장실은 드물고 유료(€1~2)예요. 카페·바에서 음료를 주문하거나 기차역·박물관·페리 터미널 화장실을 이용하세요. 휴지는 미리 챙기고, 식당 물은 보통 유료 생수(Acqua naturale=탄산 없음 / frizzante=탄산)예요.</p>
+        <p><b>시차</b> — 7월 말(유럽 서머타임) 한국이 <b>7시간 빠릅니다</b>. 첫날 저녁 도착(7/24 19:10)하면 그날은 일찍 자고, 다음 날 아침 햇빛을 쬐며 리듬을 맞추세요. 식당 <b>coperto(자리세)</b>가 1인 €2~3 붙는 곳이 있고 팁은 의무가 아니에요.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>환전·결제</b> — 통화는 유로(EUR, 2026-12-26 기준 1유로≈1,430원). 트래블카드·해외결제 카드가 대부분 통하고, 페리·버스·폼페이 입구·작은 젤라토 가게·성당 기부에는 <b>현금</b>이 편해요. 공항 환전소는 환율이 나쁘니 <b>소액만</b>, 나머지는 시내 은행·환전소나 ATM에서. (위 환율 계산기 참고)<br><br>
+      <b>확인 기준</b> — 2026년 12월에 확인한 유럽연합·이탈리아 정부·공식 발권처·항공사 자료 기준입니다. 2027년 여름 항공 스케줄·운임, 요금·운영시간·입국 규정은 바뀔 수 있으니 떠나기 전 공식 안내를 다시 확인하세요.
+    </div>
+  </div>
+</template>
+<template id="tpl-italy2-spots">
+<div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">South Italy Sights</span>
+      <h2>이탈리아 2, 아이와 꼭 가 볼 곳 12</h2>
+      <p>로마 5곳 · 폼페이·베수비오 2곳 · 소렌토·아말피 해안 4곳 · 카프리 1곳 · 나폴리 1곳(합 12곳 중 나폴리는 관문 도시). 2026년 10~12월에 확인한 공식 요금표와 발권처 안내를 대조해 정리했습니다. 카드마다 <b>아이와 좋은 점</b>과 <b>요즘 달라진 점</b>을 같이 적었으니, 그날 아침 날씨와 컨디션을 보고 골라 쓰세요.</p>
+    </div>
+
+    <div class="spot-grid">
+
+      <!-- 1 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita2/colosseum.jpg" alt="푸른 하늘 아래 로마 콜로세움의 외벽과 아치, 관람객들" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>콜로세움 (Colosseo)</h3>
+          <p class="spot__vn">Colosseo · 로마 · 지하철 B 콜로세오 역 도보 3분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">성인 €18 · 만 18세 미만 무료</span>
+            <span class="spot__chip">시간지정 예약 필수 (30일 전)</span>
+            <span class="spot__chip">1시간 15분</span>
+            <span class="spot__chip">오전 첫 시간 추천</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=41.8902,12.4922" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>2,000년 전 <b>5만 명을 수용한 원형경기장</b>. 1~2층과 콜로세움 박물관을 돌며 검투사·야생동물 이야기를 해 주면 아이가 지루할 틈이 없어요.</li>
+            <li>티켓 하나로 <b>포로 로마노·팔라티노 언덕</b>까지 24시간 안에 들어갑니다(각 1회).</li>
+            <li>아레나 바닥에 서 보는 <b>Full Experience Arena</b>(성인 €24)는 검투사가 서던 자리라 아이들이 좋아하지만, 온라인 판매가 방문 7일 전부터라 계획이 늦으면 일반권으로 충분해요.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 10월 확인 기준 <b>24시간 통합권 성인 €18</b>, EU 18~25세 €2, <b>만 18세 미만은 무료지만 무료 티켓도 온라인으로 예약</b>해야 합니다. 티켓에 <b>이름이 적혀</b> 입구에서 여권·신분증을 확인해요. 공식 판매는 <b>ticketing.colosseo.it</b> 뿐이고 <b>방문 30일 전</b>부터 열립니다. 매월 첫 일요일은 무료지만 현장 배부이고 아레나·지하는 빠집니다(2027년 7월 첫 일요일은 7/4, 이번 여행 날짜와는 무관).</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>24시간권의 콜로세움 체류는 <b>75분</b>. 예약 시간 15분 전 도착, 입구에서 보안 검색.</li>
+            <li>그늘이 거의 없어 <b>물·모자·양산</b>이 필수. 입구 노점 생수(€2~3) 대신 <b>나소네 식수대</b>에 물을 채우세요.</li>
+            <li>개장은 08:30. 여름 폐장 시간은 해마다 달라 방문 직전 공식 사이트에서 확인하세요.</li>
+          </ul>
+          <p class="spot__credit">사진: Sanjib Chaudhary / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita2/roman-forum.jpg" alt="타불라리움에서 내려다본 포로 로마노의 신전 기둥과 성스러운 길" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>포로 로마노 &amp; 팔라티노 언덕</h3>
+          <p class="spot__vn">Foro Romano · Palatino · 콜로세움에서 도보 5분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">콜로세움 통합권에 포함</span>
+            <span class="spot__chip">09:00~</span>
+            <span class="spot__chip">1시간 30분</span>
+            <span class="spot__chip">오전·늦은 오후 추천</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=41.8925,12.4853" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>로마 제국의 중심 광장. 사투르누스 신전의 기둥과 개선문, 원로원 터를 걸으며 ‘옛날 로마 시내’를 상상할 수 있어요.</li>
+            <li><b>팔라티노 언덕</b>은 로마 황제들이 궁전을 지은 곳. 언덕에서 콜로세움과 포로 로마노가 내려다보여 사진이 잘 나옵니다.</li>
+            <li>콜로세움에서 도보 5분이라 아침 첫 예약 뒤 바로 이어서 걷기 좋아요. 그늘 없는 광장이라 <b>양산</b>이 있으면 좋습니다.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 콜로세움 24시간 통합권으로 콜로세움 입장 시간 전후 24시간 안에 포로 로마노·팔라티노에 1회 입장합니다(순서는 자유). 포로 로마노는 09:00 개장, 첫 일요일 무료. 여름 한낮(12~16시)은 걷기 힘들어요.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>입구는 콜로세움 쪽(비아 데이 포리 임페리알리)·포로 로마노 광장 쪽 등 여러 곳. 통합권 QR과 <b>여권</b>을 지참하세요.</li>
+            <li>언덕 위 <b>파르네세 정원</b> 쪽 그늘이 쉬어 가기 좋습니다.</li>
+            <li>물은 입구 주변 식수대에서 채우고, 아이 신발은 바닥이 고른 운동화로.</li>
+          </ul>
+          <p class="spot__credit">사진: Jean-Pol GRANDMONT / Wikimedia Commons, CC BY 4.0</p>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita2/vatican-sistine.jpg" alt="바티칸 시스티나 예배당의 천장화와 벽면 프레스코가 아치를 따라 이어지는 내부" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>바티칸 박물관 &amp; 시스티나 예배당</h3>
+          <p class="spot__vn">Musei Vaticani · Cappella Sistina · 바티칸시국 · 지하철 A 오타비아노 역 도보 10분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">성인 €27(온라인) · 7~18세 €15 · 6세 이하 무료</span>
+            <span class="spot__chip">월~토 08:00~20:00(마지막 입장 18:00)</span>
+            <span class="spot__chip">3시간</span>
+            <span class="spot__chip">월요일 방문 OK · 일요일 휴관</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=41.9065,12.4536" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>미켈란젤로의 <b>시스티나 천장화</b>(천지창조)와 라파엘로의 방. 실내 동선이 길어 한낮 폭염을 피하기에 가장 좋은 곳입니다.</li>
+            <li>‘천장에 그려진 이야기 찾기’ 놀이를 하면 아이도 지루해하지 않아요 — 아담의 창조, 노아의 방주를 먼저 찾아보게 하세요.</li>
+            <li>지도 갤러리(황금 천장)·라오콘 군상·벨베데레의 아폴론도 아이가 좋아하는 명물.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 10월 공식 요금표 기준 성인 현장 €20·온라인 €25(예약 수수료 €5 포함), 7~18세 현장 €10·온라인 €15, 6세 이하 무료. <b>2027년 1월 1일부터는 성인 현장 €22·온라인 €27</b>로 오릅니다. 공식 온라인 판매는 <b>tickets.museivaticani.va</b> 단 하나뿐이니 비슷한 주소의 대행 사이트에 주의하세요. 일요일 휴관(매월 마지막 일요일 09:00~14:00 무료).</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>08:00 첫 시간대를 예약하면 시스티나 예배당을 비교적 한산하게 봅니다. 시스티나 안은 <b>사진·대화 금지</b>예요.</li>
+            <li>어깨·무릎을 가리는 복장(반바지·민소매 불가). 큰 배낭·우산은 무료 보관소에 맡깁니다.</li>
+            <li>박물관 내 카페·식수대가 있어요. 3시간을 꽉 채우지 말고 아이 컨디션에 따라 줄여도 좋습니다.</li>
+          </ul>
+          <p class="spot__credit">사진: Antoine Taveneaux / Wikimedia Commons, CC BY-SA 3.0</p>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita2/st-peters.jpg" alt="성 베드로 광장의 타원형 열주와 중앙 오벨리스크, 뒤로 성 베드로 대성당의 돔" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>성 베드로 대성당 &amp; 돔 전망대</h3>
+          <p class="spot__vn">Basilica di San Pietro · 바티칸시국 · 바티칸 박물관에서 도보 10분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">대성당 무료</span>
+            <span class="spot__chip">돔 계단 €17 · 리프트 €22(온라인)</span>
+            <span class="spot__chip">어깨·무릎 복장</span>
+            <span class="spot__chip">여름 07:30~18:00</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=41.9022,12.4539" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>세계에서 가장 큰 가톨릭 성당. 입장은 무료지만 보안 검색 줄이 길어 아침 일찍이 좋아요.</li>
+            <li><b>돔 전망대</b>는 리프트를 타도 마지막 320계단(전체 551계단)은 걸어 올라가야 하고, 꼭대기에서 성 베드로 광장과 로마 시내가 한눈에 보입니다.</li>
+            <li>광장의 열주 사이로 들고 나는 아이와 ‘바티칸 밖으로 나가시오’ 표지판(스위스 근위대) 찾기 코스도 재미있어요.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 12월 확인: 대성당 입장은 무료(보안 검색 필수). 돔은 온라인 예약 계단 €17·리프트 €22(대성당 입장·디지털 오디오가이드 포함) 또는 현장 구매 계단 €8·리프트 €10. 6세 이하 무료, 7~17세 할인. 여름 돔 07:30~18:00. <b>수요일 오전은 교황 알현</b>으로 통제될 수 있습니다(우리 일정은 월요일 방문).</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>입구에서 <b>어깨·무릎 복장</b> 검사. 얇은 스카프·긴바지를 가방에 챙기세요.</li>
+            <li>돔 계단은 좁고 경사가 있어 어지럼증이 있는 아이·어른은 무리하지 마세요. 대성당만 봐도 충분해요.</li>
+            <li>박물관에서 성당으로 바로 나오는 지름길은 없어요 — 광장을 돌아 도보 10~15분, 줄과 보안 검색을 다시 생각해야 합니다.</li>
+          </ul>
+          <p class="spot__credit">사진: Diliff / Wikimedia Commons, CC BY-SA 3.0</p>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita2/pantheon.jpg" alt="판테온의 삼각 박공과 16개 화강암 기둥이 늘어선 포르티코, 앞으로 관람객들" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>판테온 (Pantheon)</h3>
+          <p class="spot__vn">Pantheon · 로마 · 나보나 광장 도보 3분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">성인 €7 · 만 18세 미만 무료</span>
+            <span class="spot__chip">09:00~19:00(입장 마감 18:30)</span>
+            <span class="spot__chip">30분</span>
+            <span class="spot__chip">Day 4 아침 09:00</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=41.8986,12.4769" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>2,000년 된 돔 성당. 지름 9m의 천창(<b>오쿨루스</b>)으로 빛과 비가 들어옵니다. “비가 오면 어떻게 될까?” 질문 하나로 아이가 한참을 올려다보게 돼요.</li>
+            <li>바닥의 대리석 무늬와 7m가 넘는 문, 라파엘로의 무덤까지 30분이면 밀도 있게 보고 나옵니다.</li>
+            <li>문 앞 <b>로톤다 광장</b> 분수·오벨리스크와 젤라토 가게가 있어 아침 산책 코스로 좋아요.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 7월 1일부터 성인 <b>€7</b>로 인상(기존 €5). EU 18~25세 €2, 만 18세 미만 무료. 공식 티켓은 <b>Musei Italiani</b> 포털·앱 또는 현장(카드·현금), 시간대별 입장이지만 ‘스킵 더 라인’은 없어요. 월별 예약은 전달 중순에 열립니다. 토요일 미사(17시)·일요일 미사(10:30) 시간엔 입장이 제한될 수 있어요.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>Day 4 09:00에 보고 09:50까지 나와 나보나 광장·캄포 데이 피오리로 걸어가면 테르미니역 10:40 복귀에 딱 맞아요.</li>
+            <li>아침 9시는 사람이 적고 안이 시원해요. 정오 무렵엔 그늘 없는 광장 줄이 깁니다.</li>
+            <li>예약 없이 현장에서도 들어갈 수 있어요(카드·현금).</li>
+          </ul>
+          <p class="spot__credit">사진: Robinhood50 / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita2/pompeii.jpg" alt="폼페이 포룸의 신전 기둥과 유적, 뒤로 베수비오 화산" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>폼페이 유적 (Scavi di Pompei)</h3>
+          <p class="spot__vn">Pompei · 폼페이 스카비 역 도보 3분 · 소렌토에서 서컴베수비아나 30~35분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">성인 €20(2026) → 2027년 €26 통합권</span>
+            <span class="spot__chip">만 18세 미만 무료 · 이름 표기 티켓</span>
+            <span class="spot__chip">3시간 (오전)</span>
+            <span class="spot__chip">09:00~19:00 (마지막 입장 17:30)</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=40.7484,14.4797" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>서기 79년 베수비오 분화로 <b>화산재에 멈춘 고대 도시</b>. 포룸·바실리카·아부단차 거리·목욕탕·빵집을 걸으며 2,000년 전 사람들의 하루를 상상할 수 있어요.</li>
+            <li><b>포룸 곡물창고(Granai del Foro)</b>의 화산재 속 희생자 석고 주형은 아이에게 가장 인상적인 장면이에요. ‘빵집 화덕’, ‘통행료를 새긴 돌’ 같은 작은 발견도 많습니다.</li>
+            <li>베수비오 화산이 유적 뒤로 보여 “화산이 어디서 폭발했는지”를 직접 가리켜 줄 수 있어요.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 12월 기준: 2026년 12월 31일까지는 Pompeii Express €20(유적만)·Pompeii Plus €25(교외 별장 포함)·3일권 €30이지만, <b>2027년 1월 1일부터는 통합권(Pompei·Oplontis·Stabiae·Boscoreale + 셔틀) €26</b> 하나로 바뀝니다(30일간 사이트별 1회 입장). EU 18~24세 €2, <b>만 18세 미만 무료</b>. 하루 20,000명 제한, 오전(09:00~13:00) 슬롯이 붐비고 13:00 이후가 덜 붐벼요. 티켓은 <b>실명</b>이라 입구에서 신분증을 확인하고, 공식 판매는 <b>pompeii.vivaticket.it</b> 하나뿐입니다. 매월 첫 일요일 무료(현장 입장, 7월은 7/4).</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>여름 개장 09:00(~10/14), 마지막 입장 17:30. <b>09:00 첫 슬롯</b>을 예약하고 <b>12시 전에 퇴장</b>하는 일정이에요. 한 번 나가면 같은 티켓으로 재입장이 안 됩니다.</li>
+            <li>입구는 <b>포르타 마리나</b>(폼페이 스카비 역에서 도보 3분)·에세드라 광장·암피테아트로 광장. 소렌토에서 오면 포르타 마리나가 가장 편해요.</li>
+            <li><b>그늘이 거의 없는 돌길</b> — 물 1L, 양산·모자·쿨토시, 운동화 필수. 입구·포룸 주변 식수대를 이용하세요.</li>
+            <li>(선택) 베수비오 화산까지 같은 날 오르는 건 체력 부담이 커요 — 별도 반나절로 잡아요(아래 카드).</li>
+          </ul>
+          <p class="spot__credit">사진: Commonists / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita2/vesuvius.jpg" alt="하늘에서 내려다본 베수비오 화산의 거대한 분화구와 붉은 흙 능선" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>베수비오 화산 · 그란 코노 (Gran Cono)</h3>
+          <p class="spot__vn">Parco Nazionale del Vesuvio · 에르콜라노/폼페이에서 셔틀·버스</p>
+          <div class="spot__meta">
+            <span class="spot__chip">성인 €10(+예매 수수료) · 25세 미만 할인</span>
+            <span class="spot__chip">온라인 전용 · 30일 전 오픈</span>
+            <span class="spot__chip">반나절(선택)</span>
+            <span class="spot__chip">7~8월 09:00~18:00</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=40.8270,14.4340" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>세계에서 가장 유명한 화산의 <b>분화구 가장자리</b>를 직접 걸어요. 해발 1,000m 주차장에서 정상까지 30분가량 오르고(오르막 약 200m), 입구가 뚫린 거대한 분화구와 나폴리 만이 보입니다.</li>
+            <li>폼페이에서 본 ‘분화구’와 ‘화산재에 멈춘 도시’를 한 여행에서 이어 볼 수 있어요.</li>
+            <li>정상에서 내려다보는 나폴리 만과 베수비오 국립공원의 초록 숲이 사진 명소예요.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 티켓은 <b>온라인(vesuviopark.vivaticket.it)만</b> 팝니다. 성인 €10에 예매 수수료가 붙어 온라인 결제는 약 <b>€11.68</b>, 25세 미만은 €8(약 €9.55), 6세 미만 무료. 티켓은 <b>방문 30일 전</b> 10분 단위 슬롯으로 풀리고 슬롯당 50명. 20%는 <b>현장 와이파이</b>에서만 사실 수 있는 ‘라스트 미닛’(슬롯 30분 전, 슬롯당 10명·2026년 4월부터 이름 표기). <b>기상 경보(주황 이상)면 자동 폐쇄</b>되고 환불됩니다. 7~8월은 09:00~18:00 개방.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>접근 — <b>폼페이 암피테아트로 광장</b>에서 EAV 808 버스(08:30·09:50·10:30·11:15… 약 55분), 또는 <b>에르콜라노 스카비 역</b>에서 셔틀(왕복+입장권 약 €30) · 주차장↔1,000m 셔틀 €1.</li>
+            <li>소렌토에서는 서컴베수비아나로 에르콜라노까지 가는 열차 편이 드물어(하루 몇 편) <b>폼페이와 묶거나 보트 투어</b>가 편해요. 이 일정은 <b>선택 일정</b>으로만 넣었습니다.</li>
+            <li>운동화·모자·물 필수, 화산재 흙길이라 미끄럼 주의. 구름·바람이 강하면 따뜻한 겉옷을 챙기세요.</li>
+          </ul>
+          <p class="spot__credit">사진: The Dronaut / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita2/sorrento.jpg" alt="소렌토 마리나 그란데의 작은 포구와 밀려든 보트들, 뒤로 해안 마을" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>소렌토 · 마리나 그란데 &amp; 빌라 코무날레</h3>
+          <p class="spot__vn">Sorrento · Marina Grande · Villa Comunale · 페리 항구에서 도보</p>
+          <div class="spot__meta">
+            <span class="spot__chip">무료 (해변·전망대)</span>
+            <span class="spot__chip">숙박 3박 베이스</span>
+            <span class="spot__chip">마리나 그란데 도보 15분·버스 5분</span>
+            <span class="spot__chip">항구 리프트 약 €1</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=40.6334,14.3668" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>‘돌아오라 소렌토로’의 도시. <b>마리나 그란데</b>는 어부 마을 포구로 작은 해변·해산물 식당·노을이 예뻐 오후 물놀이에 좋아요.</li>
+            <li><b>빌라 코무날레</b>는 타소 광장 옆 절벽 공원 — 소렌토 만과 베수비오 화산이 한눈에 보이고 그늘이 있어요.</li>
+            <li>레몬·오렌지 과수원과 리몬첼로·레몬 젤라토 가게, 구시가 골목(코르소 이탈리아) 산책이 즐거워요.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 12월 확인: 해변은 <b>무료</b>(일부 구역 유료 선베드). 페리 항구(마리나 피콜라)는 타소 광장에서 도보 10~12분 내려가야 하고, <b>빌라 코무날레 엘리베이터</b>(약 €1)를 타면 큰 짐·유모차가 편해요. 7~8월이 최고 성수기라 숙소·식당 예약이 서둘러야 해요.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>소렌토 역에서 폼페이 스카비 30~35분(30분 간격·편도 약 €2.40~3.30), 마리나 피콜라에서 카프리 20~30분·포지타노 40분·아말피 1시간.</li>
+            <li>야시장처럼 늦게까지 여는 <b>젤라토 가게</b>와 슈퍼가 중심가에 있어요.</li>
+            <li>마리나 그란데로 가는 내리막은 걸어 내려가고, 돌아올 땐 버스(5분)를 타면 편해요.</li>
+          </ul>
+          <p class="spot__credit">사진: DimiTalen / Wikimedia Commons, CC0</p>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita2/positano.jpg" alt="절벽 위에 파스텔 빛 집들이 층층이 쌓인 포지타노 마을과 푸른 바다" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>포지타노 (Positano)</h3>
+          <p class="spot__vn">Positano · 소렌토 마리나 피콜라에서 페리 40분 · SITA 버스 50~60분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">해변 무료(일부 유료 비치)</span>
+            <span class="spot__chip">페리 €18~21.5 (편도)</span>
+            <span class="spot__chip">2시간</span>
+            <span class="spot__chip">오전 9시 전 한산</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=40.6281,14.4855" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>절벽에 파스텔 집들이 층층이 붙은 마을 — 바다에서 페리로 들어오며 보는 풍경이 최고예요.</li>
+            <li><b>스팔리아 그란데</b> 자갈 해변에서 수영. 산타 마리아 아순타 성당의 <b>마졸리카 타일 돔</b>이 해변 바로 뒤에 있어요.</li>
+            <li>골목의 레몬 소르베·리모나이아(레몬 밭)·아이스크림 가게는 아이를 위한 보상 코스.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 여름 기준: 소렌토↔포지타노 고속 페리가 <b>Alilauro €18~20 · NLG €21.5</b>(약 40분, 08:50부터 15~30분 간격), 포지타노↔아말피 페리 <b>€10~13</b>(20~25분). 여름엔 매진이 잦고 <b>NLG는 포지타노에 매표소가 없어</b> 온라인 예매가 안전해요. SITA 버스(5070)는 소렌토→포지타노 편도 €2.50이지만 2026년 11월 해안도로 산사태로 우회·감편 중이었습니다.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li><b>자갈 해변</b> — 아쿠아슈즈 필수. 그늘이 적어 오전(9:30 전후 입수)이나 오후 늦게가 좋아요.</li>
+            <li>마을 안은 계단이 많아요. 해변에서 버스·페리 타는 곳까지 도보 5~10분.</li>
+            <li>유료 비치(stabilimento)는 선베드·파라솔 포함 1인 €20~40. 무료 구역(spiaggia libera)을 이용하면 비용을 아낄 수 있어요.</li>
+          </ul>
+          <p class="spot__credit">사진: Alexis Lours / Wikimedia Commons, CC BY 4.0</p>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita2/amalfi.jpg" alt="아말피 대성당의 줄무늬 외벽과 금빛 모자이크, 넓은 계단과 두오모 광장" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>아말피 대성당 &amp; 해안</h3>
+          <p class="spot__vn">Duomo di Amalfi · Piazza Duomo · 포지타노에서 페리 20~25분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">€3 (할인 €1.5) · 회랑·박물관·크립트 포함</span>
+            <span class="spot__chip">7~8월 09:00~19:45 (마지막 입장 19:30)</span>
+            <span class="spot__chip">45분</span>
+            <span class="spot__chip">62계단</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=40.6340,14.6029" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>바다 이름을 딴 도시의 <b>성 안드레아 대성당</b>. 아랍-노르만 양식의 줄무늬 외벽과 금빛 모자이크, 62계단이 우뚝하죠.</li>
+            <li><b>천국의 회랑(Chiostro del Paradiso)</b>은 13세기 귀족의 묘지로 지은 중정 — 우아한 아치와 초록 정원이 아이 사진 명소.</li>
+            <li>광장 골목의 <b>종이 박물관(Museo della Carta)</b>은 아말피의 옛 종이 공장 이야기를 들려줘요(선택).</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 확인: 대성당·회랑·박물관·크립트 통합 입장 <b>€3</b>(할인 €1.5). 7~8월 개방은 09:00~19:45(마지막 입장 19:30). 미사 시간엔 성당 출입이 제한될 수 있어요. 소렌토↔아말피 페리는 약 1시간·<b>€17.5~24.5</b>, 마지막 배는 16:45~17:10 전후.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>페리 승강장에서 두오모 광장까지 도보 3~5분. <b>아말피→소렌토</b> 배는 16시대에 타야 17시 전후 소렌토 도착이에요.</li>
+            <li>해변(스파글리아 그란데)은 해변 바로 앞 큰 광장 뒤편, 무료 구역과 유료 비치가 섞여 있어요.</li>
+            <li>레몬 소르베·리몬첼로·세라믹 가게가 광장에 늘어서 있어요. 점심은 12~14시 혼잡하니 11:30이나 14:30이 편해요.</li>
+          </ul>
+          <p class="spot__credit">사진: Bernard Gagnon / Wikimedia Commons, CC BY 4.0</p>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita2/capri.jpg" alt="푸른 바다 위 카프리의 파랄리오니 바위 세 개와 유람선들" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>카프리 · 파랄리오니 &amp; 블루 그로토 (선택)</h3>
+          <p class="spot__vn">Capri · Faraglioni · Grotta Azzurra · 소렌토 마리나 피콜라에서 페리 20~30분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">페리 €17.4~22 + 입도세 €5</span>
+            <span class="spot__chip">블루 그로토 입장 €6 + 쪽배 €12</span>
+            <span class="spot__chip">하루 (Day 6 대안)</span>
+            <span class="spot__chip">거친 바다면 폐쇄</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=40.5450,14.2428" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 점</p>
+          <ul>
+            <li>소렌토에서 배로 20~30분. 마리나 그란데 항구 위로 <b>파랄리오니</b> 바위 세 개가 우뚝해 배에서 올려다보면 장관이에요.</li>
+            <li>카프리 마을의 <b>라 피아제타</b> 광장과 아나카프리, 몬테 솔라로 리프트(전망)까지 반나절 코스로 묶어요.</li>
+            <li><b>블루 그로토(푸른 동굴)</b> — 배를 타고 낮게 누워 들어가면 물이 코발트빛으로 빛나요. 아이가 놀라고, 거친 바다엔 문을 닫아요.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 12월 확인: 소렌토→카프리 페리는 <b>Caremar €17.40 · NLG €22</b>(20~30분), 여기에 4~10월 <b>카프리 입도세 €5</b>(1인)가 붙고 NLG 어린이(2~12세) €11.50·수하물 €5. 블루 그로토는 <b>국립 입장권 €6(만 18세 미만 무료)+쪽배 €12(현금)</b>=한 사람 €18, 4~9월 08:30~18:00. 아나카프리에서 동굴까지 버스 €2.40(차내 €2.90)·1일권 €7.50.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>Day 6(7/29)을 카프리로 바꾸면: 08:30 소렌토 출발 → 마리나 그란데 → 페리·버스로 아나카프리→블루 그로토(오전) → 카프리 마을 점심 → 15:30~17:45 배로 소렌토 복귀. <b>성수기 오전엔 동굴 대기가 1시간 넘을 수 있어요.</b></li>
+            <li>블루 그로토는 파도 0.4m·바람 10노트부터 닫을 수 있어 그날 아침 바다 상태를 확인하세요. 닫히면 파랄리오니·몬테 솔라로로 대체.</li>
+            <li>카프리 물가는 소렌토보다 높아요 — 물·간식은 소렌토에서 사 가면 좋아요.</li>
+          </ul>
+          <p class="spot__credit">사진: Abxbay / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+      <!-- 12 -->
+      <article class="spot">
+        <div class="spot__media">
+          <span class="spot__badge">2026.12 확인</span>
+          <img src="assets/spots-ita2/naples.jpg" alt="나폴리 갈레리아 움베르토 1세의 유리 돔 천장과 철제 아치, 여러 층 상점" loading="lazy" decoding="async" width="1000" height="625">
+        </div>
+        <div class="spot__body">
+          <h3>나폴리 · 갈레리아 움베르토 1세</h3>
+          <p class="spot__vn">Galleria Umberto I · 나폴리 · 첸트랄레 역 도보 10~15분</p>
+          <div class="spot__meta">
+            <span class="spot__chip">무료 (상점 09:00~21:00경)</span>
+            <span class="spot__chip">환승 도시 · 1~2시간</span>
+            <span class="spot__chip">소매치기 주의</span>
+            <span class="spot__chip">피자 마르게리타</span>
+            <a class="spot__chip" href="https://www.google.com/maps/search/?api=1&amp;query=40.8386,14.2490" target="_blank" rel="noopener">🗺 지도</a>
+          </div>
+          <p class="spot__label">아이와 좋은 것</p>
+          <ul>
+            <li>1890년에 지은 십자형 <b>유리·철제 돔 아케이드</b>. 높이 올려다보면 하늘과 별이 그려진 유리 천장이 보여요. 비가 와도 실내 산책.</li>
+            <li>옆 <b>플레비시토 광장</b>의 반원형 열주, 산 카를로 극장, <b>톨레도 거리</b>까지 도보 10분 — 나폴리에서 1~2시간 짧게 보기 좋아요.</li>
+            <li>나폴리 피자(마르게리타·마리나라) 한 판은 이 도시의 필수 코스.</li>
+          </ul>
+          <div class="spot__now"><b>요즘 달라진 점</b> — 2026년 12월 확인 기준 갈레리아와 카페·상점은 무료로 드나들 수 있고, 크리스마스 시즌엔 실내 장식이 화려해요. 이 일정엔 <b>Day 4·7 환승 때 잠깐 들르는 선택 코스</b>로만 넣었어요(숙박은 소렌토 베이스). 나폴리 첸트랄레 역·서컴베수비아나·갈레리아 주변은 <b>소매치기 다발 구역</b>이에요.</div>
+          <p class="spot__label">알아두면 편해요</p>
+          <ul>
+            <li>첸트랄레 역에서 갈레리아·플레비시토 광장까지 도보 10~15분. 큰 짐이 있으면 <b>짐 보관(키오스크)</b>에 맡기고 가볍게.</li>
+            <li>갈레리아 안 상점 09:00~21:00경, 카페에서 에스프레소 한 잔 쉬기 좋아요.</li>
+            <li>가방은 몸 앞으로, 휴대폰은 손에 들고 걷지 않기. 밤에는 큰 길로만 다니세요.</li>
+          </ul>
+          <p class="spot__credit">사진: Fotograf-ralph-oliver / Wikimedia Commons, CC BY-SA 4.0</p>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="note">
+      <b>명소 카드 읽는 법</b> — 요금·운영시간은 2026년 10~12월에 확인한 공식 발권처·기관 자료 기준이며, <b>2027년 여름에는 바뀔 수 있습니다.</b> 2027년 1월 1일부터 바뀌는 것(Pompeii 통합권 €26, 바티칸 박물관 온라인 성인 €27)은 카드에 따로 적었어요. 예약은 각 기관 공식 사이트에서만 하고, 비슷한 이름의 대행 사이트에 주의하세요.
+    </div>
+  </div>
+</template>
+<template id="tpl-italy2-vote">
+<div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Family Vote</span>
+      <h2>가족 의견 모으기</h2>
+      <p>날짜는 7월 24일~31일(현지 7박 8일), 경유 항공과 로마·소렌토·아말피 큰 틀은 정해졌어요. <b>세 가지만</b> 정하면 일정이 완성됩니다.</p>
+    </div>
+
+    <div class="vote card">
+      <div class="q">
+        <h3>Day 6(7/29) 하루, 포지타노·아말피 해안과 카프리섬 중 어디로 갈까요?</h3>
+        <p><b>포지타노·아말피</b>는 소렌토에서 페리 40분+25분으로 절벽 마을과 해안을 봅니다(페리 €18~25 구간). <b>카프리</b>는 페리 20~30분(€17.4~22 + 입도세 €5), 파랄리오니·블루 그로토(€6+쪽배 €12)·몬테 솔라로 전망이 있어요. 둘 다 하기는 하루가 빡빡해요.</p>
+        <div class="pick" role="radiogroup" aria-label="Day 6 선택">
+          <label><input type="radio" name="day6" value="포지타노·아말피 해안 (페리)"> 포지타노·아말피 해안 (현재 일정)</label>
+          <label><input type="radio" name="day6" value="카프리섬 (파랄리오니·블루 그로토)"> 카프리섬 (파랄리오니·블루 그로토)</label>
+          <label><input type="radio" name="day6" value="아직 모르겠어요"> 아직 모르겠어요</label>
+        </div>
+        <div class="vote-result" data-vote-out="day6" aria-live="polite"></div>
+      </div>
+
+      <div class="q">
+        <h3>폼페이에 더해 베수비오 화산 분화구도 올라갈까요?</h3>
+        <p>폼페이는 09:00 첫 입장으로 오전에 보는 것만으로 충분히 뜨겁고, 아래로 나와 바다에서 노는 오후가 있어요. 베수비오는 폼페이에서 버스로 55분, 정상 30분 오르기(성인 €10·온라인 전용·30일 전 예약). 같은 날 묶으면 하루가 거의 꽉 차요.</p>
+        <div class="pick" role="radiogroup" aria-label="베수비오 화산 선택">
+          <label><input type="radio" name="vesuvius" value="폼페이만 (오전) · 오후는 소렌토 수영"> 폼페이만 (오전) · 오후는 소렌토 수영</label>
+          <label><input type="radio" name="vesuvius" value="폼페이 + 베수비오 화산 (하루 꽉 차게)"> 폼페이 + 베수비오 화산 (하루 꽉 차게)</label>
+          <label><input type="radio" name="vesuvius" value="아직 모르겠어요"> 아직 모르겠어요</label>
+        </div>
+        <div class="vote-result" data-vote-out="vesuvius" aria-live="polite"></div>
+      </div>
+
+      <div class="q">
+        <h3>귀국이 하루 더 걸려요(상하이 환승 1박 → 8/2 도착). 어떻게 할까요?</h3>
+        <p>중국동방항공은 7/31(토) 20:40 로마 출발 → 기내 1박 → 8/1(일) 15:05 상하이 도착 → 환승 17시간 45분 → 8/2(월) 08:50 출발, 부산 11:35 도착이에요. 인천 직항(편도 발권)으로 바꾸면 8/1(일) 부산 도착이 가능하지만 비용이 더 들어요.</p>
+        <div class="pick" role="radiogroup" aria-label="귀국 환승 1박 선택">
+          <label><input type="radio" name="return" value="상하이 공항호텔에서 1박 (8/2 부산 도착)"> 상하이 공항호텔에서 1박 (8/2 부산 도착)</label>
+          <label><input type="radio" name="return" value="공항에서 밤샘 대기 (호텔비 절약)"> 공항에서 밤샘 대기 (호텔비 절약)</label>
+          <label><input type="radio" name="return" value="귀국만 인천 직항 편도로 바꾸기 (8/1 도착)"> 귀국만 인천 직항 편도로 바꾸기 (8/1 도착)</label>
+          <label><input type="radio" name="return" value="아직 모르겠어요"> 아직 모르겠어요</label>
+        </div>
+        <div class="vote-result" data-vote-out="return" aria-live="polite"></div>
+      </div>
+
+      <p class="vote-help">선택은 이 폰에만 저장됩니다. 여러 사람의 의견은 각자 고른 뒤 서로 말로 확인해 주세요.</p>
+
+      <div class="ask">
+        <b>정해지면 알려 주세요</b><br>
+        Day 6 목적지, 베수비오 화산 여부, 귀국 환승 1박 계획이 정해지면 알려 주세요. 그때마다 이 페이지의 일정표·지도·예약 타임라인을 실제 계획으로 바꿔 두겠습니다.
+      </div>
+    </div>
+  </div>
+</template>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function () {
@@ -5031,12 +6019,418 @@
     }
   ];
 
+  /* ---------- 이탈리아 2 데이터 (빌드 시 삽입) ---------- */
+  /* ---------- 이탈리아 2 데이터 (가성비 경유 + 로마 · 소렌토 · 아말피 · 폼페이) ---------- */
+  var ITALY2_DAYS = [
+    {
+      id: 'd1', tab: 'Day 1', date: '7/24 (토)', color: '#1f8fb5',
+      title: 'Day 1 · 7/24 (토) 부산 → 상하이 → 로마 도착',
+      head: '부산 → 상하이 → 로마 도착',
+      theme: '7/24 (토) · 상하이 1회 경유 17시간 35분, 도착하면 바로 쉬기',
+      blurb: '중국동방항공 상하이 푸둥 1회 경유로 로마 피우미치노에 저녁 도착합니다. 입국·수하물(1시간) 뒤 레오나르도 익스프레스로 테르미니역까지 32분, 숙소에 들어가면 바로 잠자리예요. 첫날은 일정을 비워 두었습니다.',
+      center: [41.85, 12.375], zoom: 10.5, fit: true,
+      draft: '확정 후 채우기: 항공 편명·환승 확인 / 숙소 주소 / 공항열차 시간',
+      time: [
+        { t: '06:35', b: '김해공항 국제선 집결', s: '출발 2시간 전, 수하물을 로마까지 부치기 · 여권·아이 간식·물병' },
+        { t: '08:35', b: '김해 → 상하이 푸둥 09:30', s: 'KE2071(중국동방 MU8954 공동운항) 1시간 55분 · 푸둥공항 T1 도착' },
+        { t: '12:25', b: '상하이 → 로마 피우미치노 19:10', s: 'MU787 직항 12시간 45분 · 환승 2시간 55분 · 시차 -7시간 (2027년 여름 스케줄 기준, 운임 미확인)' },
+        { t: '20:10', b: '입국·수하물 → 레오나르도 익스프레스', s: '공항역 → 로마 테르미니 32분 · 성인 €14(12세 미만 동반 1명 무료) · 15~30분 간격' },
+        { t: '21:00', b: '테르미니역 도착 → 숙소 체크인', s: '역 도보 5~10분 숙소 · 마트에서 물·간식, 간단 저녁 후 바로 휴식' }
+      ],
+      spots: [
+        { n: '로마 피우미치노 공항 (FCO)', c: 'airport', lat: 41.7999, lng: 12.2462,
+          d: '상하이발 MU787이 19:10에 내리는 로마의 관문. 터미널 3에서 도보로 레오나르도 익스프레스 역이 이어집니다.',
+          w: '19:10 도착 · 레오나르도 익스프레스 32분 · 성인 €14 · 12세 미만 동반 1명 무료', dur: '입국·수하물 1시간', mv: '상하이 경유 17시간 35분' },
+        { n: '로마 테르미니 역', c: 'move', lat: 41.9010, lng: 12.5010,
+          d: '공항열차가 도착하는 로마의 중앙역. 지하철 A·B 노선과 나폴리행 고속열차가 모두 여기서 출발합니다.',
+          w: '공항열차 승강장 23·24번 · 고속열차 출발역', dur: '—', mv: '레오나르도 익스프레스 32분' },
+        { n: '테르미니 주변 숙소 구역', c: 'stay', lat: 41.9025, lng: 12.5038,
+          d: '첫날 늦은 도착·Day 4 나폴리행 열차·Day 7 귀환까지 세 번 다 역이 문 앞이라 편해요. 주변에 마트·식당이 많습니다.',
+          w: '체크인 15:00 전후(늦은 도착 사전 연락) · 엘리베이터·에어컨 확인', dur: '숙박 3박', mv: '도보 5~10분' }
+      ]
+    },
+    {
+      id: 'd2', tab: 'Day 2', date: '7/25 (일)', color: '#e0703e',
+      title: 'Day 2 · 7/25 (일) 콜로세움 &amp; 포로 로마노 · 트레비',
+      head: '콜로세움 &amp; 포로 로마노 · 트레비 분수',
+      theme: '7/25 (일) · 오전 유적, 한낮 휴식, 저녁 분수 산책',
+      blurb: '일요일은 바티칸 박물관이 문을 닫아요(일요일 휴관). 그래서 오늘은 콜로세움 8:30 첫 입장 시간을 예약해 더위가 오르기 전에 보고, 포로 로마노·팔라티노를 훑은 뒤 숙소에서 쉽니다. 해가 기울면 트레비 분수와 나보나 광장을 걸어요.',
+      center: [41.893, 12.486], zoom: 15, fit: true,
+      draft: '확정 후 채우기: 콜로세움 예약 시간 / 점심 식당',
+      time: [
+        { t: '07:30', b: '숙소 조식 · 출발', s: '물병 채우기(나소네 식수대), 모자·양산·선크림' },
+        { t: '08:30', b: '콜로세움 입장', s: '시간지정 예약 필수(방문 30일 전 오픈) · 성인 €18, 만 18세 미만 무료예약 · 체류 75분' },
+        { t: '10:15', b: '포로 로마노 · 팔라티노 언덕', s: '같은 24시간 통합권 · 그늘 적어 오전 추천' },
+        { t: '12:30', b: '점심', s: '몬티 골목으로 걸어가 현지 식당·파스타' },
+        { t: '14:30', b: '숙소 휴식 · 낮잠', s: '35℃ 안팎 폭염 피하기, 물·아이 간식 챙기기' },
+        { t: '18:30', b: '트레비 분수', s: '분수 안쪽 €2(6세 미만 무료) · 22시 이후엔 밖에서 무료' },
+        { t: '19:30', b: '나보나 광장 산책 · 저녁', s: '광장 분수·거리 공연 구경, 젤라토 한 스쿱' }
+      ],
+      spots: [
+        { n: '콜로세움', c: 'sight', lat: 41.8902, lng: 12.4922,
+          d: '2,000년 전 로마의 원형경기장. 1~2층과 콜로세움 박물관, 포로 로마노·팔라티노까지 24시간 통합권입니다.',
+          w: '08:30~ (여름) · 성인 €18, 만 18세 미만 무료(예약 필요) · 시간지정 예약 필수', dur: '1시간 15분', mv: '지하철 B 콜로세오 역 도보 3분' },
+        { n: '포로 로마노 · 팔라티노 언덕', c: 'sight', lat: 41.8925, lng: 12.4853,
+          d: '로마 제국의 광장과 황제의 궁전 터. 콜로세움 티켓 하나로 입장 시간 전후 24시간 안에 볼 수 있어요.',
+          w: '09:00~ · 통합권 포함 · 그늘 적어 오전·늦은 오후 추천', dur: '1시간 30분', mv: '도보 5분' },
+        { n: '트레비 분수', c: 'sight', lat: 41.9009, lng: 12.4833,
+          d: '오른손으로 왼쪽 어깨 너머로 동전을 던지면 다시 로마에 온다는 분수. 2026년 2월부터 분수 안쪽은 €2입니다.',
+          w: '09:00~22:00(월·금 11:30~) · 안쪽 €2(6세 미만 무료) · 22시 이후 외부 무료', dur: '30분', mv: '도보 15분' },
+        { n: '나보나 광장', c: 'food', lat: 41.8992, lng: 12.4731,
+          d: '베르니니의 분수와 보로미니 성당이 마주 보는 로마에서 가장 긴 광장. 저녁 산책과 젤라토 코스로 좋아요.',
+          w: '24시간 개방 · 무료 · 저녁 산책 추천', dur: '45분', mv: '도보 8분' }
+      ]
+    },
+    {
+      id: 'd3', tab: 'Day 3', date: '7/26 (월)', color: '#6f5bb5',
+      title: 'Day 3 · 7/26 (월) 바티칸 박물관 &amp; 성 베드로 대성당',
+      head: '바티칸 박물관 &amp; 성 베드로 대성당',
+      theme: '7/26 (월) · 오전 바티칸, 오후 휴식, 저녁 트라스테베레',
+      blurb: '월요일이라 바티칸 박물관이 문을 여는 날(일요일 휴관). 08:00 첫 시간대를 예약해 에어컨 아래에서 시스티나 예배당까지 보고, 성 베드로 대성당과 돔 전망대에 오릅니다. 오후엔 숙소에서 쉬고 저녁엔 트라스테베레에서 저녁을 먹어요.',
+      center: [41.904, 12.458], zoom: 15, fit: true,
+      draft: '확정 후 채우기: 바티칸 박물관 예약 시간 / 돔 리프트 시간 / 저녁 식당',
+      time: [
+        { t: '07:20', b: '숙소 출발', s: '지하철 A 오타비아노 역 하차, 도보 포함 약 25분' },
+        { t: '08:00', b: '바티칸 박물관 · 시스티나 예배당', s: '온라인 성인 €27·7~18세 €15·6세 이하 무료 (2027년 1월부터 성인 현장 €22·온라인 €27)' },
+        { t: '11:30', b: '성 베드로 대성당', s: '무료 · 보안 검색 · 어깨·무릎 가리기 · 물·모자 복장 규정' },
+        { t: '12:30', b: '성 베드로 돔 전망대', s: '리프트+계단 €22(온라인)·320계단, 힘들면 대성당만도 좋아요' },
+        { t: '13:30', b: '점심 · 숙소 휴식', s: '바티칸 주변보다 숙소 근처가 한산하고 시원해요' },
+        { t: '18:30', b: '트라스테베레 산책 · 저녁', s: '트램 8번으로 이동, 골목 식당에서 파스타·피자' }
+      ],
+      spots: [
+        { n: '바티칸 박물관 · 시스티나 예배당', c: 'sight', lat: 41.9065, lng: 12.4536,
+          d: '미켈란젤로의 시스티나 천장화와 라파엘로의 방. 실내 동선이 길어 한낮 폭염을 피하기에 가장 좋은 곳입니다.',
+          w: '월~토 08:00~20:00(마지막 입장 18:00) · 성인 €27(온라인), 7~18세 €15 · 예약 권장', dur: '3시간', mv: '지하철 A 오타비아노 역 도보 10분' },
+        { n: '성 베드로 대성당 · 돔 전망대', c: 'sight', lat: 41.9022, lng: 12.4539,
+          d: '세계에서 가장 큰 가톨릭 성당. 입장 무료, 돔은 리프트를 타도 마지막 320계단을 걸어 올라 로마 시내가 한눈에 보입니다. 수요일 오전은 교황 알현으로 통제될 수 있어요.',
+          w: '대성당 07:00~19:00(여름 연장) 무료 · 돔 계단 €17·리프트 €22(온라인) · 어깨·무릎 복장', dur: '2시간', mv: '박물관에서 도보 10분' },
+        { n: '트라스테베레', c: 'food', lat: 41.8890, lng: 12.4700,
+          d: '테베레 강 건너 옛 골목 동네. 트라스테베레 다리와 산타 마리아 광장을 중심으로 저녁 식당이 많아요.',
+          w: '저녁 산책 · 트라스테베레 다리·산타 마리아 광장', dur: '2시간', mv: '트램 8번·택시 15분' }
+      ]
+    },
+    {
+      id: 'd4', tab: 'Day 4', date: '7/27 (화)', color: '#2f74c0',
+      title: 'Day 4 · 7/27 (화) 판테온 아침 &amp; 소렌토로 이동',
+      head: '판테온 아침 산책 &amp; 소렌토로 이동',
+      theme: '7/27 (화) · 오전 판테온, 오후 고속열차로 남부 소렌토',
+      blurb: '체크아웃 전 판테온을 9시에 보고, 테르미니역에서 프레차로사로 나폴리 첸트랄레까지 1시간 10분. 나폴리에서 소렌토까지는 프라이빗 픽업(약 1시간 15분)이나 알리베로 페리(45분)가 큰 짐 들고 편해요. 오후엔 소렌토 3박이 시작됩니다.',
+      center: [41.3, 13.7], zoom: 8.5, fit: true,
+      draft: '확정 후 채우기: 프레차로사 편명·좌석 / 나폴리→소렌토 이동 수단 / 소렌토 숙소 주소',
+      time: [
+        { t: '08:00', b: '조식 · 짐 정리', s: '체크아웃 전 짐을 미리 묶어 두기' },
+        { t: '09:00', b: '판테온', s: '성인 €7·만 18세 미만 무료 · 돔 천창에서 쏟아지는 빛 · 30분' },
+        { t: '09:50', b: '나보나 광장 · 캄포 데이 피오리', s: '아침 산책, 젤라토 한 스쿱' },
+        { t: '10:40', b: '숙소 체크아웃 → 테르미니 역', s: '짐 챙겨 도보 또는 택시 10분' },
+        { t: '11:10', b: '로마 테르미니 → 나폴리 첸트랄레', s: 'Frecciarossa·Italo 약 1시간 10분 · 조기 1인 €15~30 · 4~14세 50%' },
+        { t: '12:25', b: '나폴리 도착 → 소렌토로', s: '프라이빗 픽업 약 €110~130·1시간 15분 / 알리베로 페리 약 €18.5·45분 / 서컴베수비아나 €4.60·72분' },
+        { t: '14:30', b: '소렌토 숙소 체크인 · 점심', s: '타소 광장 주변 식당에서 피자·해산물 파스타' },
+        { t: '16:30', b: '마리나 그란데 해변 산책', s: '어부 마을 포구, 물놀이·젤라토' },
+        { t: '19:30', b: '소렌토 첫 저녁', s: '뇨키·레몬 젤라토, 해 질 무렵 절벽 산책' }
+      ],
+      spots: [
+        { n: '판테온', c: 'sight', lat: 41.8986, lng: 12.4769,
+          d: '2,000년 된 돔 성당. 지름 9m의 천창(오쿨루스)으로 빛과 비가 들어옵니다. 2026년 7월부터 성인 €7이에요.',
+          w: '09:00~19:00(입장 마감 18:30) · 성인 €7, 만 18세 미만 무료 · 예약 선택', dur: '30분', mv: '숙소에서 도보·택시' },
+        { n: '로마 테르미니 역', c: 'move', lat: 41.9010, lng: 12.5010,
+          d: '나폴리행 고속열차가 출발하는 로마 중앙역. 출발 15분 전에 도착해 전광판에서 승강장(binario)을 확인하세요.',
+          w: '출발 15분 전 도착 · 승강장은 전광판 확인 · QR 개찰', dur: '—', mv: 'Frecciarossa 1시간 10분' },
+        { n: '나폴리 첸트랄레 역', c: 'move', lat: 40.8526, lng: 14.2705,
+          d: '나폴리 중앙역. 지하에 서컴베수비아나(가라발디) 승강장이 있고, 페리 선착장(몰로 베베렐로)은 택시 10분 거리입니다. 소매치기 주의 구역이에요.',
+          w: '고속열차 도착 · 서컴베수비아나 €4.60·72분 / 페리 몰로 베베렐로 택시 10분 / 픽업 1시간 15분', dur: '—', mv: '픽업·페리·서컴베수비아나' },
+        { n: '소렌토 숙소 구역 (타소 광장)', c: 'stay', lat: 40.6263, lng: 14.3758,
+          d: '소렌토 중심 타소 광장과 코르소 이탈리아 주변. 식당·상점·슈퍼가 도보권이고, 기차역·마리나 피콜라 항구까지 도보 10~15분입니다.',
+          w: '체크인 15:00 · 3박 · 엘리베이터·에어컨 확인(오래된 건물 주의)', dur: '숙박 3박', mv: '도보 10~15분' },
+        { n: '마리나 그란데', c: 'food', lat: 40.6334, lng: 14.3668,
+          d: '소렌토 서쪽 어부 마을 포구. 작은 모래·자갈 해변과 해산물 식당, 저녁 노을이 예뻐요. 타소 광장에서 도보 15분 또는 버스.',
+          w: '무료 해변 · 물놀이 추천 · 저녁 식당', dur: '1시간 30분', mv: '도보 15분·버스 5분' }
+      ]
+    },
+    {
+      id: 'd5', tab: 'Day 5', date: '7/28 (수)', color: '#c23530',
+      title: 'Day 5 · 7/28 (수) 폼페이 유적 &amp; 소렌토 수영',
+      head: '폼페이 유적 (오전 첫 입장) &amp; 소렌토 수영',
+      theme: '7/28 (수) · 그늘 없는 폼페이는 오전에, 오후엔 바다에서',
+      blurb: '소렌토역에서 서컴베수비아나 열차로 30~35분, 폼페이 스카비 역(포르타 마리나 입구 도보 3분). 9시 첫 입장으로 한낮 전에 포룸·바실리카·아부단차 거리·주물 공방을 보고, 12시 전에 나와 소렌토로 돌아와 점심·낮잠·수영. 그늘이 거의 없어 양산·모자·물병이 필수예요.',
+      center: [40.70, 14.42], zoom: 11, fit: true,
+      draft: '확정 후 채우기: 폼페이 입장 시간 슬롯 / 점심 식당 / (선택) 베수비오 화산 셔틀',
+      time: [
+        { t: '07:30', b: '조식 · 물병·양산·모자 챙기기', s: '물 1L 이상, 쿨토시, 아이 간식' },
+        { t: '08:00', b: '소렌토 역 → 폼페이 스카비', s: '서컴베수비아나 약 35분 · 편도 약 €2.40~3.30 · 30분 간격(08:35 도착 편)' },
+        { t: '09:00', b: '폼페이 유적 입장 (첫 시간 슬롯)', s: '09:00~19:00(마지막 입장 17:30) · 성인 €20(2026)/2027-01-01부터 €26 통합권 · 만 18세 미만 무료 · 이름 표기 티켓·신분증 확인' },
+        { t: '09:15', b: '포룸 · 바실리카 · 유피테르 신전', s: '고대 도시의 심장, 베수비오 화산이 배경으로 보여요 · 포룸 곡물창고의 석고 주형' },
+        { t: '10:30', b: '아부단차 거리 · 목욕탕(테르메)', s: '상점·주점이 늘어선 큰 길, 목욕탕 벽화와 난방 바닥' },
+        { t: '11:30', b: '포룸 곡물창고(석고 주형) · 빵집', s: '화산재 속 희생자의 석고 주형과 빵집 화덕 — 아이가 가장 놀라는 곳' },
+        { t: '12:15', b: '폼페이 스카비 → 소렌토', s: '그늘 없는 광장은 11시 넘어 뜨거워요 — 물·그늘 휴식 후 이동' },
+        { t: '13:00', b: '소렌토 점심 → 숙소 휴식·낮잠', s: '피자·카프레제, 한낮 33~36℃는 실내에서' },
+        { t: '16:30', b: '마리나 그란데 수영 · 젤라토', s: '아쿠아슈즈, 수영복·래시가드' },
+        { t: '19:30', b: '빌라 코무날레 절벽 산책 · 저녁', s: '해 질 무렵 바다 전망, 레몬 젤라토' }
+      ],
+      spots: [
+        { n: '폼페이 유적 (포르타 마리나 입구)', c: 'sight', lat: 40.7484, lng: 14.4797,
+          d: '서기 79년 베수비오 분화로 화산재에 멈춘 고대 도시. 포룸·바실리카·아부단차 거리·목욕탕·빵집과 석고 주형을 걸어서 봅니다. 그늘이 거의 없어요.',
+          w: '09:00~19:00(마지막 입장 17:30, 3/16~10/14) · 성인 €20(2026)·2027-01-01부터 €26 통합권 · 만 18세 미만 무료 · 시간대·실명 티켓', dur: '3시간', mv: '서컴베수비아나 35분·도보 3분' },
+        { n: '폼페이 스카비-빌라 데이 미스테리 역', c: 'move', lat: 40.7489, lng: 14.4802,
+          d: '폼페이 유적 포르타 마리나 입구에서 도보 3분. 소렌토·나폴리 방면 서컴베수비아나가 30분 간격으로 섭니다.',
+          w: '소렌토↔폼페이 30~35분 · 30분 간격 · 편도 약 €2.40~3.30 · 개찰구 탭 승하차', dur: '—', mv: '서컴베수비아나 35분' },
+        { n: '소렌토 역', c: 'move', lat: 40.6256, lng: 14.3786,
+          d: '서컴베수비아나 소렌토 종착역. 타소 광장까지 도보 5~8분, 마리나 피콜라 항구까지 도보 12~15분(빌라 코무날레 엘리베이터 이용).',
+          w: '폼페이·나폴리 방면 출발역 · 마지막 열차 소렌토 22:00', dur: '—', mv: '도보·버스' },
+        { n: '빌라 코무날레 전망대', c: 'sight', lat: 40.6268, lng: 14.3772,
+          d: '타소 광장 옆 절벽 공원. 소렌토 만과 베수비오 화산이 한눈에 보이고, 해 질 무렵이 가장 예뻐요. 항구로 내려가는 엘리베이터(약 €1)도 여기 있어요.',
+          w: '무료 · 해 질 무렵 추천 · 항구 엘리베이터 약 €1', dur: '30분', mv: '도보 5분' }
+      ]
+    },
+    {
+      id: 'd6', tab: 'Day 6', date: '7/29 (목)', color: '#1f9d6b',
+      title: 'Day 6 · 7/29 (목) 아말피 해안 — 포지타노 &amp; 아말피',
+      head: '포지타노 &amp; 아말피 해안 (페리)',
+      theme: '7/29 (목) · 절벽 마을과 바다, 페리로 하루',
+      blurb: '소렌토 마리나 피콜라에서 페리로 40분, 포지타노. 오전 일찍 가야 스팔리아 그란데 해변이 한산해요. 골목과 해변을 즐기고 페리로 20~25분 아말피 — 대성당(€3)과 해안 산책, 다시 페리로 소렌토로 돌아옵니다(마지막 배는 16:45~17:10 전후, 2026년 여름 시간표 기준). 카프리섬으로 바꾸고 싶으면 Day 6을 카프리로(페리 20분·파랄리오니·블루 그로토, 선택).',
+      center: [40.632, 14.49], zoom: 11.5, fit: true,
+      draft: '확정 후 채우기: 페리 예매 시간(포지타노·아말피 행) / 점심 식당 / 카프리 대안 여부',
+      time: [
+        { t: '07:45', b: '조식 · 멀미약 (배 타기 30분 전)', s: '아말피 해안 도로(버스)는 굽이길 — 페리가 편해요' },
+        { t: '08:40', b: '소렌토 마리나 피콜라 → 포지타노', s: '페리 40분 · Alilauro €19~20 / NLG €21.5 · 절벽 마을을 바다에서 올려다보기' },
+        { t: '09:30', b: '포지타노 · 스팔리아 그란데', s: '자갈 해변 — 아쿠아슈즈 · 산타 마리아 아순타 성당(타일 돔)' },
+        { t: '11:30', b: '포지타노 → 아말피', s: '페리 20~25분 · €10~13 · 15~20분 간격' },
+        { t: '12:00', b: '아말피 대성당 · 천국의 회랑', s: '€3(7~8월 09:00~, 마지막 입장 19:30) · 62계단 · 두오모 광장에서 점심' },
+        { t: '14:00', b: '아말피 해변 수영 · 젤라토', s: '스파글리아 그란데 자갈 해변 · 그늘 텐트(유료) 또는 무료 구역' },
+        { t: '16:00', b: '아말피 → 소렌토 (페리 1시간)', s: '€17.5~24.5 · 16:45~17:10 마지막 배 확인 · 30분 전 승선' },
+        { t: '17:15', b: '소렌토 도착 · 숙소 휴식', s: '샤워·옷 갈아입기' },
+        { t: '19:30', b: '소렌토 마지막 저녁', s: '해변가 레스토랑 또는 타소 광장 골목' }
+      ],
+      spots: [
+        { n: '소렌토 마리나 피콜라 (페리 승강장)', c: 'move', lat: 40.6264, lng: 14.3735,
+          d: '포지타노·아말피·카프리 행 페리가 뜨는 소렌토 항구. 타소 광장에서 도보 10~12분(절벽 계단) 또는 빌라 코무날레 엘리베이터(약 €1).',
+          w: '페리 매표소·승강장 · 출발 30분 전 도착 권장 · 여름 온라인 예매 권장', dur: '—', mv: '도보 12분·엘리베이터' },
+        { n: '포지타노 · 스팔리아 그란데', c: 'sight', lat: 40.6281, lng: 14.4855,
+          d: '절벽에 파스텔 집들이 층층이 붙은 마을과 자갈 해변. 산타 마리아 아순타 성당의 마졸리카 돔과 해변 사진이 유명해요.',
+          w: '해변 무료(일부 유료 비치) · 아침 9시 전이 한산 · 아쿠아슈즈', dur: '2시간', mv: '페리 40분' },
+        { n: '아말피 대성당 · 천국의 회랑', c: 'sight', lat: 40.6340, lng: 14.6029,
+          d: '62계단 위 성 안드레아 대성당과 13세기 천국의 회랑, 지하 성당. 입장료 €3으로 회랑·박물관·크립트를 봅니다.',
+          w: '7~8월 09:00~19:45 · €3(할인 €1.5) · 미사 시간엔 성당 출입 제한', dur: '45분', mv: '페리 25분·도보 3분' },
+        { n: '아말피 해변 · 두오모 광장', c: 'food', lat: 40.6336, lng: 14.6026,
+          d: '대성당 광장에서 골목으로 이어지는 해변. 레몬 소르베·해산물 파스타·리몬첼로 가게가 늘어서 있어요.',
+          w: '무료 해변·유료 비치 · 점심 12~14시 혼잡', dur: '2시간 30분', mv: '도보 3분' }
+      ]
+    },
+    {
+      id: 'd7', tab: 'Day 7', date: '7/30 (금)', color: '#b98a2e',
+      title: 'Day 7 · 7/30 (금) 소렌토 마지막 아침 &amp; 로마 귀환',
+      head: '소렌토 마지막 아침 &amp; 로마로 귀환',
+      theme: '7/30 (금) · 오전 소렌토 산책, 오후 고속열차로 로마',
+      blurb: '오전엔 소렌토에서 가장 한적한 시간에 빌라 코무날레 절벽 전망과 구시가 골목, 레몬 가게를 한 바퀴. 11시 체크아웃 뒤 나폴리로 나와(페리 45분 또는 픽업) 나폴리 첸트랄레에서 프레차로사로 로마 테르미니까지 1시간 10분. 마지막 1박은 테르미니역 근처에 잡고 저녁에 몬티·트라스테베레 골목에서 마무리해요.',
+      center: [41.25, 13.5], zoom: 8, fit: true,
+      draft: '확정 후 채우기: 소렌토→나폴리 이동 수단 / 나폴리→로마 열차 편명 / 로마 마지막 1박 숙소',
+      time: [
+        { t: '08:00', b: '조식 · 짐 정리', s: '큰 짐은 미리 묶어 두기' },
+        { t: '08:45', b: '소렌토 구시가 산책', s: '코르소 이탈리아 · 산 프란체스코 성당과 회랑' },
+        { t: '09:30', b: '빌라 코무날레 절벽 전망대', s: '무료 · 소렌토 만과 베수비오 화산' },
+        { t: '10:30', b: '레몬 상점·젤라토 → 체크아웃(11:00)', s: '리몬첼로·레몬 사탕 기념품' },
+        { t: '11:20', b: '소렌토 마리나 피콜라 → 나폴리', s: '알리베로 페리 약 45분·약 €18.5 / 프라이빗 픽업 1시간 15분' },
+        { t: '12:50', b: '나폴리 첸트랄레 → 로마 테르미니', s: 'Frecciarossa 1시간 10분 · 조기 1인 €15~30' },
+        { t: '14:15', b: '로마 테르미니 도착 · 마지막 1박 숙소', s: '역 도보 5~10분 숙소에 짐 맡기기·체크인' },
+        { t: '15:30', b: '늦은 점심 · 숙소 휴식', s: '한낮 35℃ 안팎 — 실내에서 충전' },
+        { t: '19:00', b: '몬티·트라스테베레에서 마지막 저녁', s: '파스타·피자, 젤라토 한 스쿱' }
+      ],
+      spots: [
+        { n: '빌라 코무날레 전망대', c: 'sight', lat: 40.6268, lng: 14.3772,
+          d: '타소 광장 옆 절벽 공원. 아침에는 그늘이 시원하고 바다·베수비오 전망이 탁 트여요.',
+          w: '무료 · 24시간 개방 · 아침 산책 추천', dur: '30분', mv: '도보 5분' },
+        { n: '소렌토 마리나 피콜라 (페리 승강장)', c: 'move', lat: 40.6264, lng: 14.3735,
+          d: '나폴리 몰로 베베렐로 행 페리가 뜨는 항구. 큰 캐리어는 빌라 코무날레 엘리베이터로 내려가면 편해요.',
+          w: '나폴리행 페리 약 45분·약 €18.5 · 알리베로/NLG', dur: '—', mv: '페리 45분' },
+        { n: '나폴리 첸트랄레 역', c: 'move', lat: 40.8526, lng: 14.2705,
+          d: '로마행 고속열차가 출발하는 나폴리 중앙역. 몰로 베베렐로에서 택시 10분, 열차 출발 15분 전 도착.',
+          w: '고속열차 1시간 10분 · 승강장 전광판 확인', dur: '—', mv: 'Frecciarossa 1시간 10분' },
+        { n: '로마 테르미니 역 · 마지막 1박', c: 'stay', lat: 41.9015, lng: 12.5025,
+          d: 'Day 8 공항열차를 타기 좋은 마지막 1박 구역. 공항권 호텔보다 저녁 식사·산책이 편해요.',
+          w: '체크인 15:00 · 1박 · 도보 5~10분', dur: '숙박 1박', mv: '도보 5~10분' }
+      ]
+    },
+    {
+      id: 'd8', tab: 'Day 8', date: '7/31 (토)', color: '#8a6a4f',
+      title: 'Day 8 · 7/31 (토) 로마 마지막 오전 &amp; 귀국 (기내 1박 → 환승 1박)',
+      head: '로마 마지막 오전 &amp; 귀국 (기내 1박 → 상하이 환승 1박)',
+      theme: '7/31 (토) · 마지막 산책, 저녁 비행(기내 1박), 상하이에서 환승 1박',
+      blurb: '오전엔 캄포 데이 피오리 시장과 나보나 광장을 한 번 더 걷고, 오후에 레오나르도 익스프레스로 피우미치노 공항. 20:40 로마를 떠나 기내에서 1박, 8월 1일(일) 15:05 상하이 도착 후 환승 1박(17시간 45분). 8월 2일(월) 08:50 출발해 부산에 11:35 도착합니다. 최저가 경유 노선이라 귀국이 하루 더 걸려요.',
+      center: [41.88, 12.44], zoom: 12, fit: true,
+      draft: '확정 후 채우기: 귀국편 시각 / 상하이 환승 1박 호텔(푸둥 공항 인근) / 레오나르도 익스프레스 시간',
+      time: [
+        { t: '08:30', b: '조식 · 캄포 데이 피오리 시장', s: '과일·꽃·치즈 노점, 마지막 아침 산책' },
+        { t: '10:00', b: '나보나 광장 · 판테온 골목', s: '마지막 젤라토·커피, 기념품' },
+        { t: '11:30', b: '숙소 체크아웃 · 짐 맡기기', s: '큰 짐은 숙소에, 가벼운 가방만' },
+        { t: '13:00', b: '점심 · 카페에서 휴식', s: '한낮 더위 피하기 · 보조배터리 충전' },
+        { t: '16:15', b: '테르미니 → 레오나르도 익스프레스', s: '32분 · 성인 €14 · 15분 간격 · 16:50 편 → 17:25 FCO' },
+        { t: '17:30', b: '피우미치노 공항 (FCO) 도착', s: '국제선 출발 3시간 전 · 체크인·면세점 · 물 채우기' },
+        { t: '20:40', b: '로마 → 상하이 15:05 (8/1)', s: 'MU788 11시간 25분 · 기내 1박 (시차 +6시간)' },
+        { t: '15:05 (8/1)', b: '상하이 푸둥 도착 · 환승 1박', s: '환승 17시간 45분 · 푸둥공항 인근 공항호텔에서 1박(240시간 무비자 경유 가능 여부 출발 전 확인)' },
+        { t: '08:50 (8/2)', b: '상하이 → 부산 11:35', s: 'MU5043 1시간 45분 · 8/2(월) 부산 김해 도착' }
+      ],
+      spots: [
+        { n: '캄포 데이 피오리 시장', c: 'food', lat: 41.8956, lng: 12.4723,
+          d: '나보나 광장 옆 아침 시장. 과일·꽃·치즈 노점과 골목 카페가 마지막 오전 산책에 좋아요.',
+          w: '월~토 오전 시장(일요일 휴장) · 무료', dur: '1시간', mv: '도보 10분' },
+        { n: '나보나 광장', c: 'sight', lat: 41.8992, lng: 12.4731,
+          d: '베르니니의 분수가 있는 긴 광장. 마지막 젤라토와 커피를 들고 한 바퀴.',
+          w: '24시간 개방 · 무료', dur: '40분', mv: '도보 6분' },
+        { n: '로마 피우미치노 공항 (FCO)', c: 'airport', lat: 41.7999, lng: 12.2462,
+          d: 'MU788 상하이행이 20:40에 뜨는 로마의 공항. 터미널 3에서 체크인하고, 상하이 환승편도 같은 예약이면 짐이 부산까지 연결됩니다.',
+          w: '국제선 3시간 전 도착 · MU788 20:40 출발 · 레오나르도 익스프레스 32분', dur: '공항 3시간', mv: '레오나르도 익스프레스 32분' }
+      ]
+    }
+  ];
+
+  var ITALY2_ALL_TAB = {
+    id: 'all', tab: '전체', color: '#14628f',
+    title: '전체 · 7/24–7/31 여덟 날 동선',
+    blurb: '로마(3박) → 소렌토(3박) → 로마(1박)를 오가는 여덟 날 동선을 한 장에 겹쳐 봅니다. 일자별 색 점선이 방문 순서이고, 핀 안 숫자는 그날 몇 번째 장소인지예요. 소렌토·아말피 해안 핀은 겹쳐 보이니 세부 동선은 Day 탭에서 확인하세요. 부산·상하이 공항은 지도에 넣지 않았어요(일정표 참고).'
+  };
+
+  var ITALY2_BUD_ITEMS = [
+    { id: 'flight', label: '항공 (부산–상하이 경유–로마 FCO 왕복 추정)', short: '항공', unit: '1인', qty: 3, qtyLabel: '3명',
+      min: 600000, max: 2000000, step: 50000, val: 1200000, color: '#14628f' },
+    { id: 'hotel', label: '숙소 (로마 4박 · 소렌토 3박)', short: '숙소', unit: '1박', qty: 7, qtyLabel: '7박',
+      min: 120000, max: 700000, step: 10000, val: 350000, color: '#1f8fb5' },
+    { id: 'south', label: '남부 이동·투어 (고속열차·페리·서컴베수비아나·공항열차·현지 이동)', short: '남부 이동', unit: '3인 합계', qty: 1, qtyLabel: '',
+      min: 100000, max: 1500000, step: 50000, val: 650000, color: '#e0703e' },
+    { id: 'tickets', label: '입장료 (콜로세움·바티칸·판테온·폼페이·아말피 대성당 등)', short: '입장', unit: '3인 합계', qty: 1, qtyLabel: '',
+      min: 150000, max: 1500000, step: 50000, val: 600000, color: '#6f5bb5' },
+    { id: 'food', label: '식비', short: '식비', unit: '3인 1일', qty: 8, qtyLabel: '8일',
+      min: 60000, max: 400000, step: 10000, val: 170000, color: '#5f8b3a' },
+    { id: 'etc', label: '시내교통·보험·eSIM·기념품', short: '교통·기타', unit: '3인 합계', qty: 1, qtyLabel: '',
+      min: 100000, max: 1000000, step: 50000, val: 400000, color: '#8a6a4f' }
+  ];
+  var ITALY2_BUD_PRESETS = {
+    lean:     { flight: 850000, hotel: 220000, south: 380000, tickets: 350000, food: 100000, etc: 250000 },
+    standard: { flight: 1200000, hotel: 350000, south: 650000, tickets: 600000, food: 170000, etc: 400000 },
+    comfy:    { flight: 1600000, hotel: 520000, south: 1000000, tickets: 950000, food: 260000, etc: 700000 }
+  };
+
+  var ITALY2_CK_GROUPS = [
+    {
+      id: 'docs', title: '서류·입국', items: [
+        { id: 'passport', t: '여권 유효기간 확인 (출국일 기준 3개월 이상)', s: '2027-07-31 출국이면 2027-10-31 이후까지 유효, 10년 이내 발급' },
+        { id: 'kid-passport', t: '아이 여권 따로 확인', s: '어른 여권과 만료일이 달라요. 항공사는 6개월을 권하기도 해요' },
+        { id: 'etias', t: 'ETIAS 시행 여부 확인 (출발 전 공식 사이트)', s: '2026-12 기준 미시행·2027년 2분기 예정. travel-europe.europa.eu만 확인, 대행 사이트 주의' },
+        { id: 'ees', t: 'EES 첫 입국 생체등록 안내', s: '2026-04-10 전면 시행. 첫 입국 때 얼굴 사진·지문(12세 미만은 지문 없음)' },
+        { id: 'docs-offline', t: '항공·숙소·열차·페리·입장권 QR 오프라인 저장', s: '휴대폰 캡처 + 종이 1부(바티칸·콜로세움·폼페이·페리·고속열차)' },
+        { id: 'passport-copy', t: '여권 사본·사진 휴대폰 보관', s: '분실 대비, 아이 여권 사본도 따로' }
+      ]
+    },
+    {
+      id: 'book', title: '항공·기차·페리·숙소·예약', items: [
+        { id: 'flight', t: '경유 항공권 3명 (부산–상하이–로마 FCO 왕복)', s: 'KE2071+MU787 / MU788+MU5043(중국동방 MU) — 단일 발권인지, 수하물이 부산→로마까지 연결되는지 확인. 2027년 여름 운임 미확인' },
+        { id: 'hotel', t: '숙소 3구간 예약 (로마 3박·소렌토 3박·로마 1박)', s: '로마는 테르미니역 도보 10분, 소렌토는 타소 광장 주변. 패밀리룸·엘리베이터·에어컨 확인, 도시세 별도' },
+        { id: 'train1', t: '고속열차 로마→나폴리 · 나폴리→로마 예매', s: 'Trenitalia Frecciarossa·Italo 비교, 출발 15일 전 FrecciaFAMILY·Italo Family, 조기 1인 €15~30' },
+        { id: 'transfer', t: '나폴리↔소렌토 이동 예약 (픽업 또는 페리)', s: '프라이빗 픽업 약 €110~130·1시간 15분 / 알리베로 페리 약 €18.5·45분 / 서컴베수비아나 €4.60·72분' },
+        { id: 'ferry', t: '소렌토↔포지타노·아말피 페리 온라인 예매', s: 'Alilauro·NLG(여름 매진 잦음, 항구 매표소 없음). 카프리로 바꾸면 소렌토↔카프리(€17.4~22 + 입도세 €5)' },
+        { id: 'colosseum', t: '콜로세움 시간지정 예약 (방문 30일 전 오픈)', s: 'ticketing.colosseo.it 공식 · 성인 €18, 만 18세 미만 무료예약 · 실명·ID 확인' },
+        { id: 'vatican', t: '바티칸 박물관·성 베드로 돔 예약', s: 'tickets.museivaticani.va 공식(성인 온라인 €27, 7~18세 €15). 돔은 리프트 €22 권장' },
+        { id: 'pompeii', t: '폼페이 시간대 티켓 예약 (이름 표기)', s: 'pompeii.vivaticket.it 공식 · 2027-01-01부터 €26 통합권 · 만 18세 미만 무료 · 오전 슬롯 마감 빠름' },
+        { id: 'vesuvius', t: '(선택) 베수비오 화산 분화구 티켓 — 30일 전 오픈', s: 'vesuviopark.vivaticket.it 공식만 · 성인 €10(+예매 수수료) · 폼페이와 같은 날은 체력 부담' }
+      ]
+    },
+    {
+      id: 'money', title: '돈·통신·전원', items: [
+        { id: 'card', t: '트래블카드·해외결제 카드', s: '카드사에 해외 사용 등록, 여권 이름과 같은 카드' },
+        { id: 'cash', t: '소액 유로(EUR) 현금 환전', s: '페리·버스·폼페이 입구·작은 젤라토 가게 대비. 공항 환전소는 소액만' },
+        { id: 'esim', t: '유심·eSIM 준비', s: '어른 1명 데이터 + 나머지는 숙소 와이파이' },
+        { id: 'adapter', t: '전원 어댑터 C/F·L 겸용 + 멀티탭', s: '이탈리아 230V, C·F·L형. 한국 C/F 플러그는 대부분 호환, L형 소켓 대비' },
+        { id: 'powerbank', t: '보조배터리·충전 케이블', s: '기내 반입만 가능, 지도·티켓 QR·17시간 경유에 필수' }
+      ]
+    },
+    {
+      id: 'health', title: '건강·폭염·상비약', items: [
+        { id: 'meds', t: '상비약 세트', s: '소화·설사·연고·밴드, 처방약은 영문 처방전' },
+        { id: 'kid-fever', t: '아이 해열제 · 체온계', s: '폭염·냉방·시차·긴 경유로 컨디션이 흔들릴 때' },
+        { id: 'sunscreen', t: '선크림·모자·선글라스', s: '자외선 강해요. 아이용 따로, 선크림은 자주 덧바르기' },
+        { id: 'cooltowel', t: '쿨토시·양산·휴대용 선풍기', s: '폼페이는 그늘이 거의 없어요 — 오전 11시~오후 4시 야외 대비' },
+        { id: 'motion', t: '멀미약', s: '아말피 해안 페리·구불구불한 버스 도로 대비, 타기 30분 전' },
+        { id: 'bottle', t: '물병 (1L) — 로마 나소네·폼페이 식수대', s: '폼페이 입구·포룸 주변 식수대, 로마 무료 식수대 약 2,500개' }
+      ]
+    },
+    {
+      id: 'sea', title: '바다·물놀이·환승', items: [
+        { id: 'swim', t: '수영복·래시가드', s: '마리나 그란데·포지타노·아말피 해변, 호텔 수영장' },
+        { id: 'aqua', t: '아쿠아슈즈', s: '포지타노·아말피는 자갈 해변 — 맨발은 아파요' },
+        { id: 'towel', t: '수건·방수팩(지퍼백)', s: '젖은 옷·폰·여권 보관' },
+        { id: 'spare', t: '환승용 여벌옷·슬리퍼·세면도구', s: '17시간 경유·기내 1박·수하물 지연 대비, 기내에 한 벌' },
+        { id: 'kid-spare', t: '아이 여벌 옷 1~2벌', s: '땀·물놀이·젤라토·비에 젖었을 때' }
+      ]
+    },
+    {
+      id: 'pack', title: '복장·가방·생활', items: [
+        { id: 'temple', t: '성당 복장 (어깨·무릎 가리는 긴옷)', s: '바티칸 박물관·성 베드로 대성당·아말피 대성당 — 민소매·짧은 반바지 거절될 수 있어요' },
+        { id: 'sneakers', t: '편한 운동화 (폼페이 자갈길·로마 계단)', s: '폼페이는 울퉁불퉁한 돌길, 성 베드로 돔 320계단' },
+        { id: 'crossbag', t: '소매치기 방지 크로스백·지퍼 잠금', s: '나폴리 첸트랄레·서컴베수비아나·로마 테르미니·페리 승강장 — 가방은 몸 앞으로' },
+        { id: 'hat', t: '모자·양산 겸 접이식 우산', s: '한낮 그늘과 폼페이 직사광선, 드문 소나기' },
+        { id: 'snacks', t: '아이 간식·이동용 물병', s: '경유 대기·기차·페리 이동용' }
+      ]
+    },
+    {
+      id: 'final', title: '출발 전날', items: [
+        { id: 'checkin', t: '온라인 체크인 (국제선 24시간 전)', s: 'KE2071·MU787 좌석 3명 함께, 수하물 연결 확인' },
+        { id: 'etias-final', t: 'ETIAS·여권 유효기간 최종 확인', s: '시행됐다면 공식 사이트에서 3명 신청, 여권은 2027-10-31 이후까지 유효' },
+        { id: 'transfer-check', t: '귀국 상하이 환승 1박 계획 확인', s: '푸둥공항 인근 공항호텔 예약 또는 240시간 무비자 경유 요건(제3국행 확정 항공권) — 출발 전 규정 재확인' },
+        { id: 'insurance', t: '여행자 보험 가입', s: '3명 모두, 해외 의료비·휴대품 도난·항공 지연 포함' },
+        { id: 'emergency', t: '비상 연락처 저장', s: '이탈리아 긴급 112 · 주이탈리아 대사관 +39-335-185-0499 · 영사콜센터 +82-2-3210-0404' },
+        { id: 'home', t: '집·택배 정리', s: '가스·전원 확인, 아이 학교·학원 일정 정리' }
+      ]
+    }
+  ];
+
+  var ITALY2_PHRASE_GROUPS = [
+    {
+      id: 'greet', title: '인사·예절', hint: '만날 때 · 헤어질 때', items: [
+        { ko: '안녕하세요 (낮)', vn: 'Buongiorno', ro: '부온조르노', tip: '이탈리아어는 성조가 없고 철자대로 읽어요. 오전~오후 이른 시간엔 Buongiorno, 해 질 무렵부터는 Buonasera(부오나세라).' },
+        { ko: '감사합니다', vn: 'Grazie', ro: '그라치에', tip: '더 정중하게는 “Grazie mille”(그라치에 밀레).' },
+        { ko: '죄송합니다 / 실례합니다', vn: 'Mi scusi', ro: '미 스쿠지', tip: '페리 승강장·가게에서 사람을 지나갈 때. 친구끼리는 Scusa(스쿠자).' },
+        { ko: '천만에요 / 부탁합니다', vn: 'Prego', ro: '프레고', tip: '대답·길 안내·“어서 오세요”까지 두루 쓰는 만능 말이에요.' },
+        { ko: '안녕히 가세요', vn: 'Arrivederci', ro: '아리베데르치', tip: '헤어질 때의 인사. “Ciao”는 편한 사이에서만.' }
+      ]
+    },
+    {
+      id: 'food', title: '식당·카페', hint: '주문 · 아이와 함께 먹을 때', items: [
+        { ko: '3명이에요 (어른 둘, 아이 하나)', vn: 'Siamo in tre: due adulti e un bambino', ro: '시아모 인 트레: 두에 아둘티 에 운 밤비노', tip: '“Siamo in tre”(셋이에요)만으로도 통해요.' },
+        { ko: '메뉴판 주세요', vn: 'Il menù, per favore', ro: '일 메뉴, 페르 파보레', tip: '문장 끝에 per favore(뻬르 파보레 · 부탁합니다)를 붙이면 공손해져요.' },
+        { ko: '물 주세요 (탄산 없는 물)', vn: 'Acqua naturale, per favore', ro: '아쿠아 나투랄레, 페르 파보레', tip: '“naturale”은 탄산 없는 물, “frizzante”는 탄산수. 수돗물은 보통 내주지 않아요.' },
+        { ko: '이거 주세요', vn: 'Questo, per favore', ro: '퀘스토, 페르 파보레', tip: '메뉴판을 손가락으로 가리키며 말하면 정확해요.' },
+        { ko: '계산해 주세요', vn: 'Il conto, per favore', ro: '일 콘토, 페르 파보레', tip: '카드는 “Posso pagare con la carta?”. 자리세(coperto)가 1인 €2~3 붙을 수 있어요.' },
+        { ko: '정말 맛있어요!', vn: 'È buonissimo!', ro: '에 부오니시모!', tip: '레몬 젤라토·해산물 파스타를 먹고 한마디 해 주면 좋아해요.' }
+      ]
+    },
+    {
+      id: 'sea', title: '페리·바다·멀미', hint: '남부 여행 실전 문장', items: [
+        { ko: '배 표는 어디서 사요?', vn: 'Dove si compra il biglietto?', ro: '도베 시 콤프라 일 빌리에토?', tip: '여름 페리는 온라인 예매가 안전해요. 항구 매표소(biglietteria)에서도 살 수 있어요.' },
+        { ko: '카프리행 배는 몇 시예요?', vn: 'A che ora parte il traghetto per Capri?', ro: '아 케 오라 파르테 일 트라게토 페르 카프리?', tip: '카프리 대신 Positano(포지타노), Amalfi(아말피)로 바꿔 말해도 돼요.' },
+        { ko: '여기서 수영해도 돼요?', vn: 'Si può fare il bagno qui?', ro: '시 푸오 파레 일 바뇨 퀴?', tip: '무료 해변은 “spiaggia libera”, 유료 비치는 “stabilimento balneare”.' },
+        { ko: '배멀미가 나요', vn: 'Ho il mal di mare', ro: '오 일 말 디 마레', tip: '멀미약은 타기 30분 전에. 배 안에서는 시선을 먼 곳에 두고 바깥 공기를 쐬세요.' }
+      ]
+    },
+    {
+      id: 'move', title: '기차·이동·쇼핑', hint: '고속열차 · 서컴베수비아나 · 가게', items: [
+        { ko: '나폴리행 기차는 몇 번 승강장이에요?', vn: 'Da quale binario parte il treno per Napoli?', ro: '다 콸레 비나리오 파르테 일 트레노 페르 나폴리?', tip: 'binario = 승강장. 역 전광판에서 출발(partenze) 시간·편명을 먼저 확인하세요.' },
+        { ko: '이 열차가 소렌토에 가나요?', vn: 'Questo treno va a Sorrento?', ro: '퀘스토 트레노 바 아 소렌토?', tip: '서컴베수비아나에서 탑승 전에 기차 앞머리 행선지를 확인하면 확실해요.' },
+        { ko: '얼마예요?', vn: 'Quanto costa?', ro: '콴토 코스타?', tip: '가게·시장에서 정가인 곳이 많아요.' }
+      ]
+    },
+    {
+      id: 'help', title: '도움·급할 때', hint: '화장실 · 긴급', items: [
+        { ko: '화장실 어디예요?', vn: 'Dov’è il bagno?', ro: '도베 일 바뇨?', tip: '카페에서 쓰려면 “Posso usare il bagno?”(포쏘 우자레 일 바뇨?) 먼저 물어보세요.' },
+        { ko: '도와주세요!', vn: 'Aiuto!', ro: '아이우토!', tip: '급할 땐 “Aiuto!”. 공손하게는 “Mi può aiutare?”(미 푸오 아이우타레?). 긴급번호 112.' }
+      ]
+    }
+  ];
+
   /* ============================================================
      2-b. 여행지 설정 (텍스트·환율·경비·체크리스트·회화·공유)
      ============================================================ */
   var FX_FALLBACK_VND = { krwPerUnit: 0.05149, updated: '2026-12-26', live: false };
   var FX_FALLBACK_THB = { krwPerUnit: 39.34, updated: '2026-12-26', live: false };
   var FX_FALLBACK_EUR = { krwPerUnit: 1430.62, updated: '2026-12-26', live: false };
+  var FX_FALLBACK_EUR2 = { krwPerUnit: 1430.62, updated: '2026-12-26', live: false };
 
   var TRIPS = {
     hanoi: {
@@ -5303,6 +6697,95 @@
         query: '?dest=italy'
       },
       vote: { key: function (name) { return 'it2027.vote.' + name + '.v1'; } }
+    },
+
+    italy2: {
+      name: '이탈리아 2', flag: '🇮🇹', brand: '이탈리아 2 · 남부 2027', themeColor: '#0e4d70',
+      days: ITALY2_DAYS, allTab: ITALY2_ALL_TAB,
+      summary: {
+        h2: '7박 8일, 표 하나로',
+        lead: 'Day 1부터 Day 8까지 <b>장소 · 소요시간 · 이동수단 · 참고사항</b>만 모았습니다. 이 표와 아래 <b>저장 이미지</b>는 일정 데이터 하나에서 자동으로 만들어지기 때문에, 일정을 고치면 표와 이미지도 함께 바뀝니다.',
+        hint: '2027.7.24(토)–7.31(토) · 3인 가족(초등 아이 동반) · 로마 3박 → 소렌토 3박 → 로마 1박 · 상하이 1회 경유',
+        legend3: '💸 요금·시간은 2026.12 확인 기준 · 항공 2027년 여름 운임 미확인 · 기본 환율 2026-12-26',
+        saveLabel: '📥 이탈리아 2 요약 일정 이미지 저장',
+        alt: '이탈리아 2 남부 7박 8일 일정 요약 이미지',
+        fileName: '이탈리아2_남부_7박8일_일정요약.png',
+        shareTitle: '이탈리아 2 남부 7박 8일 일정 요약',
+        shareText: '2027.7.24–7.31 · 3인 가족 · 로마 3박 + 소렌토 3박 + 로마 1박 · 상하이 1회 경유',
+        foot: '이미지는 폰 세로 화면(폭 1080px)에 맞춰 만들어집니다. 저장이 막히는 앱(카카오톡 인앱 브라우저 등)에서는 미리보기 창이 뜨니, 사진을 <b>길게 눌러 ‘이미지 저장’</b>을 골라 주세요.',
+        png: {
+          eyebrow: '2027 이탈리아 2 · 남부 가족여행',
+          sub: '2027.7.24(토) – 7.31(토) · 3인 가족 · 초등 아이 동반',
+          line: '로마 3박 + 소렌토 3박 + 로마 1박 · 상하이 1회 경유 · 요금·운영시간 2026.12 확인 기준',
+          foot: '일정이 바뀌면 이 페이지의 요약 탭에서 다시 저장하세요.',
+          url: 'hamting23-jpg.github.io/vietnam-family-trip · 지도·일정은 여행 중에도 열려요',
+          c1: '#0b4266', c2: '#1473a0', c3: '#e0a93a', accent: '#ffe98a', sea: '#0e4566', line2: '#d5e3ea', bg: '#f7fbfd'
+        }
+      },
+      map: {
+        h2: '한눈에 보는 동선 지도',
+        lead: '<b>전체</b> 탭에서 로마·폼페이·소렌토·아말피 해안 여덟 날 동선을 한 번에 보고, Day 탭에서는 그날 방문 순서대로 점선이 이어집니다. 핀이나 오른쪽 목록의 장소를 누르면 지도·팝업·목록이 함께 움직여요.',
+        aria: '이탈리아 2 남부 가족여행 지도',
+        tip: '핀 색은 <b>일자</b>, 핀 안 글자는 <b>종류</b>(공=공항, 숙=숙소, 명=명소, 맛=맛집·시장, 이=이동)이고, 오른쪽 위 작은 숫자가 <b>그날 몇 번째</b> 장소입니다. <b>전체</b> 탭에서는 핀 안 글자가 Day 번호로 바뀝니다. Day 4·7의 로마↔소렌토 구간은 점선이 길게 이어지고, 부산·상하이 공항은 지도에 넣지 않았어요. Day 1·8의 공항 핀은 시내에서 서쪽 25~30km라 누르면 그쪽으로 지도가 이동합니다.'
+      },
+      money: {
+        h2: '유로 ↔ 원화 계산기',
+        lead: '유로 금액을 넣으면 원화로, 원화를 넣으면 유로로 바로 바뀝니다. 아래 물가표도 같은 환율로 계산됩니다.',
+        labelF: '유로 (EUR)', unitF: '유로', placeholderF: '100', placeholderKrw: '143,000',
+        defaultAmt: 100,
+        quick: [
+          { amt: 10, label: '10유로' }, { amt: 50, label: '50유로' },
+          { amt: 100, label: '100유로' }, { amt: 500, label: '500유로' }
+        ],
+        tip: '<b>암산 팁</b> — 유로에 <code>1,400을 곱하면</code> 대략 원화!<br>예) 10유로 → <b>약 14,300원</b> · 100유로 → <b>약 14만 3천원</b> · 페리 20유로 → <b>약 2만 9천원</b>. 정확한 값은 위 계산기와 아래 물가표를 보세요.',
+        tableTitle: '현지 물가 감각', tableLead: '2026년 기준 대략적인 값 · 환율에 맞춰 자동 계산',
+        prices: [
+          { what: '에스프레소 한 잔 (바 카운터)', sub: '1.50유로', amt: 1.5 },
+          { what: '레몬 젤라토 스쿱 2개', sub: '3.50유로', amt: 3.5 },
+          { what: '나폴리 피자 한 판 (마르게리타)', sub: '7유로', amt: 7 },
+          { what: '해산물 파스타 한 접시', sub: '14유로', amt: 14 },
+          { what: '소렌토↔포지타노 페리 (편도)', sub: '20유로', amt: 20 },
+          { what: '폼페이 입장권 (성인, 2027 통합권)', sub: '26유로', amt: 26 },
+          { what: '성 베드로 돔 리프트 (온라인)', sub: '22유로', amt: 22 }
+        ],
+        disclaimer: '환율은 참고용입니다. 실제 환전·카드 결제 금액은 수수료와 적용 시점에 따라 다를 수 있어요. 기본 환율은 2026-12-26 기준(1유로≈1,430.62원).',
+        code: 'EUR', fxKey: 'it2_2027.fx.v1', fallback: FX_FALLBACK_EUR2, roundStep: 1,
+        rateLine: function (fx) {
+          return '1유로 ≈ <b>' + fx.krwPerUnit.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '원</b>' +
+            ' <span style="color:#b8ab96">·</span> 100유로 ≈ ' + fmt(fx.krwPerUnit * 100) + '원' +
+            ' · 1,000유로 ≈ ' + fmt(fx.krwPerUnit * 1000) + '원';
+        }
+      },
+      budget: {
+        h2: '7박 8일 · 3인 예상 경비 계산기',
+        lead: '슬라이더나 금액을 바꾸면 3인 합계·1인당·하루 평균이 바로 다시 계산됩니다. 유로(EUR) 환산은 위 환율 계산기와 같은 환율을 씁니다.',
+        items: ITALY2_BUD_ITEMS, presets: ITALY2_BUD_PRESETS, key: 'it2_2027.budget.v1',
+        stayLabel: '숙소 7박 합계', unitWord: '유로',
+        note: '2026년 12월 기준 대략적인 시세(1유로≈1,430원)로 만든 참고값입니다. 표준(9,060,000원)은 이탈리아 1 표준(11,140,000원)보다 약 2,080,000원(19%) 절약한 금액이에요 — 절약의 대부분은 경유 항공(1인 180만 원 → 120만 원)에서 나옵니다. 2027년 여름 실제 항공 운임·숙소 요금은 미확인이며, 성수기·환율·예약 시점에 따라 크게 달라집니다. 도시세(1인 1박 몇 유로)·쇼핑·기념품·상하이 환승 1박 호텔은 빠져 있습니다.'
+      },
+      ck: {
+        key: 'it2_2027.checklist.v1', oldKey: null, groups: ITALY2_CK_GROUPS,
+        lead: '각자 폰에서 열어 직접 체크하세요. 체크 표시와 <b>직접 추가한 항목</b>은 그 폰에만 저장됩니다. 필요 없는 항목은 ✕로 지우고, 없는 건 각 칸 아래에 적어 넣으면 됩니다.'
+      },
+      phrase: {
+        kicker: 'Italian Phrases · South', h2: '남부 여행에서 바로 쓰는 이탈리아어 회화',
+        lead: '문장을 <b>누르면 큰 글씨 화면</b>이 떠서, 말이 안 풀릴 때 현지인에게 그대로 보여 줄 수 있어요. 지원 기기에서는 <b>🔊 음성 듣기</b>로 이탈리아어 발음도 들려줍니다. 페리·바다·멀미·식당 실전 문장을 넣었어요.',
+        tip: '<b>발음 팁</b> — 이탈리아어는 철자대로 읽어요. C는 i·e 앞에서 “치”, G는 i·e 앞에서 “지”, GL은 “ㄹ리”, GN은 “ㄴ뇨”, SC는 i·e 앞에서 “시”예요. 문장 끝에 <b>per favore(뻬르 파보레 · 부탁합니다)</b>를 붙이면 공손해지고, <b>Grazie(그라치에)</b>면 충분해요. 물은 <b>Acqua naturale(탄산 없음)</b>·<b>frizzante(탄산)</b>를 구분하고, 식당 자리세(coperto)가 1인 €2~3 붙을 수 있어요. 페리 표는 <b>andata e ritorno(왕복)</b>, 해변은 <b>spiaggia libera(무료 해변)</b>를 알아 두면 편해요.',
+        langTag: 'it', bcp47: 'it-IT', langName: '이탈리아어', groups: ITALY2_PHRASE_GROUPS
+      },
+      itin: {
+        h2: '7박 8일 일정표 (7.24 – 7.31)',
+        lead: '로마 3박 + 소렌토 3박 + 로마 1박, 3명·초등 아이 기준입니다. 점선 칸은 예약이 끝나면 실제 정보로 채울 자리예요.',
+        weatherBig: '28–38℃',
+        weatherText: '<b>7월 말 남부 이탈리아는 한여름.</b> 평년 낮 최고는 소렌토 29℃·로마 31℃지만 폼페이·나폴리 내륙은 35~38℃까지 오르고, <b>폼페이 유적은 그늘이 거의 없어요.</b> 오전 8~11시 야외(콜로세움·폼페이·바티칸), 12~16시는 실내(박물관·숙소)나 바다(마리나 그란데·포지타노·아말피), 저녁 18시 이후 산책. 물병에 나소네(무료 식수대)·식수대 물을 채우고, 양산·모자·쿨토시·아쿠아슈즈·멀미약을 늘 챙기세요.',
+        note: '<b>일정을 바꿀 때</b> — Day 6을 카프리섬으로 바꾸면 페리 20분·파랄리오니·블루 그로토(선택). 베수비오 화산을 넣고 싶으면 폼페이를 짧게 보고 EAV 808 버스로 올라가는 반나절 일정으로 바꿀 수 있어요. 소렌토 대신 살레르노에 묵으면 아말피 해안 동쪽 동선으로 재조정이 필요해요. 7월 말은 드물게 뇌우·소나기가 오니 그날 아침 예보를 보고 순서를 바꾸세요.'
+      },
+      share: {
+        head: '[2027 이탈리아 2 남부 가족여행] 7.24(토)–7.31(토) · 7박 8일 · 3명(초등 아이 동반)',
+        tail: '7/24(토) 부산 08:35 → 상하이 경유 → 로마 19:10 도착 · 로마 3박 + 소렌토 3박 + 로마 1박 · 7/31(토) 20:40 로마 출발(기내 1박) → 8/1 상하이 환승 1박 → 8/2(월) 부산 11:35 도착',
+        query: '?dest=italy2'
+      },
+      vote: { key: function (name) { return 'it2_2027.vote.' + name + '.v1'; } }
     }
   };
 
@@ -5515,6 +6998,11 @@
     if (isAll) {
       var bounds = L.latLngBounds(items.map(function (it) { return [it.spot.lat, it.spot.lng]; }));
       map.fitBounds(bounds, { padding: [34, 34], maxZoom: 11, animate: !!animate });
+    } else if (day.fit) {
+      /* 이탈리아 2처럼 한 날 핀이 넓게 퍼진 경우: 화면 폭과 상관없이 그날 핀이 모두 보이게 맞춤(최대 확대는 day.zoom) */
+      var dayBounds = L.latLngBounds(items.map(function (it) { return [it.spot.lat, it.spot.lng]; }));
+      if (animate) map.flyToBounds(dayBounds, { padding: [30, 30], maxZoom: day.zoom, duration: 0.9 });
+      else map.fitBounds(dayBounds, { padding: [30, 30], maxZoom: day.zoom, animate: false });
     } else if (animate) {
       map.flyTo(day.center, day.zoom, { duration: 0.9 });
     } else {
@@ -5581,7 +7069,7 @@
   /* ============================================================
      4. 환율 계산기 (open.er-api.com · 실패 시 기본 환율)
      ============================================================ */
-  var fxData = { hanoi: FX_FALLBACK_VND, chiangmai: FX_FALLBACK_THB, italy: FX_FALLBACK_EUR };
+  var fxData = { hanoi: FX_FALLBACK_VND, chiangmai: FX_FALLBACK_THB, italy: FX_FALLBACK_EUR, italy2: FX_FALLBACK_EUR2 };
   var fx = fxData.hanoi;
 
   function paintRate() {
@@ -5635,7 +7123,7 @@
 
   function loadFx(force) {
     if (!force) {
-      ['hanoi', 'chiangmai', 'italy'].forEach(function (k) {
+      ['hanoi', 'chiangmai', 'italy', 'italy2'].forEach(function (k) {
         var cached = lsObject(TRIPS[k].money.fxKey);
         if (cached && cached.krwPerUnit) fxData[k] = cached;
       });
@@ -5659,6 +7147,8 @@
         if (j.rates.EUR) {
           fxData.italy = { krwPerUnit: 1 / j.rates.EUR, updated: upd, live: true };
           lsSet(TRIPS.italy.money.fxKey, JSON.stringify(fxData.italy));
+          fxData.italy2 = { krwPerUnit: 1 / j.rates.EUR, updated: upd, live: true };
+          lsSet(TRIPS.italy2.money.fxKey, JSON.stringify(fxData.italy2));
         }
         fx = fxData[cur];
         paintRate();
@@ -6912,13 +8402,15 @@
     q = q.toLowerCase();
     if (q === 'chiangmai' || q === 'cnx' || q === 'th') return 'chiangmai';
     if (q === 'hanoi' || q === 'hn' || q === 'vn') return 'hanoi';
+    if (q === 'italy2' || q === 'ita2' || q === 'it2' || q === 'south') return 'italy2';
     if (q === 'italy' || q === 'ita' || q === 'it') return 'italy';
     var h = (location.hash || '').toLowerCase().replace('#', '');
     if (h === 'chiangmai' || h === 'cnx' || h === 'th') return 'chiangmai';
     if (h === 'hanoi' || h === 'hn' || h === 'vn') return 'hanoi';
+    if (h === 'italy2' || h === 'ita2' || h === 'it2' || h === 'south') return 'italy2';
     if (h === 'italy' || h === 'ita' || h === 'it') return 'italy';
     var saved = lsGet(DEST_KEY);
-    if (saved === 'chiangmai' || saved === 'hanoi' || saved === 'italy') return saved;
+    if (saved === 'chiangmai' || saved === 'hanoi' || saved === 'italy' || saved === 'italy2') return saved;
     return 'hanoi';
   }
 
@@ -6928,7 +8420,7 @@
         var dest = b.getAttribute('data-dest');
         if (dest === cur) return;
         setDest(dest);
-        var destNames = { hanoi: '🇻🇳 하노이', chiangmai: '🇹🇭 치앙마이', italy: '🇮🇹 이탈리아' };
+        var destNames = { hanoi: '🇻🇳 하노이', chiangmai: '🇹🇭 치앙마이', italy: '🇮🇹 이탈리아', italy2: '🇮🇹 이탈리아 2 (남부·경유)' };
         showToast((destNames[dest] || dest) + ' 여행으로 바꿨어요.');
       });
     });
@@ -6947,7 +8439,9 @@
 
     window.addEventListener('hashchange', function () {
       var h = (location.hash || '').toLowerCase();
-      if (h === '#chiangmai' || h === '#hanoi' || h === '#italy') {
+      if (h === '#italy2' || h === '#ita2' || h === '#it2' || h === '#south') {
+        setDest('italy2', { skipUrl: true });
+      } else if (h === '#chiangmai' || h === '#hanoi' || h === '#italy') {
         setDest(h.slice(1), { skipUrl: true });
       }
     });
@@ -6972,16 +8466,16 @@
 
     var start = initialDest();
     var initialFx = fxData;
-    fxData = { hanoi: FX_FALLBACK_VND, chiangmai: FX_FALLBACK_THB, italy: FX_FALLBACK_EUR };
+    fxData = { hanoi: FX_FALLBACK_VND, chiangmai: FX_FALLBACK_THB, italy: FX_FALLBACK_EUR, italy2: FX_FALLBACK_EUR2 };
     /* 캐시 환율 먼저 읽기 */
-    ['hanoi', 'chiangmai', 'italy'].forEach(function (k) {
+    ['hanoi', 'chiangmai', 'italy', 'italy2'].forEach(function (k) {
       var cached = lsObject(TRIPS[k].money.fxKey);
       if (cached && cached.krwPerUnit) fxData[k] = cached;
     });
     setDest(start, { skipUrl: true });
     /* 해시로 여행지를 지정한 경우 주소를 정리 */
     var h = (location.hash || '').toLowerCase().replace('#', '');
-    if (h === 'chiangmai' || h === 'hanoi' || h === 'cnx' || h === 'th' || h === 'hn' || h === 'vn' || h === 'italy' || h === 'ita' || h === 'it') {
+    if (h === 'chiangmai' || h === 'hanoi' || h === 'cnx' || h === 'th' || h === 'hn' || h === 'vn' || h === 'italy' || h === 'ita' || h === 'it' || h === 'italy2' || h === 'ita2' || h === 'it2' || h === 'south') {
       try {
         var u = new URL(location.href);
         if (cur === 'hanoi') u.searchParams.delete('dest'); else u.searchParams.set('dest', cur);
